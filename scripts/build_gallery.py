@@ -1,7 +1,7 @@
 """Draw every theme on one page, so people can pick a palette by eye.
 
 Run from the repo root: python scripts/build_gallery.py
-Writes docs/index.html.
+Writes docs/palettes.html.
 """
 
 import base64
@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent.parent
 THEMES = ROOT / "_extensions" / "tang" / "palettes.json"
 MOTIFS = THEMES.parent / "motifs"
-OUTPUT = ROOT / "docs" / "index.html"
+OUTPUT = ROOT / "docs" / "palettes.html"
 
 STYLE = """
 body { margin: 0; padding: 2.5rem clamp(1rem, 4vw, 4rem); background: #fff; color: #222;
@@ -132,7 +132,7 @@ def card(name, theme):
 <div class="box" style="background:{r['panel']};border-color:{r['accent']}">Callout 提示</div>
 <div class="box" style="background:{r['section-bg']};color:{r['section-text']};border-color:{r['section-bg']}">Section 章节</div></div>
 </div>
-<div class="meta"><button value="{name}">{name}</button><small>{origin}</small></div>
+<div class="meta"><button value="{name}">{name}</button><a href="index.html?palette={name}">Try palette →</a></div>
 </article>"""
 
 
@@ -168,6 +168,7 @@ def main():
 <style>
 {STYLE}
 </style>
+<a href="index.html">← Back to the tutorial</a>
 <h1>{len(themes)} palettes 配色</h1>
 <p>Each card shows a title slide and a content slide. Click a name to copy its <code>palette</code> setting.</p>
 <nav>

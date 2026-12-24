@@ -15,6 +15,8 @@ Set these once in `_quarto.yml`. Any single page can change them in its own head
 | `depth`      | `2d`, `3d`                | Painting or layered relief       |
 | `dynasty`    | `tang`, `song`            | Chooses the artwork                  |
 | `seal`       | 1, 2 or 4 characters      | The red seal under the title         |
+| `chinese-font`, `english-font` | Font names | Sets title and heading fonts |
+| `chinese-text-font`, `english-text-font` | Font names | Sets body fonts |
 | `cover`      | `true`, `false`           | A tall title, for a home page        |
 
 : Settings for `tang-html` {#tbl-settings}

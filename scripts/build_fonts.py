@@ -18,7 +18,6 @@ import zipfile
 from collections import Counter
 from pathlib import Path
 
-import jieba
 from fontTools import subset
 from fontTools.pens.recordingPen import RecordingPen
 from fontTools.ttLib import TTFont
@@ -64,6 +63,7 @@ def table(encoding, high, low):
 
 def common_chinese():
     """Punctuation, then characters by how often they are used, so that a page needs few pieces."""
+    import jieba
     simplified = table("gb2312", range(0xB0, 0xF8), range(0xA1, 0xFF))
     traditional = table("big5", range(0xA4, 0xC7), [*range(0x40, 0x7F), *range(0xA1, 0xFF)])
     count = Counter()

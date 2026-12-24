@@ -2,14 +2,9 @@
 -- Colors live in palettes.json. The slides (tang.scss) and web pages (tang-html.scss)
 -- read them as --tang-* CSS variables, and PDFs (typst-template.typ) as `tang-theme`.
 
-local WEB_FONTS = {
-  "https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/400.css",
-  "https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/700.css",
-  "https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/400.css",
-  "https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/400-italic.css",
-  "https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/700.css",
-  "https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5/500.css",
-  "https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1/lxgwwenkai-regular.css",
+local DEFAULT_FONTS = {
+  ["chinese-font"] = "clean-kai", ["english-font"] = "eb-garamond",
+  ["chinese-text-font"] = "song", ["english-text-font"] = "source-serif",
 }
 
 local palette
@@ -122,16 +117,17 @@ end
 
 -- Reads the settings shared by all formats and returns the dynasty of the artwork.
 local function read_theme(meta)
-  palette = load_palette(setting(meta, "palette", "bi-tan-ming-cui"))
-  ornate = choice(meta, "decoration", "simple", { "simple", "ornate" }) == "ornate"
-  local depth = choice(meta, "depth", "2d", { "2d", "3d" })
+  palette = load_palette(setting(meta, "palette", "da-ming-gong-que"))
+  ornate = choice(meta, "decoration", "ornate", { "simple", "ornate" }) == "ornate"
+  local depth = choice(meta, "depth", "3d", { "2d", "3d" })
   local dynasty = choice(meta, "dynasty", palette.dynasty == "song" and "song" or "tang", { "tang", "song" })
   style = dynasty .. "-" .. depth
   if ornate then
     collection = quarto.json.decode(read_file("motifs/scenes.json"))[dynasty]
     local subjects = quarto.json.decode(read_file("motifs/subjects.json"))
-    subject = subjects[setting(meta, "palette", "bi-tan-ming-cui")]
-    if not collection.subjects[subject] then subject = collection.default end
+    subject = subjects[setting(meta, "palette", "da-ming-gong-que")]
+    local native = palette.dynasty == "song" and "song" or "tang"
+    if dynasty ~= native or not collection.subjects[subject] then subject = collection.default end
   end
   return dynasty, depth
 end
@@ -160,19 +156,16 @@ local FONT_USES = { heading = { "english-font", "chinese-font" }, text = { "engl
 local LANGUAGES = { "english", "chinese" }
 local document_text = ""
 
--- The chosen fonts of one use, or nil where the author chose none.
+-- Resolve each font independently, keeping defaults for the other three.
 local function chosen_fonts(meta, fonts, use)
   local chosen = {}
   for i, key in ipairs(FONT_USES[use]) do
-    if meta[key] ~= nil then
-      local options = fonts[LANGUAGES[i]]
-      local names = sorted_keys(options)
-      local name = setting(meta, key):lower()
-      if not options[name] then
-        error("\n\nUnknown " .. key .. " '" .. name .. "'. Choose one of: " .. table.concat(names, ", ") .. "\n")
-      end
-      chosen[LANGUAGES[i]] = name
+    local options = fonts[LANGUAGES[i]]
+    local name = setting(meta, key, DEFAULT_FONTS[key]):lower()
+    if not options[name] then
+      error("\n\nUnknown " .. key .. " '" .. name .. "'. Choose one of: " .. table.concat(sorted_keys(options), ", ") .. "\n")
     end
+    chosen[LANGUAGES[i]] = name
   end
   return chosen
 end
@@ -230,7 +223,9 @@ local function add_fonts(meta, css, classes)
     if seen[name] then return end
     seen[name] = true
     local font = fonts[language][name]
-    for _, url in ipairs(font.css or {}) do links[#links + 1] = url end
+    if setting(meta, "web-fonts", "true") == "true" then
+      for _, url in ipairs(font.css or {}) do links[#links + 1] = url end
+    end
     if font.pieces then add_pieces(name) end
   end
   for _, use in ipairs({ "heading", "text" }) do
@@ -269,9 +264,6 @@ local function add_header(meta, css, classes)
   if #classes > 0 then
     header = header .. '\n<script>document.documentElement.classList.add("'
       .. table.concat(classes, '", "') .. '");</script>'
-  end
-  if setting(meta, "web-fonts", "false") == "true" then
-    for _, url in ipairs(WEB_FONTS) do links[#links + 1] = url end
   end
   for _, url in ipairs(links) do
     header = header .. '\n<link rel="stylesheet" href="' .. url .. '">'
@@ -524,7 +516,7 @@ local function remember_text(doc)
     file:close()
     if utf8.len(text) then document_text = document_text .. text end
   end
-  document_text = document_text .. "大唐宋"
+  document_text = document_text .. pandoc.utils.stringify(doc.meta.title or "") .. pandoc.utils.stringify(doc.meta.seal or "") .. "大唐宋"
 end
 
 return { { Pandoc = remember_text }, { Meta = read_settings }, { Header = style_section } }

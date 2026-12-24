@@ -142,13 +142,13 @@ def main():
 {STYLE}</style>
 </head>
 <body>
-<h1>Fonts</h1>
-<p>Choose one font for Chinese and one for English, for titles and for body text. All four settings are optional and work in slides, web pages and PDFs. See also the <a href="index.html">palettes</a>.</p>
+<a href="index.html">← Back to the tutorial</a><h1>Fonts</h1>
+<p>Choose one font for Chinese and one for English, for titles and for body text. All four settings are optional and work in slides, web pages and PDFs. See also the <a href="palettes.html">palettes</a>.</p>
 <h2>Try a combination</h2>
 <div class="mix">
 <div class="sample"><b id="title">{ENGLISH_TITLE}<br>{CHINESE_TITLE}</b><p id="text">{ENGLISH_TEXT} {CHINESE_TEXT}</p></div>
-<div>{menu("chinese-font", chinese, "heavy-brush")}{menu("english-font", english, "cinzel")}
-{menu("chinese-text-font", chinese, "fangsong")}{menu("english-text-font", english, "alegreya")}
+<div>{menu("chinese-font", chinese, "clean-kai")}{menu("english-font", english, "eb-garamond")}
+{menu("chinese-text-font", chinese, "song")}{menu("english-text-font", english, "source-serif")}
 <pre id="lines"></pre><button id="copy">Copy these lines</button></div>
 </div>
 <h2>Chinese fonts</h2>

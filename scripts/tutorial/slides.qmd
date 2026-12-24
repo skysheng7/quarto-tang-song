@@ -1,0 +1,19 @@
+---
+title: "Colors of Chang’an"
+subtitle: "长安设色"
+author: "An illustrated guide · 唐宋"
+---
+
+# The artist’s palette
+
+## Mineral pigments 青绿
+
+Azurite and malachite give the hills their blue and green.
+
+石青与石绿是青绿山水画的主要颜色。
+
+::: {.callout-note}
+## Looking closely
+
+Follow the color from the roof tiles to the distant hills.
+:::

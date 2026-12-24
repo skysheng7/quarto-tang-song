@@ -10,7 +10,7 @@ format:
     #   Tang:    chang-an-ye-yan, da-ming-gong-que, zhu-sha-jin-hui, ta-xue-xun-mei
     #   Song:    xing-he-ye-du, bi-tan-ming-cui, mo-hong-ying-sha, rui-he-tu
     #   General: qing-hua-ci-yun, zi-qi-dong-lai, gu-gong-dan-chi
-    palette: chang-an-ye-yan
+    palette: da-ming-gong-que
 
     # simple = colors only, ornate = colors and artwork
     decoration: ornate
@@ -26,19 +26,16 @@ format:
 
     # Red seal on the title slide: 1, 2 or 4 characters, or false for no seal.
     # Without this line it says 大唐 or 大宋.
-    seal: 盛世
+    # seal: 盛世
 
-    # Fonts, chosen separately for Chinese and English. Open docs/fonts.html to
-    # see them all and copy the lines. Delete the "# " in front of a line to use it.
-    # Titles and headings:
-    # chinese-font: heavy-brush
-    # english-font: cinzel
-    # Body text:
-    # chinese-text-font: fangsong
-    # english-text-font: alegreya
+    # Optional overrides. These are the defaults. See docs/fonts.html.
+    # chinese-font: clean-kai
+    # english-font: eb-garamond
+    # chinese-text-font: song
+    # english-text-font: source-serif
 
-    # true = download Chinese fonts from the web, false = use fonts on your computer
-    web-fonts: false
+    # true = load fonts from the web, false = use fonts on your computer
+    web-fonts: true
 ---
 
 # Text and lists

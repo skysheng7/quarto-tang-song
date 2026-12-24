@@ -1,0 +1,12 @@
+Typst.ts web compiler 0.7.0 by Myriad-Dreamin, Apache License 2.0.
+https://github.com/Myriad-Dreamin/typst.ts
+The original npm WebAssembly file is stored gzip-compressed as compiler.gz.
+PDF.js 5.6.205 by the Mozilla Foundation and contributors, Apache License 2.0.
+https://github.com/mozilla/pdf.js
+License for both libraries: LICENSE
+
+The preview font files are renamed subsets of the template fonts.
+See ../fonts/README.md and ../fonts/OFL.txt.
+Additional fonts from Google Fonts: LXGW WenKai TC (LXGW), Ma Shan Zheng,
+Zhi Mang Xing, Noto Serif SC (Adobe and Google). Copyright notices retained
+in the sample font files. These subsets are only for the tutorial.
