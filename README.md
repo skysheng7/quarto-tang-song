@@ -63,7 +63,7 @@ There are two examples to copy from:
 |---|---|---|
 | `palette` | Any of the 127 palette names | `bi-tan-ming-cui` |
 | `decoration` | `simple` uses color only. `ornate` adds artwork. | `simple` |
-| `depth` | `2d` is flat line art. `3d` looks like carved relief with light and shadow. Used with `ornate`. | `2d` |
+| `depth` | `2d` is a painted illustration. `3d` looks like layered paper relief. Used with `ornate`. | `2d` |
 | `dynasty` | `tang` or `song` artwork. Used with `ornate`. | The dynasty of the palette, or `tang` for general palettes |
 | `seal` | One, two or four characters for the red seal on the `ornate` title, or `false` for no seal. | `大唐` or `大宋` |
 | `cover` | `true` gives a web page a tall title, or a PDF a title page. | `false` |
@@ -73,8 +73,20 @@ All the usual Quarto options for [slides](https://quarto.org/docs/reference/form
 
 ## Artwork
 
-- **Tang:** a baoxiang flower (宝相花) over layered hills, a timber hall, rolled clouds and sea waves.
-- **Song:** a moon gate (月洞门) with misty hills and a lone boat, plum blossom, a waterside pavilion and willow.
+![Eight Tang and Song palettes with their title paintings](docs/artwork.png)
+
+Each ornate palette has a title painting and a companion for section slides. The paintings keep their mineral and ink colors. The palette supplies the ground, frame, seal and border.
+
+| Subject | Try this palette | Reference from `images_examples` |
+|---|---|---|
+| 宝相花 · Baoxiang | `bao-xiang-qiu-lan` | IMG_5536 and the carved flower in IMG_5535 |
+| 骏马 · Horse and ribbons | `sheng-tang-jun-ma` | IMG_5521 and IMG_5421 |
+| 宫阙 · Palace gate | `chang-an-ye-yan` | IMG_5564 |
+| 牡丹 · Peony | `yan-zhi-gong-hua` | Tang silk and peony series |
+| 山水 · Landscape | `qian-li-jiang-shan` | IMG_397201303 and the paper relief in IMG_5706 |
+| 梅枝 · Flowering plum | `yan-zhi-yue-bai` | IMG_5571 |
+| 瑞鹤 · Crane | `rui-he-tu` | IMG_5565 |
+| 荷塘 · Lotus | `he-tang` | Lotus pink and leaf green in the Song palettes |
 
 ## Palettes
 
@@ -110,15 +122,9 @@ To choose the jobs yourself, add the palette to `palettes/tuned_roles.json`.
 
 ## Change the artwork
 
-All the artwork is original and drawn by code, in `scripts/tang_art.py` and `scripts/song_art.py`. To redraw it:
+The illustrations are original AI-generated interpretations of the references. The template ships the cutouts and SVG layouts. It does not need the reference photos or a generation tool to render.
 
-```bash
-pip install numpy scipy pillow resvg-py
-python scripts/draw_motifs.py
-python scripts/build_gallery.py
-```
-
-Every drawing takes its colors from the palette. The 3D version adds one picture of light and shadow, which is the same for every palette. PDFs use their own copy of it, in the files ending in `-print.png`.
+In [the motifs folder](_extensions/tang/motifs), edit `subjects.json` to pair a palette with a painting. In `scenes.json`, each pair lists the frame followed by the subject for section slides. A new palette or an incompatible dynasty override uses that dynasty’s default. To replace a painting, supply square transparent PNGs in `paintings/` with the same `-2d.png` and `-3d.png` names. Run `python scripts/build_gallery.py` to refresh the [gallery](docs/index.html).
 
 ## Fonts
 

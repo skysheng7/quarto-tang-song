@@ -329,8 +329,7 @@ $border-radius: 0 !default;
   color: var(--tang-text) !important;
 }
 
-/* Ornate style. The drawings are in motifs/ and tang.lua colors them.
-   Each --tang-art-* holds two layers: light and shadow (3D only), then the drawing. */
+/* Ornate style */
 
 :root {
   --tang-corner-size: 9vw;
@@ -351,24 +350,16 @@ $border-radius: 0 !default;
 .tang-ornate .reveal .slides .pdf-page {
   background-color: var(--tang-bg);
   background-image: var(--tang-art-corner), var(--tang-art-border);
-  background-position: right top, right top, left bottom, left bottom;
-  background-size: var(--tang-corner-size) auto, var(--tang-corner-size) auto, auto 4vh, auto 4vh;
-  background-repeat: no-repeat, no-repeat, repeat-x, repeat-x;
-  background-blend-mode: hard-light, normal, hard-light, normal;
-}
-
-/* PDF export cannot blend a repeating image, so the border goes without shading. */
-.print-pdf.tang-ornate .reveal-viewport,
-.print-pdf.tang-ornate .reveal .slides .pdf-page {
-  background-image: var(--tang-art-corner), var(--tang-art-border-print);
+  background-position: right top, left bottom;
+  background-size: var(--tang-corner-size) auto, auto 3vh;
+  background-repeat: no-repeat, repeat-x;
 }
 
 .tang-title-art .reveal .slide-background.quarto-title-block > .slide-background-content,
 .tang-ornate .reveal .slide-background.tang-section > .slide-background-content {
-  background-position: right bottom;
-  background-size: cover;
+  background-position: right center;
+  background-size: contain;
   background-repeat: no-repeat;
-  background-blend-mode: hard-light, normal;
 }
 
 .tang-title-art .reveal .slide-background.quarto-title-block > .slide-background-content {

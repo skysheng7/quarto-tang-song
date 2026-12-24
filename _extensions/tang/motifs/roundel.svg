@@ -1,0 +1,7 @@
+<defs><clipPath id="silk"><circle r="306"/></clipPath></defs>
+<circle r="306" fill="{{moon}}" opacity=".7"/>
+<image x="-327" y="-327" width="654" height="654" clip-path="url(#silk)" xlink:href="data:image/png;base64,{{painting}}"/>
+<g fill="none" stroke="{{gold}}">
+  <circle r="306" stroke-width="5"/>
+  <circle r="316" stroke-width="1.8"/>
+</g>

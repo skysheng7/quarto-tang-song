@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 40" width="240" height="40">
+  <path fill="{{wave-2}}" d="M0 22C50 22 60 8 104 8S174 22 240 22V40H0Z"/>
+  <g stroke="{{wave-1}}" stroke-width="2" fill="none">
+    <path d="M0 24C50 24 60 10 104 10S174 24 240 24M0 30C50 30 60 16 104 16S174 30 240 30M0 36C50 36 60 22 104 22S174 36 240 36"/>
+  </g>
+  <path stroke="{{gold}}" stroke-width="1.5" fill="{{wave-1}}" d="M0 25C38 25 62 34 100 34S158 16 193 16S219 25 240 25V41H0Z"/>
+</svg>

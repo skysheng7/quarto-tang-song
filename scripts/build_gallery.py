@@ -31,8 +31,8 @@ button[aria-pressed=true] { background: #222; color: #fff; border-color: #222; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #ddd; }
 .slide { position: relative; aspect-ratio: 16/9; padding: 12px; box-sizing: border-box; overflow: hidden;
   font-size: 10px; line-height: 1.45; background-size: cover; background-position: right bottom;
-  background-blend-mode: hard-light, normal; }
-.title b { display: block; margin-top: 14px; font: 500 18px/1.2 "Kaiti SC", STKaiti, "LXGW WenKai", KaiTi, serif; }
+  background-repeat: no-repeat; }
+.title b { max-width: 58%; display: block; margin-top: 14px; font: 500 18px/1.2 "Kaiti SC", STKaiti, "LXGW WenKai", KaiTi, serif; }
 .title span { display: block; max-width: 48%; }
 .bands { position: absolute; inset: 0 0 0 auto; width: 14px; display: flex; }
 .bands i { flex: 1; }
@@ -53,11 +53,10 @@ function paint(card) {
   card.querySelector(".bands").hidden = look !== "simple";
   if (look === "simple") { slide.style.backgroundImage = "none"; return; }
   const colors = JSON.parse(card.dataset.colors);
-  const { svg, light } = art[card.dataset.art + "-" + look];
-  const drawing = svg.replace(/{{([\\w-]+)}}/g, (_, name) => colors[name]);
-  const layers = [light ? `url("data:image/webp;base64,${light}")` : "none",
-    `url("data:image/svg+xml,${encodeURIComponent(drawing)}")`];
-  slide.style.backgroundImage = layers.join(", ");
+  const key = card.dataset.art + "-" + look;
+  const drawing = art.title.replace("{{scene}}", art.frames[card.dataset.frame])
+    .replace(/{{([\\w-]+)}}/g, (_, name) => name === "painting" ? art.images[key] : colors[name]);
+  slide.style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(drawing)}")`;
 }
 
 // Only draw cards that are on screen.
@@ -95,20 +94,15 @@ SECTIONS = [
 ]
 
 
-def title_art():
-    """The four title drawings, with their light and shadow where they have one."""
-    art = {}
-    for folder in sorted(MOTIFS.iterdir()):
-        light = folder / "title.webp"
-        art[folder.name] = {
-            "svg": (folder / "title.svg").read_text(encoding="utf-8"),
-            "light": base64.b64encode(light.read_bytes()).decode() if light.exists() else None,
-        }
-    return art
-
-
-ART = title_art()
-TITLE_COLORS = {name for art in ART.values() for name in re.findall(r"{{([\w-]+)}}", art["svg"])}
+SUBJECTS = json.loads((MOTIFS / "subjects.json").read_text())
+SCENES = json.loads((MOTIFS / "scenes.json").read_text())
+ART = {
+    "title": (MOTIFS / "title.svg").read_text(),
+    "frames": {name: (MOTIFS / f"{name}.svg").read_text() for name in ("moon", "roundel", "flower")},
+    "images": {p.stem: base64.b64encode(p.read_bytes()).decode()
+               for p in sorted((MOTIFS / "paintings").glob("*.png"))},
+}
+TITLE_COLORS = set(re.findall(r"{{([\w-]+)}}", ART["title"] + "".join(ART["frames"].values())))
 
 
 def card(name, theme):
@@ -121,8 +115,10 @@ def card(name, theme):
     origin = "New mix" if theme["origin"] == "mixed" else "Collected"
     needed = {k: v for k, v in {**theme["art"], **r}.items() if k in TITLE_COLORS}
     colors = escape(json.dumps(needed, separators=(",", ":")))
-    art = "song" if theme["dynasty"] == "song" else "tang"
-    return f"""<article data-tags="{theme['origin']} {theme['scheme']}" data-art="{art}" data-colors="{colors}">
+    collection = SCENES["song" if theme["dynasty"] == "song" else "tang"]
+    art = SUBJECTS.get(name, collection["default"])
+    frame = collection["subjects"][art][0]
+    return f"""<article data-tags="{theme['origin']} {theme['scheme']}" data-art="{art}" data-frame="{frame}" data-colors="{colors}">
 <div class="pair">
 <div class="slide title" style="background-color:{r['title-bg']};color:{r['title-text']}">
 <b>{escape(theme['name_zh'])}</b><span>{escape(theme['name_en'])}</span><div class="bands">{bands}</div></div>

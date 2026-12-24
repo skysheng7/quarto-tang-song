@@ -1,0 +1,6 @@
+<g stroke="{{gold}}" fill="none">
+  <circle r="326" stroke-width="2"/>
+  <circle r="316" stroke-width="7" stroke-dasharray=".1 15.412" stroke-linecap="round"/>
+  <circle r="306" stroke-width="2"/>
+</g>
+<image x="-304" y="-304" width="608" height="608" xlink:href="data:image/png;base64,{{painting}}"/>

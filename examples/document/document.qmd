@@ -21,7 +21,7 @@ format:
 
     # The next three settings only change ornate documents.
 
-    # 2d = flat line art, 3d = carved look with light and shadow
+    # 2d = painted illustration, 3d = carved look with light and shadow
     depth: 3d
 
     # tang or song artwork. Without this line, the art follows the palette

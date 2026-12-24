@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 40" width="96" height="40">
+  <path d="M0 34H96" stroke="{{gold}}" stroke-width="12"/>
+  <path d="M0 35H96" stroke="{{accent}}" stroke-width="8"/>
+  <path d="M0 35H96" fill="none" stroke="{{moon}}" stroke-dasharray=".1 7.9" stroke-dashoffset="4" stroke-width="3" stroke-linecap="round"/>
+  <g fill="{{wave-1}}" stroke="{{gold}}" stroke-width="1.2">
+    <path d="M0 28Q15 28 19 18Q23 28 37 28H59Q73 28 77 18Q81 28 96 28Z"/>
+    <path d="M48 29Q27 30 23 11Q37 10 48 29Q59 10 73 11Q69 30 48 29Z"/>
+    <path fill="{{wave-2}}" d="M48 29Q32 18 48 2Q64 18 48 29Z"/>
+    <path fill="{{accent}}" d="M48 26Q42 19 48 12Q54 19 48 26Z"/>
+  </g>
+</svg>

@@ -17,12 +17,12 @@ format:
 
     # The next three settings only change ornate slides.
 
-    # 2d = flat line art, 3d = carved look with light and shadow
+    # 2d = painted illustration, 3d = carved look with light and shadow
     depth: 3d
 
     # tang or song artwork. Without this line, the art follows the palette
     # (general palettes use tang).
-    dynasty: tang
+    # dynasty: tang
 
     # Red seal on the title slide: 1, 2 or 4 characters, or false for no seal.
     # Without this line it says 大唐 or 大宋.

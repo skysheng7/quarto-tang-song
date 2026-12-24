@@ -67,23 +67,32 @@ local function choice(meta, key, default, options)
   error("\n\nUnknown " .. key .. " '" .. value .. "'. Choose " .. table.concat(options, " or ") .. ".\n")
 end
 
--- A drawing from motifs/ in the palette's colors.
+-- Each subject has a frame and a companion for section slides.
+local collection, subject
 local function drawing(name)
-  return (read_file("motifs/" .. style .. "/" .. name .. ".svg"):gsub("{{([%w-]+)}}", function(color)
-    return palette.art[color] or palette.roles[color]
+  local dynasty, depth = style:match("^(%a+)%-(%dd)$")
+  local small = name == "corner" or name == "border"
+  local file = small and (dynasty .. "-" .. name) or name
+  local svg = read_file("motifs/" .. file .. ".svg")
+  local painting = subject
+  if name == "corner" then
+    painting = collection.corner
+  elseif name ~= "border" then
+    if name == "section" then painting = collection.subjects[subject][2] end
+    local frame = collection.subjects[painting][1]
+    local scene = read_file("motifs/" .. frame .. ".svg")
+    svg = svg:gsub("{{scene}}", function() return scene end)
+  end
+  return (svg:gsub("{{([%w-]+)}}", function(key)
+    if key == "painting" then
+      return quarto.base64.encode(read_file("motifs/paintings/" .. painting .. "-" .. depth .. ".png"))
+    end
+    return assert(palette.art[key] or palette.roles[key], "Unknown artwork color " .. key)
   end))
 end
 
 local function drawing_url(name)
   return 'url("data:image/svg+xml;base64,' .. quarto.base64.encode(drawing(name)) .. '")'
-end
-
--- The same drawing as CSS image layers.
--- The 3D styles add a layer of light and shadow on top, blended with hard-light.
-local function motif(name, unshaded)
-  local layer = drawing_url(name)
-  if unshaded or not style:match("3d") then return "none, " .. layer end
-  return 'url("data:image/webp;base64,' .. quarto.base64.encode(read_file("motifs/" .. style .. "/" .. name .. ".webp")) .. '"), ' .. layer
 end
 
 -- Full-height bands of the palette's own colors at the right edge.
@@ -121,6 +130,12 @@ local function read_theme(meta)
   local depth = choice(meta, "depth", "2d", { "2d", "3d" })
   local dynasty = choice(meta, "dynasty", palette.dynasty == "song" and "song" or "tang", { "tang", "song" })
   style = dynasty .. "-" .. depth
+  if ornate then
+    collection = quarto.json.decode(read_file("motifs/scenes.json"))[dynasty]
+    local subjects = quarto.json.decode(read_file("motifs/subjects.json"))
+    subject = subjects[setting(meta, "palette", "bi-tan-ming-cui")]
+    if not collection.subjects[subject] then subject = collection.default end
+  end
   return dynasty, depth
 end
 
@@ -166,29 +181,12 @@ local function style_slides(meta)
       css[#css + 1] = "--tang-title-size: 1.8em;" -- keep long titles clear of the artwork
     end
     for _, name in ipairs({ "title", "section", "corner", "border" }) do
-      css[#css + 1] = "--tang-art-" .. name .. ": " .. motif(name) .. ";"
+      css[#css + 1] = "--tang-art-" .. name .. ": " .. drawing_url(name) .. ";"
     end
-    css[#css + 1] = "--tang-art-border-print: " .. motif("border", true) .. ";"
     add_seal(css, meta, dynasty)
   end
   add_header(meta, css, classes)
   return meta
-end
-
--- Pictures of light and shadow are the same for every palette, so the pages of
--- a website share them as files instead of each carrying a copy.
-local function add_light()
-  local folder = "motifs/" .. style .. "/"
-  local resources = {}
-  for _, name in ipairs({ "banner", "border" }) do
-    resources[#resources + 1] = { name = name .. ".webp", path = folder .. name .. ".webp" }
-  end
-  quarto.doc.add_html_dependency({
-    name = "tang-light-" .. style,
-    version = "1",
-    stylesheets = { folder .. "light.css" },
-    resources = resources,
-  })
 end
 
 local function style_page(meta)
@@ -208,7 +206,6 @@ local function style_page(meta)
     end
     css[#css + 1] = "--tang-art-border: " .. drawing_url("border") .. ";"
     add_seal(css, meta, dynasty)
-    if depth == "3d" then add_light() end
   else
     css[#css + 1] = "--tang-bands: " .. title_gradient(palette) .. ";"
   end
@@ -216,8 +213,7 @@ local function style_page(meta)
   return meta
 end
 
--- PDF documents. Typst has no blend modes, so the light and shadow come as a
--- transparent PNG on top of the drawing.
+-- PDF documents use the same embedded artwork as HTML.
 local BANNER_START = 1400 -- a page has no room for the plain left part of the banner
 
 -- Quarto passes callouts by color.
@@ -247,20 +243,13 @@ local function typst_string(text)
   return '"' .. text:gsub("[\\\"]", "\\%0") .. '"'
 end
 
-local function typst_drawing(name, depth)
+local function typst_drawing(name)
   local svg = drawing(name)
   local width, height = svg:match('viewBox="0 0 (%d+) (%d+)"')
   local x = name == "banner" and BANNER_START or 0
   width = width - x
-  local shape = string.format('x="%d" y="0" width="%d" height="%d"', x, width, height)
   svg = svg:gsub('viewBox="[^"]*" width="[^"]*" height="[^"]*"',
     string.format('viewBox="%d 0 %d %d" width="%d" height="%d"', x, width, height, width, height), 1)
-  if depth == "3d" then
-    local light = quarto.base64.encode(read_file("motifs/" .. style .. "/" .. name .. "-print.png"))
-    svg = svg:gsub("</svg>%s*$", function()
-      return "<image " .. shape .. ' preserveAspectRatio="none" href="data:image/png;base64,' .. light .. '"/></svg>'
-    end)
-  end
   return typst_string(svg), width / height
 end
 
@@ -300,7 +289,7 @@ local function style_document(meta)
   if ornate then
     lines[#lines + 1] = "  art: ("
     for _, name in ipairs({ "banner", "corner", "border" }) do
-      local svg, shape = typst_drawing(name, depth)
+      local svg, shape = typst_drawing(name)
       lines[#lines + 1] = string.format("    %s: %s, %s-shape: %.4f,", name, svg, name, shape)
     end
     lines[#lines + 1] = string.format("    corner-width: %s, cover-top: %s,", dynasty == "song" and "2.1" or "1.1", tostring(dynasty == "song"))

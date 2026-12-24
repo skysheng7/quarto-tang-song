@@ -765,9 +765,7 @@ body.quarto-dashboard .valuebox :is(.value-box-title, .value-box-value, .bi, .bi
   color: var(--tang-box-text);
 }
 
-/* Ornate style. The drawings are in motifs/ and tang.lua colors them.
-   The 3D light and shadow come from light.css next to the drawings. */
-
+/* Ornate style */
 .tang-ornate.tang-title-banner .quarto-title-banner {
   display: grid;
   align-content: center;
@@ -776,12 +774,7 @@ body.quarto-dashboard .valuebox :is(.value-box-title, .value-box-value, .bi, .bi
   background-position: right bottom;
   background-repeat: no-repeat;
   background-size: auto 100%;
-  background-blend-mode: hard-light, normal;
   border-bottom: 0;
-}
-
-.tang-2d.tang-ornate.tang-title-banner .quarto-title-banner {
-  background-blend-mode: normal;
 }
 
 .tang-ornate.tang-title-banner .quarto-title-banner .quarto-title {
@@ -841,11 +834,6 @@ body.quarto-dashboard .valuebox :is(.value-box-title, .value-box-value, .bi, .bi
   background-position: left bottom;
   background-repeat: repeat-x;
   background-size: auto 100%;
-  background-blend-mode: hard-light, normal;
-}
-
-.tang-2d .nav-footer::before {
-  background-blend-mode: normal;
 }
 
 /* Callouts take the notched corners of a hanging plaque. */

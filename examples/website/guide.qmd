@@ -12,7 +12,7 @@ Set these once in `_quarto.yml`. Any single page can change them in its own head
 |--------------|---------------------------|--------------------------------------|
 | `palette`    | Any of the 127 names      | Sets every color on the page         |
 | `decoration` | `simple`, `ornate`        | Adds the artwork                     |
-| `depth`      | `2d`, `3d`                | Flat line art or carved relief       |
+| `depth`      | `2d`, `3d`                | Painting or layered relief       |
 | `dynasty`    | `tang`, `song`            | Chooses the artwork                  |
 | `seal`       | 1, 2 or 4 characters      | The red seal under the title         |
 | `cover`      | `true`, `false`           | A tall title, for a home page        |
