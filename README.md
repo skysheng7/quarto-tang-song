@@ -4,7 +4,7 @@ Bilingual slides, websites and PDFs with 127 color palettes and artwork inspired
 
 [**Try the live preview →**](https://skysheng7.github.io/quarto-tang-song/) · [Slides](template.qmd) · [Website](examples/website) · [PDF](examples/document/document.pdf)
 
-[![Tang — Emerald Rosettes, Wisteria and Apricot Rain, Moonlit Saddle, Night Banquet in Chang’an. Song — Loquats in Night Rain and Peaks beyond the River.](docs/pairings.png)](https://skysheng7.github.io/quarto-tang-song/)
+[![Tang — Emerald Rosettes, Night Banquet in Chang’an, Moonlit Saddle, Wisteria and Apricot Rain. Song — Loquats in Night Rain and Evening Green on Stream and Hill.](docs/pairings.png)](https://skysheng7.github.io/quarto-tang-song/)
 
 <details>
 <summary><strong>See all 127 palettes</strong> · 62 Tang, 40 Song, 25 general</summary>

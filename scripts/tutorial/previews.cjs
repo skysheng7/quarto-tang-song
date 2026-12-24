@@ -31,9 +31,9 @@ async function run() {
         ['he-li-qing-xiao','2d'],['lian-pu-wen-ying','3d']
       ],
       pairings:[
-        ['cui-jin-tuan-hua','3d'],['zi-teng-xing-yu','2d'],
-        ['jin-an-ta-yue','3d'],['chang-an-ye-yan','3d'],
-        ['pi-pa-ye-yu','2d'],['jiang-tian-die-zhang','3d']
+        ['cui-jin-tuan-hua','3d'],['chang-an-ye-yan','3d'],
+        ['jin-an-ta-yue','3d'],['zi-teng-xing-yu','2d'],
+        ['pi-pa-ye-yu','2d'],['xi-shan-wan-cui','3d']
       ],
       depth:['chang-an-ye-yan','cui-jin-tuan-hua','lian-pu-wen-ying'].flatMap(id=>[[id,'2d'],[id,'3d']])
     })){
@@ -107,7 +107,7 @@ async function run() {
       body{padding:0;background:#faf8f2}
       #sheet{display:grid;grid-template-columns:1fr 1fr;padding:26px 32px 12px;gap:42px}
       h2{margin:0 0 12px;color:#842b2a;font:32px 'show-eb-garamond',serif}
-      article{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:12px;border:none;border-top:1px solid #dfd7c6;height:70px}
+      article{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:12px;border:none;border-top:1px solid #dfd7c6;border-radius:0;background:none;height:70px}
       article b{font-size:29px;white-space:nowrap;color:#233b34}
       article code{font:16px ui-monospace,monospace;color:#685b4e}
     `})
