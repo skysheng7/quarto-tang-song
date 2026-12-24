@@ -358,16 +358,8 @@ $border-radius: 0 !default;
 .tang-title-art .reveal .slide-background.quarto-title-block > .slide-background-content,
 .tang-ornate .reveal .slide-background.tang-section > .slide-background-content {
   background-position: right center;
-  background-size: contain;
+  background-size: 100% 100%;
   background-repeat: no-repeat;
-}
-
-.tang-title-art .reveal .slide-background.quarto-title-block > .slide-background-content {
-  background-image: var(--tang-art-title);
-}
-
-.tang-ornate .reveal .slide-background.tang-section > .slide-background-content {
-  background-image: var(--tang-art-section);
 }
 
 .tang-ornate .reveal .slide-number {
@@ -434,4 +426,23 @@ $border-radius: 0 !default;
     inset 1px 2px 2px rgb(255 255 255 / 0.35),
     inset -1px -2px 3px rgb(26 18 18 / 0.35),
     3px 5px 8px rgb(26 18 18 / 0.35);
+}
+
+/* Fonts chosen with `chinese-font`, `english-font` and their `-text-font` versions */
+.tang-text-font {
+  --r-main-font: var(--tang-text-font);
+}
+
+.tang-heading-font {
+  --r-heading-font: var(--tang-heading-font);
+}
+
+.tang-text-font .reveal,
+.tang-text-font .reveal .slides {
+  font-family: var(--tang-text-font);
+}
+
+.tang-heading-font .reveal .slides :is(h1, h2, h3, h4, h5, h6, .title, .subtitle),
+.tang-heading-font.tang-ornate .reveal .slides #title-slide::after {
+  font-family: var(--tang-heading-font);
 }

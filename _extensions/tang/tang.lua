@@ -1,4 +1,4 @@
--- Applies the `palette`, `decoration`, `depth`, `dynasty`, `seal` and `web-fonts` settings.
+-- Applies the `palette`, `decoration`, `depth`, `dynasty`, `seal` and font settings.
 -- Colors live in palettes.json. The slides (tang.scss) and web pages (tang-html.scss)
 -- read them as --tang-* CSS variables, and PDFs (typst-template.typ) as `tang-theme`.
 
@@ -67,28 +67,25 @@ local function choice(meta, key, default, options)
   error("\n\nUnknown " .. key .. " '" .. value .. "'. Choose " .. table.concat(options, " or ") .. ".\n")
 end
 
--- Each subject has a frame and a companion for section slides.
 local collection, subject
+local paint = dofile(quarto.utils.resolve_path("painting.lua"))
+local function encode_png(_, header, data, split)
+  return quarto.base64.encode(header .. data:sub(split+1))
+end
+
 local function drawing(name)
   local dynasty, depth = style:match("^(%a+)%-(%dd)$")
-  local small = name == "corner" or name == "border"
-  local file = small and (dynasty .. "-" .. name) or name
-  local svg = read_file("motifs/" .. file .. ".svg")
-  local painting = subject
-  if name == "corner" then
-    painting = collection.corner
-  elseif name ~= "border" then
-    if name == "section" then painting = collection.subjects[subject][2] end
-    local frame = collection.subjects[painting][1]
-    local scene = read_file("motifs/" .. frame .. ".svg")
-    svg = svg:gsub("{{scene}}", function() return scene end)
+  if name == "corner" or name == "border" then
+    local svg = read_file("motifs/"..dynasty.."-"..name..".svg")
+    return (svg:gsub("{{([%w-]+)}}", function(key)
+      if key == "painting" then
+        return paint(name,collection.corner,depth,palette,read_file,encode_png)
+      end
+      return assert(palette.art[key] or palette.roles[key],key)
+    end))
   end
-  return (svg:gsub("{{([%w-]+)}}", function(key)
-    if key == "painting" then
-      return quarto.base64.encode(read_file("motifs/paintings/" .. painting .. "-" .. depth .. ".png"))
-    end
-    return assert(palette.art[key] or palette.roles[key], "Unknown artwork color " .. key)
-  end))
+  local motif = name == "section" and collection.subjects[subject] or subject
+  return paint(name,motif,depth,palette,read_file,encode_png)
 end
 
 local function drawing_url(name)
@@ -156,18 +153,135 @@ local function add_seal(css, meta, dynasty)
   end
 end
 
+-- Fonts. Four settings choose from fonts.json, each on its own:
+--   chinese-font, english-font            titles and headings
+--   chinese-text-font, english-text-font  everything else
+local FONT_USES = { heading = { "english-font", "chinese-font" }, text = { "english-text-font", "chinese-text-font" } }
+local LANGUAGES = { "english", "chinese" }
+local document_text = ""
+
+-- The chosen fonts of one use, or nil where the author chose none.
+local function chosen_fonts(meta, fonts, use)
+  local chosen = {}
+  for i, key in ipairs(FONT_USES[use]) do
+    if meta[key] ~= nil then
+      local options = fonts[LANGUAGES[i]]
+      local names = sorted_keys(options)
+      local name = setting(meta, key):lower()
+      if not options[name] then
+        error("\n\nUnknown " .. key .. " '" .. name .. "'. Choose one of: " .. table.concat(names, ", ") .. "\n")
+      end
+      chosen[LANGUAGES[i]] = name
+    end
+  end
+  return chosen
+end
+
+-- True if a piece of a Chinese font, described by its CSS, has a character of this document.
+local function has_character(css, used)
+  for code in css:gmatch("U%+(%x+)") do
+    if used[tonumber(code, 16)] then return true end
+  end
+  return false
+end
+
+-- Pieces of a Chinese font that no public font service offers. Slides and single
+-- pages take only the pieces they need. Pages of a website share all of them.
+local function add_pieces(name)
+  local used = {}
+  for _, code in utf8.codes(document_text) do used[code] = true end
+  local shared = quarto.doc.is_format("html") and not quarto.doc.is_format("revealjs") and quarto.project.directory ~= nil
+  local number = 1
+  while true do
+    local base = string.format("fonts/%s/%02d", name, number)
+    local file = io.open(quarto.utils.resolve_path(base .. ".css"), "r")
+    if not file then break end
+    local css = file:read("a")
+    file:close()
+    if shared or has_character(css, used) then
+      quarto.doc.add_html_dependency({
+        name = string.format("tang-font-%s-%02d", name, number),
+        version = "1",
+        stylesheets = { base .. ".css" },
+        resources = { { name = string.format("%02d.woff2", number), path = base .. ".woff2" } },
+      })
+    end
+    number = number + 1
+  end
+end
+
+-- Fonts already on the computer, used after the chosen ones.
+local SYSTEM_FONTS = {
+  heading = {
+    english = '"EB Garamond", "Palatino Linotype", Palatino',
+    chinese = '"LXGW WenKai", "LXGW WenKai TC", "Kaiti SC", STKaiti, KaiTi, "Noto Serif SC", "Songti SC", serif',
+  },
+  text = {
+    english = '"Source Serif 4", "Palatino Linotype", Palatino',
+    chinese = '"Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, serif',
+  },
+}
+
+-- Loads the chosen fonts for slides and web pages, and returns links to add.
+local function add_fonts(meta, css, classes)
+  local fonts = quarto.json.decode(read_file("fonts.json"))
+  local links, seen = {}, {}
+  local function load(language, name)
+    if seen[name] then return end
+    seen[name] = true
+    local font = fonts[language][name]
+    for _, url in ipairs(font.css or {}) do links[#links + 1] = url end
+    if font.pieces then add_pieces(name) end
+  end
+  for _, use in ipairs({ "heading", "text" }) do
+    local chosen = chosen_fonts(meta, fonts, use)
+    if next(chosen) then
+      local families = {}
+      for _, language in ipairs(LANGUAGES) do
+        local name = chosen[language]
+        if name then
+          local font = fonts[language][name]
+          for _, system in ipairs(font.computer and sorted_keys(font.computer) or {}) do
+            for _, family in ipairs(font.computer[system]) do families[#families + 1] = '"' .. family .. '"' end
+          end
+          if font.like then
+            name = font.like
+            font = fonts[language][name]
+          end
+          families[#families + 1] = '"' .. font.family .. '"'
+          load(language, name)
+        end
+        families[#families + 1] = SYSTEM_FONTS[use][language]
+      end
+      css[#css + 1] = "--tang-" .. use .. "-font: " .. table.concat(families, ", ") .. ";"
+      classes[#classes + 1] = "tang-" .. use .. "-font"
+      -- Some Chinese fonts lack many traditional characters. Browsers only download
+      -- this one if a page needs it.
+      if chosen.chinese then load("chinese", "clean-kai") end
+    end
+  end
+  return links
+end
+
 local function add_header(meta, css, classes)
+  local links = add_fonts(meta, css, classes)
   local header = "<style>:root { " .. table.concat(css, " ") .. " }</style>"
   if #classes > 0 then
     header = header .. '\n<script>document.documentElement.classList.add("'
       .. table.concat(classes, '", "') .. '");</script>'
   end
   if setting(meta, "web-fonts", "false") == "true" then
-    for _, url in ipairs(WEB_FONTS) do
-      header = header .. '\n<link rel="stylesheet" href="' .. url .. '">'
-    end
+    for _, url in ipairs(WEB_FONTS) do links[#links + 1] = url end
+  end
+  for _, url in ipairs(links) do
+    header = header .. '\n<link rel="stylesheet" href="' .. url .. '">'
   end
   quarto.doc.include_text("in-header", header)
+end
+
+-- Large embedded paintings can exceed the browser's CSS variable limit.
+local function background(selector, name)
+  quarto.doc.include_text("in-header", "<style>"..selector.." { background-image: "..drawing_url(name).."; }</style>")
 end
 
 local function style_slides(meta)
@@ -180,7 +294,11 @@ local function style_slides(meta)
     if text_width(setting(meta, "title", "")) > 50 then
       css[#css + 1] = "--tang-title-size: 1.8em;" -- keep long titles clear of the artwork
     end
-    for _, name in ipairs({ "title", "section", "corner", "border" }) do
+    if own_title then
+      background(".tang-title-art .reveal .slide-background.quarto-title-block > .slide-background-content", "title")
+    end
+    background(".tang-ornate .reveal .slide-background.tang-section > .slide-background-content", "section")
+    for _, name in ipairs({ "corner", "border" }) do
       css[#css + 1] = "--tang-art-" .. name .. ": " .. drawing_url(name) .. ";"
     end
     add_seal(css, meta, dynasty)
@@ -202,7 +320,7 @@ local function style_page(meta)
       classes[#classes + 1] = class
     end
     if banner then
-      css[#css + 1] = "--tang-art-title: " .. drawing_url("banner") .. ";"
+      background(".tang-ornate.tang-title-banner .quarto-title-banner::before", "banner")
     end
     css[#css + 1] = "--tang-art-border: " .. drawing_url("border") .. ";"
     add_seal(css, meta, dynasty)
@@ -214,8 +332,6 @@ local function style_page(meta)
 end
 
 -- PDF documents use the same embedded artwork as HTML.
-local BANNER_START = 1400 -- a page has no room for the plain left part of the banner
-
 -- Quarto passes callouts by color.
 local CALLOUTS = {
   ["#0758E5"] = "note", ["#00A047"] = "tip", ["#CC1914"] = "important",
@@ -239,17 +355,82 @@ local FONTS = {
   linux = { body = { "Noto Serif CJK SC" }, heading = { "Noto Serif CJK SC" }, last_first = true },
 }
 
+-- Chinese fonts are large, so each one is fetched the first time a PDF uses it, and
+-- kept in fonts/ next to this file. Returns true if the font is there.
+local function fetch_font(file, download)
+  local path = quarto.utils.resolve_path("fonts/" .. file.file)
+  local there = io.open(path, "rb")
+  if there then
+    there:close()
+    return true
+  end
+  local data
+  if file.zip then -- in the template's own repo, the zip is already there
+    local zip = io.open(quarto.utils.resolve_path("../../fonts/" .. file.zip), "rb")
+    if zip then
+      data = zip:read("a")
+      zip:close()
+    end
+  end
+  if not data then
+    local url = file.url or download .. file.zip
+    io.stderr:write("Downloading the font " .. file.file .. " for PDFs. This happens only once.\n")
+    local ok, _, contents = pcall(pandoc.mediabag.fetch, url)
+    data = ok and contents or nil
+  end
+  if data and file.zip then
+    local ok, archive = pcall(pandoc.zip.Archive, data)
+    data = ok and archive.entries[1] and archive.entries[1]:contents() or nil
+  end
+  local out = data and #data > 10000 and io.open(path, "wb")
+  if not out then
+    quarto.log.warning("Could not get the font " .. file.file .. ", so another font is used instead.")
+    return false
+  end
+  out:write(data)
+  out:close()
+  return true
+end
+
+-- The names of the chosen fonts for Typst, before the ones that come with the computer.
+local function typst_fonts(meta, use)
+  local fonts = quarto.json.decode(read_file("fonts.json"))
+  local chosen = chosen_fonts(meta, fonts, use)
+  local families = {}
+  if chosen.english then families[1] = fonts.english[chosen.english].family end
+  if chosen.chinese then
+    local font = fonts.chinese[chosen.chinese]
+    for _, family in ipairs((font.computer or {})[pandoc.system.os] or {}) do families[#families + 1] = family end
+    if font.like then font = fonts.chinese[font.like] end
+    local there = true
+    for _, file in ipairs(font.print) do there = fetch_font(file, fonts.download) and there end
+    if there then families[#families + 1] = font.print_family or font.family end
+  end
+  -- An English font has to stay in front of a Chinese one, which has Latin letters too.
+  if chosen.chinese and not chosen.english then
+    table.insert(families, 1, use == "heading" and "EB Garamond" or "Source Serif 4")
+  end
+  return families
+end
+
 local function typst_string(text)
   return '"' .. text:gsub("[\\\"]", "\\%0") .. '"'
 end
 
-local function typst_drawing(name)
-  local svg = drawing(name)
-  local width, height = svg:match('viewBox="0 0 (%d+) (%d+)"')
-  local x = name == "banner" and BANNER_START or 0
-  width = width - x
-  svg = svg:gsub('viewBox="[^"]*" width="[^"]*" height="[^"]*"',
-    string.format('viewBox="%d 0 %d %d" width="%d" height="%d"', x, width, height, width, height), 1)
+local function typst_drawing(name, cover)
+  local svg = drawing(name == "banner" and not cover and "print-banner" or name)
+  if name == "banner" and cover then
+    -- Fade into the paper where the half-page painting meets the title.
+    local direction = style:match("^song") and 'y1="1" y2=".78"' or 'y1="0" y2=".22"'
+    local fade = string.format([[
+      <defs><linearGradient id="paper" x2="0" %s>
+        <stop stop-color="%s"/><stop offset="1" stop-color="%s" stop-opacity="0"/>
+      </linearGradient></defs>
+      <rect width="1600" height="900" fill="url(#paper)"/></svg>]],
+      direction, palette.roles["title-bg"], palette.roles["title-bg"])
+    svg = svg:gsub("</svg>", fade)
+  end
+  local width, height = svg:match('viewBox="[^"]+" width="(%d+)" height="(%d+)"')
   return typst_string(svg), width / height
 end
 
@@ -281,15 +462,19 @@ local function style_document(meta)
 
   local fonts = FONTS[pandoc.system.os] or FONTS.linux
   for _, use in ipairs({ "body", "heading" }) do
+    local chosen = ""
     local names = '"' .. table.concat(fonts[use], '", "') .. '"'
+    for _, family in ipairs(typst_fonts(meta, use == "body" and "text" or use)) do
+      chosen = chosen .. '"' .. family .. '", '
+    end
     names = fonts.last_first and "tang-last-font, " .. names or names .. ", tang-last-font"
-    lines[#lines + 1] = "  " .. use .. "-font: (" .. names .. "),"
+    lines[#lines + 1] = "  " .. use .. "-font: (" .. chosen .. names .. "),"
   end
 
   if ornate then
     lines[#lines + 1] = "  art: ("
     for _, name in ipairs({ "banner", "corner", "border" }) do
-      local svg, shape = typst_drawing(name)
+      local svg, shape = typst_drawing(name, setting(meta,"cover","false") == "true")
       lines[#lines + 1] = string.format("    %s: %s, %s-shape: %.4f,", name, svg, name, shape)
     end
     lines[#lines + 1] = string.format("    corner-width: %s, cover-top: %s,", dynasty == "song" and "2.1" or "1.1", tostring(dynasty == "song"))
@@ -330,4 +515,16 @@ local function style_section(el)
   return el
 end
 
-return { { Meta = read_settings }, { Header = style_section } }
+-- Remembers the text, to know which characters the fonts need.
+local function remember_text(doc)
+  document_text = pandoc.utils.stringify(doc.blocks)
+  local file = io.open(quarto.doc.input_file, "rb")
+  if file then
+    local text = file:read("a")
+    file:close()
+    if utf8.len(text) then document_text = document_text .. text end
+  end
+  document_text = document_text .. "大唐宋"
+end
+
+return { { Pandoc = remember_text }, { Meta = read_settings }, { Header = style_section } }

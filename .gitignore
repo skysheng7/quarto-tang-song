@@ -8,3 +8,10 @@ _book/
 # Reference images are other people's work, so they stay out of the repo.
 /images_examples*/
 __pycache__/
+
+# Chinese fonts that PDFs unpack or download the first time they are used.
+/_extensions/tang/fonts/Tang*.*tf
+/_extensions/tang/fonts/MaShanZheng*
+/_extensions/tang/fonts/LXGWWenKaiTC*
+/_extensions/tang/fonts/NotoSerifSC*
+/_extensions/tang/fonts/ZhiMangXing*

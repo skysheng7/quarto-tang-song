@@ -7,6 +7,7 @@ Writes docs/index.html.
 import base64
 import json
 import re
+import subprocess
 from html import escape
 from pathlib import Path
 
@@ -52,17 +53,15 @@ function paint(card) {
   const slide = card.querySelector(".title");
   card.querySelector(".bands").hidden = look !== "simple";
   if (look === "simple") { slide.style.backgroundImage = "none"; return; }
-  const colors = JSON.parse(card.dataset.colors);
-  const key = card.dataset.art + "-" + look;
-  const drawing = art.title.replace("{{scene}}", art.frames[card.dataset.frame])
-    .replace(/{{([\\w-]+)}}/g, (_, name) => name === "painting" ? art.images[key] : colors[name]);
+  const key = card.querySelector("button").value + look;
+  const drawing = art.cards[key].replace(/{{([a-z0-9-]+)}}/g, (_, id) => art.images[id]);
   slide.style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(drawing)}")`;
 }
 
 // Only draw cards that are on screen.
 const visible = new Set();
 const watcher = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
-  if (isIntersecting) { visible.add(target); paint(target); } else visible.delete(target);
+  if (isIntersecting) { visible.add(target); paint(target); } else { visible.delete(target); target.querySelector(".title").style.backgroundImage = "none"; }
 }), { rootMargin: "300px" });
 cards.forEach(card => watcher.observe(card));
 
@@ -96,13 +95,22 @@ SECTIONS = [
 
 SUBJECTS = json.loads((MOTIFS / "subjects.json").read_text())
 SCENES = json.loads((MOTIFS / "scenes.json").read_text())
-ART = {
-    "title": (MOTIFS / "title.svg").read_text(),
-    "frames": {name: (MOTIFS / f"{name}.svg").read_text() for name in ("moon", "roundel", "flower")},
-    "images": {p.stem: base64.b64encode(p.read_bytes()).decode()
-               for p in sorted((MOTIFS / "paintings").glob("*.png"))},
-}
-TITLE_COLORS = set(re.findall(r"{{([\w-]+)}}", ART["title"] + "".join(ART["frames"].values())))
+def gallery_art():
+    """Store shared image pixels once, with a small color table per card."""
+    cards = json.loads(subprocess.check_output(["quarto", "run", "scripts/gallery_art.lua"], cwd=ROOT))
+    images = {}
+
+    def pack(match):
+        header, key = bytes.fromhex(match[1]), match[2]
+        if key not in images:
+            png = (MOTIFS / "paintings" / f"{key}.png").read_bytes()
+            images[key] = base64.b64encode(png[len(header):]).decode()
+        return base64.b64encode(header).decode() + "{{" + key + "}}"
+
+    return {"images": images, "cards": {
+        name: re.sub(r"(?<=base64,)([a-f0-9]+){{([a-z0-9-]+)}}", pack, svg)
+        for name, svg in cards.items()
+    }}
 
 
 def card(name, theme):
@@ -113,12 +121,9 @@ def card(name, theme):
         if color.upper() != r["title-bg"].upper()
     )
     origin = "New mix" if theme["origin"] == "mixed" else "Collected"
-    needed = {k: v for k, v in {**theme["art"], **r}.items() if k in TITLE_COLORS}
-    colors = escape(json.dumps(needed, separators=(",", ":")))
     collection = SCENES["song" if theme["dynasty"] == "song" else "tang"]
     art = SUBJECTS.get(name, collection["default"])
-    frame = collection["subjects"][art][0]
-    return f"""<article data-tags="{theme['origin']} {theme['scheme']}" data-art="{art}" data-frame="{frame}" data-colors="{colors}">
+    return f"""<article data-tags="{theme['origin']} {theme['scheme']}" data-art="{art}">
 <div class="pair">
 <div class="slide title" style="background-color:{r['title-bg']};color:{r['title-text']}">
 <b>{escape(theme['name_zh'])}</b><span>{escape(theme['name_en'])}</span><div class="bands">{bands}</div></div>
@@ -152,7 +157,7 @@ def main():
             f"<section><h2>{heading} ({len(cards)})</h2><p>{note}</p>"
             '<div class="cards">' + "\n".join(cards) + "</div></section>\n"
         )
-    art = json.dumps(ART).replace("</", "<\\/")
+    art = json.dumps(gallery_art()).replace("</", "<\\/")
     OUTPUT.parent.mkdir(exist_ok=True)
     OUTPUT.write_text(
         f"""<!DOCTYPE html>

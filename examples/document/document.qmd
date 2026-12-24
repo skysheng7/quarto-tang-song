@@ -32,6 +32,15 @@ format:
     # Without this line it says 大唐 or 大宋.
     # seal: 盛世
 
+    # Fonts, chosen separately for Chinese and English. Open docs/fonts.html to
+    # see them all. Delete the "# " in front of a line to use it.
+    # Titles and headings:
+    # chinese-font: heavy-brush
+    # english-font: cinzel
+    # Body text:
+    # chinese-text-font: fangsong
+    # english-text-font: alegreya
+
     # true = the title gets a page of its own
     cover: false
 

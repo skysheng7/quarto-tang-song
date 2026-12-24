@@ -769,12 +769,25 @@ body.quarto-dashboard .valuebox :is(.value-box-title, .value-box-value, .bi, .bi
 .tang-ornate.tang-title-banner .quarto-title-banner {
   display: grid;
   align-content: center;
-  min-height: max(20vw, 17rem); /* the drawing is five times as wide as it is high */
-  background-image: var(--tang-art-title);
-  background-position: right bottom;
-  background-repeat: no-repeat;
-  background-size: auto 100%;
+  min-height: max(20vw, 17rem);
+  position: relative;
+  isolation: isolate;
   border-bottom: 0;
+}
+
+.tang-ornate.tang-title-banner .quarto-title-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  width: min(100%, max(55%, 30rem));
+  background-size: 100% 100%;
+  mask-image: linear-gradient(to right, transparent, black 45%);
+}
+
+.tang-ornate.tang-cover.tang-title-banner .quarto-title-banner::before {
+  width: 100%;
+  mask-image: none;
 }
 
 .tang-ornate.tang-title-banner .quarto-title-banner .quarto-title {
@@ -864,18 +877,34 @@ body.quarto-dashboard .valuebox :is(.value-box-title, .value-box-value, .bi, .bi
   .tang-ornate.tang-title-banner .quarto-title-banner {
     align-content: start;
     padding-top: 1.5rem;
-    padding-bottom: 13rem;
-    background-size: auto 12rem;
+    padding-bottom: min(57vw, 16rem);
   }
 
-  .tang-ornate.tang-cover.tang-title-banner .quarto-title-banner {
-    padding-bottom: 19rem;
-    background-size: auto 18rem;
+  .tang-ornate.tang-title-banner .quarto-title-banner::before,
+  .tang-ornate.tang-cover.tang-title-banner .quarto-title-banner::before {
+    inset: auto 0 0;
+    width: 100%;
+    height: min(56.25vw, 16rem);
+    mask-image: linear-gradient(to bottom, transparent, black 24%);
   }
 
   .tang-ornate.tang-cover.tang-title-banner .quarto-title-banner .quarto-title {
     max-width: none;
   }
+}
+
+/* Fonts chosen with `chinese-font`, `english-font` and their `-text-font` versions */
+.tang-text-font {
+  --bs-body-font-family: var(--tang-text-font);
+}
+
+.tang-text-font body {
+  font-family: var(--tang-text-font);
+}
+
+.tang-heading-font :is(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, .quarto-title .subtitle, .navbar .navbar-title, .sidebar-title, .value-box-title, .value-box-value),
+.tang-heading-font.tang-ornate .quarto-title-banner .quarto-title::after {
+  font-family: var(--tang-heading-font);
 }
 
 @media print {

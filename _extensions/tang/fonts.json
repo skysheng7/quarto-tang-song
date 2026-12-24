@@ -1,0 +1,349 @@
+{
+  "download": "https://raw.githubusercontent.com/skysheng7/tang-dynasty-quarto-template/main/fonts/",
+  "chinese": {
+    "brush-kai": {
+      "label": "Bold brush Kai",
+      "label_zh": "毛笔楷书",
+      "family": "Ma Shan Zheng",
+      "css": [
+        "https://cdn.jsdelivr.net/npm/@fontsource/ma-shan-zheng@5/400.css"
+      ],
+      "print": [
+        {
+          "file": "MaShanZheng-Regular.ttf",
+          "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/mashanzheng/MaShanZheng-Regular.ttf"
+        }
+      ],
+      "pair": "kaushan-script",
+      "best_for": "titles"
+    },
+    "clean-kai": {
+      "label": "Clean pen Kai",
+      "label_zh": "清秀楷书",
+      "family": "LXGW WenKai TC",
+      "print_family": "霞鶩文楷 TC",
+      "css": [
+        "https://cdn.jsdelivr.net/npm/@fontsource/lxgw-wenkai-tc@5/400.css",
+        "https://cdn.jsdelivr.net/npm/@fontsource/lxgw-wenkai-tc@5/700.css"
+      ],
+      "print": [
+        {
+          "file": "LXGWWenKaiTC-Regular.ttf",
+          "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/lxgwwenkaitc/LXGWWenKaiTC-Regular.ttf"
+        },
+        {
+          "file": "LXGWWenKaiTC-Bold.ttf",
+          "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/lxgwwenkaitc/LXGWWenKaiTC-Bold.ttf"
+        }
+      ],
+      "pair": "lato-light",
+      "best_for": "titles and text"
+    },
+    "fangsong": {
+      "label": "Slender Fangsong",
+      "label_zh": "仿宋",
+      "family": "Zhuque Fangsong (technical preview)",
+      "css": [
+        "https://cdn.jsdelivr.net/npm/@chinese-fonts/zqfs@3/dist/ZhuqueFangsong-Regular/result.css"
+      ],
+      "print_family": "Tang Fangsong",
+      "print": [
+        {
+          "file": "TangFangsong.ttf",
+          "zip": "fangsong.zip"
+        }
+      ],
+      "pair": "alegreya",
+      "best_for": "titles and text"
+    },
+    "song": {
+      "label": "Classic Song",
+      "label_zh": "宋体",
+      "family": "Noto Serif SC",
+      "css": [
+        "https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/400.css",
+        "https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5/700.css"
+      ],
+      "print": [
+        {
+          "file": "NotoSerifSC-Regular.otf",
+          "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Serif/SubsetOTF/SC/NotoSerifSC-Regular.otf"
+        },
+        {
+          "file": "NotoSerifSC-Bold.otf",
+          "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Serif/SubsetOTF/SC/NotoSerifSC-Bold.otf"
+        }
+      ],
+      "pair": "cormorant-garamond",
+      "best_for": "titles and text"
+    },
+    "condensed-song": {
+      "label": "Tall condensed Song",
+      "label_zh": "长宋",
+      "family": "Tang Condensed Song",
+      "pieces": true,
+      "print": [
+        {
+          "file": "TangCondensedSong.otf",
+          "zip": "condensed-song.zip"
+        }
+      ],
+      "pair": "instrument-serif",
+      "best_for": "titles"
+    },
+    "woodblock-song": {
+      "label": "Woodblock-print Song",
+      "label_zh": "刻本宋体",
+      "family": "Tang Woodblock Song",
+      "pieces": true,
+      "print": [
+        {
+          "file": "TangWoodblockSong.ttf",
+          "zip": "woodblock-song.zip"
+        }
+      ],
+      "pair": "crimson-pro",
+      "best_for": "titles"
+    },
+    "letterpress": {
+      "label": "Rough letterpress",
+      "label_zh": "旧铅字",
+      "family": "Huiwen-mincho",
+      "css": [
+        "https://cdn.jsdelivr.net/npm/@chinese-fonts/hwmct@3/dist/%E6%B1%87%E6%96%87%E6%98%8E%E6%9C%9D%E4%BD%93/result.css"
+      ],
+      "print_family": "Tang Letterpress",
+      "print": [
+        {
+          "file": "TangLetterpress.ttf",
+          "zip": "letterpress.zip"
+        }
+      ],
+      "pair": "caudex",
+      "best_for": "titles and text"
+    },
+    "heavy-brush": {
+      "label": "Heavy rough brush",
+      "label_zh": "浓墨大字",
+      "family": "Tang Heavy Brush",
+      "pieces": true,
+      "print": [
+        {
+          "file": "TangHeavyBrush.otf",
+          "zip": "heavy-brush.zip"
+        }
+      ],
+      "pair": "yuji-boku",
+      "best_for": "titles"
+    },
+    "running": {
+      "label": "Running script",
+      "label_zh": "行书",
+      "family": "Zhi Mang Xing",
+      "css": [
+        "https://cdn.jsdelivr.net/npm/@fontsource/zhi-mang-xing@5/400.css"
+      ],
+      "print": [
+        {
+          "file": "ZhiMangXing-Regular.ttf",
+          "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/zhimangxing/ZhiMangXing-Regular.ttf"
+        }
+      ],
+      "pair": "kaushan-script",
+      "best_for": "titles"
+    },
+    "clerical": {
+      "label": "Clerical script",
+      "label_zh": "隶书",
+      "computer": {
+        "darwin": [
+          "Libian SC",
+          "Baoli SC"
+        ],
+        "mingw32": [
+          "LiSu",
+          "STLiti"
+        ]
+      },
+      "like": "brush-kai",
+      "pair": "instrument-serif",
+      "best_for": "titles"
+    },
+    "wei-stele": {
+      "label": "Wei stele",
+      "label_zh": "魏碑",
+      "computer": {
+        "darwin": [
+          "Weibei SC"
+        ],
+        "mingw32": [
+          "STXinwei"
+        ]
+      },
+      "like": "brush-kai",
+      "pair": "quattrocento-sans",
+      "best_for": "titles"
+    }
+  },
+  "english": {
+    "eb-garamond": {
+      "label": "Classic book serif",
+      "family": "EB Garamond",
+      "css": [
+        "https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5/400.css",
+        "https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5/500.css",
+        "https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5/700.css"
+      ],
+      "print": [
+        "EBGaramond-Regular.ttf",
+        "EBGaramond-Bold.ttf"
+      ],
+      "best_for": "titles and text"
+    },
+    "source-serif": {
+      "label": "Sturdy text serif",
+      "family": "Source Serif 4",
+      "css": [
+        "https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/400.css",
+        "https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/400-italic.css",
+        "https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5/700.css"
+      ],
+      "print": [
+        "SourceSerif4-Regular.ttf",
+        "SourceSerif4-Bold.ttf"
+      ],
+      "best_for": "titles and text"
+    },
+    "crimson-pro": {
+      "label": "Book serif",
+      "family": "Crimson Pro",
+      "css": [
+        "https://cdn.jsdelivr.net/npm/@fontsource/crimson-pro@5/400.css",
+        "https://cdn.jsdelivr.net/npm/@fontsource/crimson-pro@5/400-italic.css",
+        "https://cdn.jsdelivr.net/npm/@fontsource/crimson-pro@5/700.css"
+      ],
+      "print": [
+        "CrimsonPro-Regular.ttf",
+        "CrimsonPro-Bold.ttf"
+      ],
+      "best_for": "titles and text"
+    },
+    "alegreya": {
+      "label": "Lively calligraphic serif",
+      "family": "Alegreya",
+      "css": [
+        "https://cdn.jsdelivr.net/npm/@fontsource/alegreya@5/400.css",
+        "https://cdn.jsdelivr.net/npm/@fontsource/alegreya@5/400-italic.css",
+        "https://cdn.jsdelivr.net/npm/@fontsource/alegreya@5/700.css"
+      ],
+      "print": [
+        "Alegreya-Regular.ttf",
+        "Alegreya-Bold.ttf"
+      ],
+      "best_for": "titles and text"
+    },
+    "caudex": {
+      "label": "Old manuscript serif",
+      "family": "Caudex",
+      "css": [
+        "https://cdn.jsdelivr.net/npm/@fontsource/caudex@5/400.css",
+        "https://cdn.jsdelivr.net/npm/@fontsource/caudex@5/400-italic.css",
+        "https://cdn.jsdelivr.net/npm/@fontsource/caudex@5/700.css"
+      ],
+      "print": [
+        "Caudex-Regular.ttf",
+        "Caudex-Bold.ttf"
+      ],
+      "best_for": "titles and text"
+    },
+    "cormorant-garamond": {
+      "label": "Fine display serif",
+      "family": "Cormorant Garamond",
+      "css": [
+        "https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/400.css",
+        "https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/400-italic.css",
+        "https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/700.css"
+      ],
+      "print": [
+        "CormorantGaramond-Regular.ttf",
+        "CormorantGaramond-Bold.ttf"
+      ],
+      "best_for": "titles and text"
+    },
+    "instrument-serif": {
+      "label": "Tall condensed serif",
+      "family": "Instrument Serif",
+      "css": [
+        "https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5/400.css"
+      ],
+      "print": [
+        "InstrumentSerif-Regular.ttf"
+      ],
+      "best_for": "titles"
+    },
+    "cinzel": {
+      "label": "Carved capitals",
+      "family": "Cinzel",
+      "css": [
+        "https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5/400.css",
+        "https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5/500.css",
+        "https://cdn.jsdelivr.net/npm/@fontsource/cinzel@5/700.css"
+      ],
+      "print": [
+        "Cinzel-Regular.ttf",
+        "Cinzel-Bold.ttf"
+      ],
+      "best_for": "titles"
+    },
+    "lato-light": {
+      "label": "Light sans",
+      "family": "Lato",
+      "css": [
+        "https://cdn.jsdelivr.net/npm/@fontsource/lato@5/300.css",
+        "https://cdn.jsdelivr.net/npm/@fontsource/lato@5/300-italic.css",
+        "https://cdn.jsdelivr.net/npm/@fontsource/lato@5/700.css"
+      ],
+      "print": [
+        "Lato-Light.ttf",
+        "Lato-Bold.ttf"
+      ],
+      "best_for": "titles and text"
+    },
+    "quattrocento-sans": {
+      "label": "Warm sans",
+      "family": "Quattrocento Sans",
+      "css": [
+        "https://cdn.jsdelivr.net/npm/@fontsource/quattrocento-sans@5/400.css",
+        "https://cdn.jsdelivr.net/npm/@fontsource/quattrocento-sans@5/400-italic.css",
+        "https://cdn.jsdelivr.net/npm/@fontsource/quattrocento-sans@5/700.css"
+      ],
+      "print": [
+        "QuattrocentoSans-Regular.ttf",
+        "QuattrocentoSans-Bold.ttf"
+      ],
+      "best_for": "titles and text"
+    },
+    "kaushan-script": {
+      "label": "Brush script",
+      "family": "Kaushan Script",
+      "css": [
+        "https://cdn.jsdelivr.net/npm/@fontsource/kaushan-script@5/400.css"
+      ],
+      "print": [
+        "KaushanScript-Regular.ttf"
+      ],
+      "best_for": "titles"
+    },
+    "yuji-boku": {
+      "label": "Rough brush",
+      "family": "Yuji Boku",
+      "css": [
+        "https://cdn.jsdelivr.net/npm/@fontsource/yuji-boku@5/latin-400.css"
+      ],
+      "print": [
+        "YujiBoku-Regular.ttf"
+      ],
+      "best_for": "titles"
+    }
+  }
+}

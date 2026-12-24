@@ -3,23 +3,23 @@
     "default": "baoxiang",
     "corner": "baoxiang",
     "subjects": {
-      "baoxiang": ["flower", "horse"],
-      "horse": ["moon", "palace"],
-      "palace": ["roundel", "baoxiang"],
-      "peony": ["moon", "palace"],
-      "plum": ["moon", "horse"],
-      "lotus": ["roundel", "baoxiang"],
-      "mountains": ["roundel", "palace"]
+      "baoxiang": "horse",
+      "horse": "palace",
+      "palace": "baoxiang",
+      "peony": "palace",
+      "plum": "horse",
+      "lotus": "baoxiang",
+      "mountains": "palace"
     }
   },
   "song": {
     "default": "mountains",
     "corner": "plum",
     "subjects": {
-      "mountains": ["roundel", "crane"],
-      "plum": ["moon", "mountains"],
-      "crane": ["moon", "lotus"],
-      "lotus": ["roundel", "plum"]
+      "mountains": "crane",
+      "plum": "mountains",
+      "crane": "lotus",
+      "lotus": "plum"
     }
   }
 }

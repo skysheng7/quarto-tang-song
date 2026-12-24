@@ -67,6 +67,8 @@ There are two examples to copy from:
 | `dynasty` | `tang` or `song` artwork. Used with `ornate`. | The dynasty of the palette, or `tang` for general palettes |
 | `seal` | One, two or four characters for the red seal on the `ornate` title, or `false` for no seal. | `大唐` or `大宋` |
 | `cover` | `true` gives a web page a tall title, or a PDF a title page. | `false` |
+| `chinese-font`, `english-font` | Fonts for titles and headings. See [Fonts](#fonts). | A font on the computer |
+| `chinese-text-font`, `english-text-font` | Fonts for body text. | A font on the computer |
 | `web-fonts` | `true` downloads the fonts from jsDelivr when the slides or pages open. `false` uses fonts already on the computer. | `false` |
 
 All the usual Quarto options for [slides](https://quarto.org/docs/reference/formats/presentations/revealjs.html), [web pages](https://quarto.org/docs/reference/formats/html.html) and [PDFs](https://quarto.org/docs/reference/formats/typst.html) work too.
@@ -75,7 +77,7 @@ All the usual Quarto options for [slides](https://quarto.org/docs/reference/form
 
 ![Eight Tang and Song palettes with their title paintings](docs/artwork.png)
 
-Each ornate palette has a title painting and a companion for section slides. The paintings keep their mineral and ink colors. The palette supplies the ground, frame, seal and border.
+Each ornate palette has a title painting and a companion for section slides. The same palette colors the paper, distant scenery, foreground, seal and border. Tang clouds and ribbons stretch along the lower edge. Song landscapes leave open water and mist around the title.
 
 | Subject | Try this palette | Reference from `images_examples` |
 |---|---|---|
@@ -124,8 +126,35 @@ To choose the jobs yourself, add the palette to `palettes/tuned_roles.json`.
 
 The illustrations are original AI-generated interpretations of the references. The template ships the cutouts and SVG layouts. It does not need the reference photos or a generation tool to render.
 
-In [the motifs folder](_extensions/tang/motifs), edit `subjects.json` to pair a palette with a painting. In `scenes.json`, each pair lists the frame followed by the subject for section slides. A new palette or an incompatible dynasty override uses that dynasty’s default. To replace a painting, supply square transparent PNGs in `paintings/` with the same `-2d.png` and `-3d.png` names. Run `python scripts/build_gallery.py` to refresh the [gallery](docs/index.html).
+In [the motifs folder](_extensions/tang/motifs), edit `subjects.json` to pair a palette with a painting. In `scenes.json`, each title subject maps to a companion for section slides. A new palette or an incompatible dynasty override uses that dynasty’s default.
+
+[painting.lua](_extensions/tang/painting.lua) maps pigment colors to palette swatches at render time. It rewrites the color table of each indexed PNG, keeping transparency, brushwork and relief shading. In `paintings/`, the `tang-*` and `song-*` files are full-width 16∶9 scrolls. Mountains use the Song scroll alone. Other subjects use square, transparent foregrounds. Export replacements as indexed PNGs with the same `-2d.png` and `-3d.png` names. Run `python scripts/build_gallery.py` with Quarto installed to refresh the [gallery](docs/index.html).
 
 ## Fonts
 
-Chinese headings use a Kai font and Chinese body text uses a Song font. In slides and web pages, `web-fonts: true` makes these LXGW WenKai and Noto Serif SC, with EB Garamond and Source Serif 4 for English. All four use the SIL Open Font License.
+Choose the Chinese and English fonts separately, for titles and for body text:
+
+```yaml
+format:
+  tang-revealjs:
+    chinese-font: heavy-brush
+    english-font: cinzel
+    chinese-text-font: fangsong
+    english-text-font: alegreya
+```
+
+Open `docs/fonts.html` in a browser to see every font, try combinations and copy the lines. All four settings are optional, and they work in slides, web pages and PDFs.
+
+- **Chinese:** `brush-kai`, `clean-kai`, `fangsong`, `song`, `condensed-song`, `woodblock-song`, `letterpress`, `heavy-brush`, `running`, `clerical`, `wei-stele`
+- **English:** `eb-garamond`, `source-serif`, `crimson-pro`, `alegreya`, `caudex`, `cormorant-garamond`, `instrument-serif`, `cinzel`, `lato-light`, `quattrocento-sans`, `kaushan-script`, `yuji-boku`
+
+A few things to know:
+
+- `clerical` and `wei-stele` use fonts that some computers already have, because there is no free one to include. Without them, they look like `brush-kai`.
+- `brush-kai`, `running` and `fangsong` lack many traditional characters. Another font fills those in.
+- Slides and web pages load most fonts from the internet when they open.
+- The first PDF with a Chinese font may need the internet, to download that font once.
+
+Without these settings, Chinese headings use a Kai font, Chinese body text uses a Song font, and both come from the computer. In slides and web pages, `web-fonts: true` makes these LXGW WenKai and Noto Serif SC, with EB Garamond and Source Serif 4 for English.
+
+All the fonts can be shared freely. `fonts/README.md` lists their sources and licenses.
