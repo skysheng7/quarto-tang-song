@@ -27,6 +27,26 @@ def make_fonts(fonts, text):
     for name in ['OFL.txt','README.md']:
         shutil.copyfile(ROOT/'fonts'/name,OUT/'fonts'/name)
 
+def make_site_font(fonts, samples):
+    """The brush font behind the site's own Chinese text, with every character that appears on it."""
+    from build_font_gallery import font_bytes
+    from build_fonts import rename
+    from fontTools import subset
+    pages = [re.sub(r'base64,[^"]*', '', (ROOT/'docs'/name).read_text())
+             for name in ('index.html','palettes.html','fonts.html','studio.js')]
+    text = ''.join([*pages, (EXT/'palettes.json').read_text(), *(f['label_zh'] for f in fonts['chinese'].values()), *samples.values()])
+    wanted = {ord(c) for c in text if '\u3000' <= c <= '\u9fff' or '\uff00' <= c <= '\uffef'}
+    options = subset.Options(flavor='woff2', hinting=False, notdef_outline=True)
+    font = subset.load_font(io.BytesIO(font_bytes(fonts['chinese']['brush-kai'])), options)
+    missing = wanted - set(font.getBestCmap())
+    assert not missing, 'The site font lacks ' + ''.join(map(chr, sorted(missing)))
+    glyphs = subset.Subsetter(options)
+    glyphs.populate(unicodes=wanted)
+    glyphs.subset(font)
+    rename(font, 'Sample Clerical Web')
+    subset.save_font(font, str(OUT/'fonts/clerical-web.woff2'), options)
+    print('Site font has', len(wanted), 'Chinese characters.')
+
 def make_art():
     # Store one PNG pixel stream per image. Only the small indexed color tables
     # differ between palettes. Fetch just the selected palette and its paintings.
@@ -51,6 +71,7 @@ def main():
     samples = {p.name:p.read_text() for p in SRC.iterdir() if p.suffix in ('.qmd','.yml')}
     if '--fonts' in sys.argv:
         make_fonts(fonts, ''.join(samples.values())+'大唐宋长安设色宮阙山水丹青')
+        make_site_font(fonts, samples)
     if '--frames' in sys.argv:
         subprocess.run([sys.executable,str(SRC/'shells.py')],check=True)
     make_art()

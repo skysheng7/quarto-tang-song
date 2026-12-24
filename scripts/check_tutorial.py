@@ -23,6 +23,7 @@ for asset in ["index.html", "studio.js", "studio.css", "compile.js", "fonts.html
     assert (DOCS / asset).stat().st_size > 0, asset
 with gzip.open(ASSETS / "vendor/compiler.gz") as wasm:
     assert wasm.read(4) == b"\0asm"
+assert (ASSETS / "fonts/clerical-web.woff2").read_bytes()[:4] == b"wOF2"
 for language in ["english", "chinese"]:
     for key, font in catalog["fonts"][language].items():
         file = ASSETS / "fonts" / (font.get("like", key) + ".ttf")

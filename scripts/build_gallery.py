@@ -27,7 +27,7 @@ i { all: unset; }
 .cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 28px 24px; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; border-radius: 5px; overflow: hidden; box-shadow: 0 0 0 1px var(--line), 0 6px 20px #38230d12; }
 .slide { position: relative; aspect-ratio: 16/9; padding: 12px; overflow: hidden;
-  font: 10px/1.45 Palatino, "Palatino Linotype", "Songti SC", "Noto Serif SC", serif;
+  font: 10px/1.45 var(--clerical), Palatino, "Palatino Linotype", serif;
   background-size: cover; background-position: right bottom; background-repeat: no-repeat; }
 .title b { max-width: 58%; display: block; margin-top: 14px; font: 400 18px/1.2 var(--book); }
 .title span { display: block; max-width: 48%; font: 12px/1.25 var(--book); margin-top: 3px; }

@@ -5,7 +5,7 @@ nav a[aria-current] { color: var(--red); font-weight: 600; }
 main h2 { font-size: 32px; margin: 44px 0 10px; }
 main p { max-width: 66ch; }
 .cards { display: grid; margin-top: 20px; }
-main button { font: 13px/1.35 ui-monospace, Menlo, Consolas, monospace; padding: 7px 10px; }
+main button { font: 13px/1.35 var(--clerical), ui-monospace, Menlo, Consolas, monospace; padding: 7px 10px; }
 """.strip()
 
 

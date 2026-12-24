@@ -153,7 +153,8 @@ function paintFrame(w,p,art,dynasty) {
   const set=(k,v)=>root.style.setProperty('--tang-'+k,v);
   Object.entries(p.roles).forEach(([k,v])=>set(k,v));
   // Clerical and Wei stele use the reader's own font first, as in Quarto.
-  const stack=key=>[...Object.values(fonts(key)[state[key]].computer||{}).flat(),family(resolve(key))].map(f=>'"'+f+'"').join();
+  // Clerical uses the same faces as the site itself (studio.css), so the two always match.
+  const stack=key=>state[key]==='clerical'?'Clerical,ClericalWeb':[...Object.values(fonts(key)[state[key]].computer||{}).flat(),family(resolve(key))].map(f=>'"'+f+'"').join();
   set('heading-font',stack('english-font')+','+stack('chinese-font')+',serif');
   set('text-font',stack('english-text-font')+','+stack('chinese-text-font')+',serif');
   set('bands',band);
@@ -161,6 +162,9 @@ function paintFrame(w,p,art,dynasty) {
   set('seal',dynasty==='tang'?'"大\\a 唐"':'"大\\a 宋"');
   if(art){set('art-border',url(art.border));if(art.corner)set('art-corner',url(art.corner))}
   let css=[...new Set(names)].map(name=>'@font-face{font-family:"'+family(name)+'";src:url("fonts/'+name+'.ttf")}').join('');
+  if(fontKeys.some(k=>state[k]==='clerical'))
+    for(const rule of document.styleSheets[0].cssRules)
+      if(rule instanceof CSSFontFaceRule && rule.style.fontFamily.includes('Clerical')) css+=rule.cssText.replace(/url\("?assets\//g,m=>m.replace('assets/',''));
   if(state.format==='slides'){
     const title=doc.querySelector('#title-slide'),sec=doc.querySelector('section.tang-section');
     title.dataset.backgroundColor=p.roles['title-bg'];sec.dataset.backgroundColor=p.roles['section-bg'];

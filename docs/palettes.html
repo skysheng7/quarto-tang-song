@@ -10,7 +10,7 @@ nav a[aria-current] { color: var(--red); font-weight: 600; }
 main h2 { font-size: 32px; margin: 44px 0 10px; }
 main p { max-width: 66ch; }
 .cards { display: grid; margin-top: 20px; }
-main button { font: 13px/1.35 ui-monospace, Menlo, Consolas, monospace; padding: 7px 10px; }
+main button { font: 13px/1.35 var(--clerical), ui-monospace, Menlo, Consolas, monospace; padding: 7px 10px; }
 i { all: unset; }
 .filters { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 12px 0; background: var(--paper); }
 .filters div { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -19,7 +19,7 @@ i { all: unset; }
 .cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 28px 24px; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; border-radius: 5px; overflow: hidden; box-shadow: 0 0 0 1px var(--line), 0 6px 20px #38230d12; }
 .slide { position: relative; aspect-ratio: 16/9; padding: 12px; overflow: hidden;
-  font: 10px/1.45 Palatino, "Palatino Linotype", "Songti SC", "Noto Serif SC", serif;
+  font: 10px/1.45 var(--clerical), Palatino, "Palatino Linotype", serif;
   background-size: cover; background-position: right bottom; background-repeat: no-repeat; }
 .title b { max-width: 58%; display: block; margin-top: 14px; font: 400 18px/1.2 var(--book); }
 .title span { display: block; max-width: 48%; font: 12px/1.25 var(--book); margin-top: 3px; }

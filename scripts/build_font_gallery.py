@@ -101,6 +101,8 @@ def chinese_card(name, font):
     if "computer" in font:
         own = [family for families in font["computer"].values() for family in families]
         families = ", ".join(f"'{family}'" for family in own) + f", 'show-{font['like']}'"
+        if name == "clerical":
+            families = "Clerical, ClericalWeb"  # the same faces as the rest of the site, from studio.css
         note += f" Uses {' or '.join(own)} from the reader's computer. Without them it looks like {font['like']}."
     return card(name, f"{font['label']} {font['label_zh']}", families, CHINESE_TITLE, CHINESE_TEXT, note)
 

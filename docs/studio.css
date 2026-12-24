@@ -1,9 +1,13 @@
 @font-face{font-family:Book;src:url(assets/fonts/alegreya.ttf)}
-@font-face{font-family:Brush;src:url(assets/fonts/brush-kai.ttf)}
-:root{--ink:#282824;--red:#982b2f;--line:#dfd9cf;--muted:#68665f;--paper:#f9f7f2;--clerical:"Libian SC","Baoli SC",LiSu,STLiti,"Kaiti SC",STKaiti,KaiTi,Brush;--book:Book,var(--clerical),Georgia,serif}
+/* All Chinese on the site. One face, so a page never mixes scripts: the reader's own clerical font
+   (local() needs the PostScript name in some browsers), or a brush font with every character used here.
+   The range leaves Latin letters to the next font in each list. */
+@font-face{font-family:Clerical;src:local("STLibianSC-Regular"),local("Libian SC"),local("STBaoliSC-Regular"),local("Baoli SC"),local("LiSu"),local("STLiti"),url(assets/fonts/clerical-web.woff2) format("woff2");unicode-range:U+2E80-9FFF,U+F900-FAFF,U+FF00-FFEF}
+@font-face{font-family:ClericalWeb;src:url(assets/fonts/clerical-web.woff2) format("woff2");unicode-range:U+2E80-9FFF,U+F900-FAFF,U+FF00-FFEF}
+:root{--ink:#282824;--red:#982b2f;--line:#dfd9cf;--muted:#68665f;--paper:#f9f7f2;--clerical:Clerical,ClericalWeb;--book:var(--clerical),Book,Georgia,serif}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--paper);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+body{margin:0;background:var(--paper);font:15px/1.55 var(--clerical),-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
 .wrap{width:min(1392px,92%);margin:auto}
 a{color:var(--red);text-underline-offset:4px}
 header{border-bottom:1px solid var(--line)}
@@ -20,7 +24,7 @@ h3{font-size:26px}
 .intro,.row,.under,.tools,.primary{justify-content:space-between}
 .intro{margin:36px 0 26px;align-items:flex-end}
 p,#hint,small,footer{color:var(--muted)}
-.eyebrow{font:600 11px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.16em;color:var(--red)}
+.eyebrow{font:600 11px/1.5 var(--clerical),-apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.16em;color:var(--red)}
 button,select,.primary,#downloads a{font-weight:500;line-height:1.35;font-family:inherit;font-size:14px;color:var(--ink);padding:10px 14px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:#fffefa}
 button:hover,select:hover,#downloads a:hover{border-color:var(--red)}
 :focus-visible{outline:3px solid #b87543;outline-offset:3px}
@@ -73,7 +77,7 @@ select{padding:9px 7px;background-color:white;text-overflow:ellipsis}
 .guide p,.tips p{margin:12px 0 16px;max-width:66ch}
 .guide h3:not(:first-child){margin-top:30px}
 i{font:16px var(--book);display:inline-grid;place-items:center;width:26px;height:26px;border:1px solid var(--red);color:var(--red);border-radius:50%;margin-right:12px;vertical-align:middle}
-pre,code{font:13px/1.7 ui-monospace,Menlo,monospace}
+pre,code{font:13px/1.7 var(--clerical),ui-monospace,Menlo,monospace}
 pre{padding:16px;background:#eeeae1;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere}
 #yaml{margin-top:12px;padding:22px;background:#193934;color:#fff5da}
 .code{position:relative}
