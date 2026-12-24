@@ -2,14 +2,14 @@
 
 Bilingual slides, websites and PDFs with 127 color palettes and artwork inspired by Tang and Song paintings.
 
-[**Try High Tang Splendor 盛唐气象 →**](https://skysheng7.github.io/tang-dynasty-quarto-template/?palette=sheng-tang-qi-xiang) · [Slides](template.qmd) · [Website](examples/website) · [PDF](examples/document/document.pdf)
+[**Try the live preview →**](https://skysheng7.github.io/quarto-tang-song/) · [Slides](template.qmd) · [Website](examples/website) · [PDF](examples/document/document.pdf)
 
-[![High Tang Splendor, Autumn Haze, Malachite Lotus and Pale Purple and Apricot Gold, with palette names and color swatches.](docs/pairings.png)](https://skysheng7.github.io/tang-dynasty-quarto-template/?palette=sheng-tang-qi-xiang)
+[![Tang — Autumn Haze, Malachite Lotus, Pale Purple and Apricot Gold, Amber Agarwood, Night Banquet in Chang’an. Song — Loquats in Night Rain, Lotus Pink and Rosewood, and A Thousand Li of Rivers and Mountains.](docs/pairings.png)](https://skysheng7.github.io/quarto-tang-song/)
 
 <details>
 <summary><strong>See all 127 palettes</strong> · 62 Tang, 40 Song, 25 general</summary>
 
-[Browse painted examples](https://skysheng7.github.io/tang-dynasty-quarto-template/palettes.html) · [Open the full-size chart](palettes/palettes_preview.png)
+[Browse painted examples](https://skysheng7.github.io/quarto-tang-song/palettes.html) · [Open the full-size chart](palettes/palettes_preview.png)
 
 [![All 127 palettes, grouped by dynasty](palettes/palettes_preview.png)](palettes/palettes_preview.png)
 
@@ -27,7 +27,7 @@ Set `depth: 2d` or `depth: 3d`. For color alone, use `decoration: simple`.
 <details>
 <summary><strong>Compare 11 Chinese and 12 English fonts</strong></summary>
 
-[Try font combinations](https://skysheng7.github.io/tang-dynasty-quarto-template/fonts.html)
+[Try font combinations](https://skysheng7.github.io/quarto-tang-song/fonts.html)
 
 ![Chinese and English font samples with their Quarto setting names](docs/typefaces.png)
 
@@ -51,23 +51,23 @@ Slides and websites load web fonts by default. Use `web-fonts: false` for bundle
 Install [Quarto 1.6 or later](https://quarto.org/docs/get-started/). To start a slide deck, run this in an empty folder.
 
 ```sh
-quarto use template skysheng7/tang-dynasty-quarto-template
+quarto use template skysheng7/quarto-tang-song
 ```
 
-For an existing project, run `quarto add skysheng7/tang-dynasty-quarto-template`. Then choose a format in your `.qmd` header or `_quarto.yml`.
+For an existing project, run `quarto add skysheng7/quarto-tang-song`. Then choose a format in your `.qmd` header or `_quarto.yml`.
 
 | Slides | Website | PDF | Dashboard |
 | --- | --- | --- | --- |
 | `tang-revealjs` | `tang-html` | `tang-typst` | `tang-dashboard` |
 
-**High Tang Splendor 盛唐气象** is the default. To try another palette, change the `palette` line.
+Try **Autumn Haze 宝相秋岚** or replace `palette` with any name from the chart.
 
 ```yaml
 ---
-title: "High Tang Splendor 盛唐气象"
+title: "Autumn Haze 宝相秋岚"
 format:
   tang-revealjs:
-    palette: sheng-tang-qi-xiang
+    palette: bao-xiang-qiu-lan
     depth: 3d
 ---
 ```

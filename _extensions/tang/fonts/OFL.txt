@@ -1,5 +1,5 @@
 These fonts use the SIL Open Font License 1.1, copied below.
-Names, sources and copyright lines: https://github.com/skysheng7/tang-dynasty-quarto-template/tree/main/fonts
+Names, sources and copyright lines: https://github.com/skysheng7/quarto-tang-song/tree/main/fonts
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

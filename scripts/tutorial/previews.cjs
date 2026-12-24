@@ -11,18 +11,25 @@ async function run() {
       @font-face{font-family:Book;src:url(assets/fonts/eb-garamond.ttf)}
       body {background:#faf8f2; padding:0}
       #sheet{display:grid;grid-template-columns:repeat(2,1fr);padding:14px;gap:14px}
+      #sheet.pairings{display:flex;flex-wrap:wrap;justify-content:center}
+      .pairings figure{width:calc(50% - 7px)}
+      #sheet.pairings h2{width:100%;font-size:36px}
       figure{margin:0;overflow:hidden}
       .scene{aspect-ratio:16/9;background-size:100% 100%;padding:0 6.8%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
       .scene strong{font:normal 37px/1.2 'Kaiti SC',STKaiti,serif;letter-spacing:.065em}
-      .scene span{font:26px/1.2 Book,serif;margin-top:8px;max-width:55%}
-      .scene[data-palette="dan-zi-xing-jin"] span{text-wrap:balance}
+      .scene span{font:26px/1.2 Book,serif;margin-top:8px;max-width:55%;text-wrap:balance}
       figcaption{display:flex;align-items:center;justify-content:space-between;padding:12px 3px 6px;color:#362e27;font:17px ui-monospace,monospace}
       .swatch{display:flex;overflow:hidden;border-radius:3px;width:39%;height:16px}
       .swatch i{flex:1}
       #sheet h2{margin:8px 0 0;font:31px Book;color:#7e2525;text-align:center}
     `})
     for(const [name,items] of Object.entries({
-      pairings:[['sheng-tang-qi-xiang','3d'],['bao-xiang-qiu-lan','3d'],['shi-lv-lian-ying','2d'],['dan-zi-xing-jin','2d']],
+      pairings:[
+        ['bao-xiang-qiu-lan','3d'],['shi-lv-lian-ying','2d'],
+        ['dan-zi-xing-jin','2d'],['hu-po-chen-xiang','3d'],
+        ['chang-an-ye-yan','3d'],['pi-pa-ye-yu','2d'],
+        ['ou-he-zi-tan','2d'],['qian-li-jiang-shan','3d']
+      ],
       depth:['chang-an-ye-yan','bao-xiang-qiu-lan','bi-tan-ming-cui'].flatMap(id=>[[id,'2d'],[id,'3d']])
     })){
       await page.evaluate(async ({items,name})=>{
@@ -31,15 +38,22 @@ async function run() {
         const sheet=document.createElement('div')
         sheet.id='sheet'
         if(name==='depth')sheet.innerHTML='<h2>2D · Painting</h2><h2>3D · Paper relief</h2>'
+        sheet.className=name
+        let dynasty
         const pending=[]
         for(const [id,style] of items){
           const p=themes[id],card=cards.find(c=>c.querySelector('button').value===id)
+          if(name==='pairings' && dynasty!==p.dynasty){
+            dynasty=p.dynasty
+            const heading=document.createElement('h2')
+            heading.textContent={tang:'唐 · Tang',song:'宋 · Song'}[dynasty]
+            sheet.append(heading)
+          }
           look=style;paint(card)
           const bg=card.querySelector('.title').style.backgroundImage
           const fig=document.createElement('figure')
           fig.innerHTML='<div class="scene"><strong>'+p.name_zh+'</strong><span>'+p.name_en+'</span></div>'
           if(name==='pairings')fig.innerHTML+='<figcaption>'+id+'<div class="swatch">'+p.colors.map(c=>'<i style="background:'+c+'"></i>').join('')+'</div></figcaption>'
-          fig.firstChild.dataset.palette=id
           Object.assign(fig.firstChild.style,{backgroundImage:bg,color:p.roles['title-text']})
           sheet.append(fig)
           const img=new Image()
