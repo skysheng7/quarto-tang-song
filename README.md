@@ -1,6 +1,6 @@
 # Tang Dynasty Quarto template
 
-Quarto slides in Tang and Song dynasty colors and art, for English and Chinese content.
+Quarto slides, websites and PDF documents in Tang and Song dynasty colors and art, for English and Chinese content.
 
 ## Use it
 
@@ -24,6 +24,39 @@ format:
     depth: 3d
 ```
 
+## Websites, PDFs, books and dashboards
+
+The same settings work in other outputs. Only the format name changes:
+
+| Output | Format |
+|---|---|
+| Slides | `tang-revealjs` |
+| Website, single web page or online book | `tang-html` |
+| PDF document | `tang-typst` |
+| Dashboard | `tang-dashboard` (colors only, no artwork) |
+
+For a website, add the format to your project and use it in `_quarto.yml`:
+
+```yaml
+project:
+  type: website
+
+format:
+  tang-html:
+    palette: bi-tan-ming-cui
+    decoration: ornate
+    depth: 3d
+```
+
+Any page can choose its own palette in its own header. Add `cover: true` to the header of your home page for a tall title with large artwork.
+
+PDFs are made with Typst, which comes with Quarto, so there is nothing else to install. `cover: true` puts the title on a page of its own. Light palettes are the best choice for printing, because dark ones fill the whole page with ink.
+
+There are two examples to copy from:
+
+- **Website:** run `quarto preview examples/website`.
+- **PDF:** run `quarto preview examples/document/document.qmd`.
+
 ## Settings
 
 | Setting | Values | Default |
@@ -32,10 +65,11 @@ format:
 | `decoration` | `simple` uses color only. `ornate` adds artwork. | `simple` |
 | `depth` | `2d` is flat line art. `3d` looks like carved relief with light and shadow. Used with `ornate`. | `2d` |
 | `dynasty` | `tang` or `song` artwork. Used with `ornate`. | The dynasty of the palette, or `tang` for general palettes |
-| `seal` | One, two or four characters for the red seal on the `ornate` title slide, or `false` for no seal. | `大唐` or `大宋` |
-| `web-fonts` | `true` downloads the fonts from jsDelivr when the slides open. `false` uses fonts already on the computer. | `false` |
+| `seal` | One, two or four characters for the red seal on the `ornate` title, or `false` for no seal. | `大唐` or `大宋` |
+| `cover` | `true` gives a web page a tall title, or a PDF a title page. | `false` |
+| `web-fonts` | `true` downloads the fonts from jsDelivr when the slides or pages open. `false` uses fonts already on the computer. | `false` |
 
-All the usual [Quarto slide options](https://quarto.org/docs/reference/formats/presentations/revealjs.html) work too.
+All the usual Quarto options for [slides](https://quarto.org/docs/reference/formats/presentations/revealjs.html), [web pages](https://quarto.org/docs/reference/formats/html.html) and [PDFs](https://quarto.org/docs/reference/formats/typst.html) work too.
 
 ## Artwork
 
@@ -84,8 +118,8 @@ python scripts/draw_motifs.py
 python scripts/build_gallery.py
 ```
 
-Every drawing takes its colors from the palette. The 3D version adds one picture of light and shadow, which is the same for every palette.
+Every drawing takes its colors from the palette. The 3D version adds one picture of light and shadow, which is the same for every palette. PDFs use their own copy of it, in the files ending in `-print.png`.
 
 ## Fonts
 
-Chinese headings use a Kai font and Chinese body text uses a Song font. With `web-fonts: true` these are LXGW WenKai and Noto Serif SC, with EB Garamond and Source Serif 4 for English. All four use the SIL Open Font License.
+Chinese headings use a Kai font and Chinese body text uses a Song font. In slides and web pages, `web-fonts: true` makes these LXGW WenKai and Noto Serif SC, with EB Garamond and Source Serif 4 for English. All four use the SIL Open Font License.

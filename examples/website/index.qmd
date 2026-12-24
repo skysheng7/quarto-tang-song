@@ -1,0 +1,53 @@
+---
+title: "Tang & Song"
+subtitle: "唐宋风格网站"
+description: "A Quarto website in traditional Chinese colors, with art from two dynasties."
+cover: true # the full title drawing, for a home page
+toc: false
+---
+
+## Start here
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-4}
+::: {.card .p-3 .h-100}
+### Guide 指南
+
+Everything a page can hold: code, tables, callouts, tabs and footnotes.
+
+[Read the guide](guide.qmd)
+:::
+:::
+
+::: {.g-col-12 .g-col-md-4}
+::: {.card .p-3 .h-100}
+### Posts 文章
+
+A listing page with short posts about pigments, halls and paintings.
+
+[See the posts](posts.qmd)
+:::
+:::
+
+::: {.g-col-12 .g-col-md-4}
+::: {.card .p-3 .h-100}
+### About 关于
+
+Who made the site, and how to give each page its own palette.
+
+[About this site](about.qmd)
+:::
+:::
+
+:::
+
+## Two dynasties, two moods
+
+Tang art is full and bright. The Tang pages show a baoxiang flower (宝相花) over layered hills. Song art is quieter and leaves more of the paper empty. The Song pages show a moon gate (月洞门), misty hills and one small boat.
+
+> 行到水穷处，坐看云起时。
+>
+> 王维《终南别业》
+
+[Choose a palette](guide.qmd#colors-and-artwork){.btn .btn-primary}

@@ -1,0 +1,15 @@
+---
+title: "Three pigments behind the palettes"
+description: "Azurite, malachite and cinnabar gave Chinese painting its blue, green and red."
+author: "Your name"
+date: 2026-12-20
+categories: [color, painting]
+---
+
+Many palettes in this template are named after mineral pigments.
+
+- **Azurite (石青)** is a blue copper mineral.
+- **Malachite (石绿)** is a green copper mineral, often found next to azurite.
+- **Cinnabar (朱砂)** is a red mercury mineral. It also colors the paste used for seals.
+
+Painters ground the minerals to powder and mixed them with glue. Blue and green together gave a whole style its name: blue-green landscape (青绿山水).

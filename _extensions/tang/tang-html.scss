@@ -1,0 +1,898 @@
+/*-- scss:defaults --*/
+
+// Real colors come from palettes.json through the --tang-* variables below.
+// Sass needs plain values here because Quarto calculates with some of them.
+$body-bg: #EEEAD9 !default;
+$body-color: #2D4F51 !default;
+$link-color: #2F6664 !default;
+$primary: #2F6664 !default;
+$navbar-bg: #2D4F51 !default;
+$navbar-fg: #F5F0E3 !default;
+$footer-bg: #EEEAD9 !default;
+$footer-fg: #2D4F51 !default;
+
+// Body: Song style serif. Headings: Kai (regular script) for Chinese.
+$font-family-sans-serif: "Source Serif 4", "Palatino Linotype", Palatino, "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, serif !default;
+$headings-font-family: "EB Garamond", "Palatino Linotype", Palatino, "LXGW WenKai", "Kaiti SC", STKaiti, KaiTi, "Noto Serif SC", serif !default;
+$headings-font-weight: 500 !default;
+$headings-line-height: 1.25 !default;
+$line-height-base: 1.7 !default;
+$h1-font-size: 2.4rem !default;
+$h2-font-size: 1.8rem !default;
+$h3-font-size: 1.35rem !default;
+$border-radius: 0 !default;
+$border-radius-sm: 0 !default;
+$border-radius-lg: 0 !default;
+$enable-negative-margins: true !default;
+
+/*-- scss:rules --*/
+
+:root,
+[data-bs-theme] {
+  --bs-body-bg: var(--tang-bg);
+  --bs-body-color: var(--tang-text);
+  --bs-emphasis-color: var(--tang-text);
+  --bs-secondary-color: var(--tang-muted);
+  --bs-tertiary-color: var(--tang-muted);
+  --bs-secondary-bg: var(--tang-panel);
+  --bs-tertiary-bg: var(--tang-panel);
+  --bs-heading-color: var(--tang-heading);
+  --bs-link-color: var(--tang-link);
+  --bs-link-hover-color: var(--tang-heading);
+  --bs-border-color: var(--tang-line);
+  --bs-border-color-translucent: var(--tang-line);
+  --bs-primary: var(--tang-link);
+  --bs-code-color: var(--tang-code-function);
+  --quarto-body-bg: var(--tang-bg);
+  --quarto-body-color: var(--tang-text);
+  --quarto-text-muted: var(--tang-muted);
+  --quarto-border-color: var(--tang-line);
+  --quarto-hl-co-color: var(--tang-code-comment);
+  --quarto-hl-fu-color: var(--tang-code-function);
+  --mermaid-bg-color: var(--tang-bg);
+  --mermaid-edge-color: var(--tang-muted);
+  --mermaid-fg-color: var(--tang-text);
+  --mermaid-fg-color--lighter: var(--tang-text);
+  --mermaid-fg-color--lightest: var(--tang-muted);
+  --mermaid-label-bg-color: var(--tang-bg);
+  --mermaid-label-fg-color: var(--tang-text);
+  --mermaid-node-bg-color: var(--tang-panel);
+  --mermaid-node-fg-color: var(--tang-text);
+}
+
+body,
+body.fullcontent,
+body.quarto-light,
+body.quarto-dark {
+  background-color: var(--tang-bg);
+  color: var(--tang-text);
+}
+
+::selection {
+  background: var(--tang-text);
+  color: var(--tang-bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--tang-accent);
+  outline-offset: 2px;
+}
+
+/* Text */
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  color: var(--tang-heading);
+  font-weight: 500;
+  opacity: 1;
+  text-wrap: balance;
+}
+
+main h2,
+main .h2 {
+  margin-top: 2.6rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--tang-line);
+}
+
+a {
+  color: var(--tang-link);
+}
+
+a:hover {
+  color: var(--tang-heading);
+}
+
+main a:not(.btn, .nav-link) {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+main li::marker {
+  color: var(--tang-accent);
+}
+
+.blockquote,
+blockquote {
+  margin: 1.5rem 0;
+  padding: 0.1rem 0 0.1rem 1.2rem;
+  border-left: 3px solid var(--tang-accent);
+  color: inherit;
+}
+
+figcaption,
+.figure-caption,
+caption,
+.table > caption,
+.column-margin,
+aside,
+.quarto-title-meta-heading,
+.quarto-listing .listing-date,
+.quarto-listing .listing-author,
+.quarto-listing .listing-reading-time {
+  color: var(--tang-muted) !important;
+}
+
+.header-section-number,
+.chapter-number,
+.sidebar-item .chapter-number {
+  color: inherit;
+  opacity: 1;
+}
+
+kbd {
+  border: 1px solid var(--tang-line);
+  background: var(--tang-panel);
+  color: var(--tang-text);
+}
+
+hr {
+  border-color: var(--tang-line);
+  opacity: 1;
+}
+
+.text-muted,
+.text-secondary {
+  color: var(--tang-muted) !important;
+}
+
+/* Title */
+
+#title-block-header .description,
+#title-block-header .subtitle {
+  opacity: 1;
+}
+
+.quarto-title-banner {
+  margin-bottom: 1rem;
+  background-color: var(--tang-title-bg);
+  border-bottom: 1px solid var(--tang-line);
+}
+
+.quarto-title-banner,
+.quarto-title-banner :is(h1, h2, p, a, div) {
+  color: var(--tang-title-text);
+}
+
+.quarto-title-banner .quarto-title h1.title {
+  font-size: clamp(2rem, 1.3rem + 2.4vw, 3.4rem);
+  font-weight: 500;
+}
+
+.quarto-title-banner .description {
+  margin-top: 0.6rem;
+}
+
+.quarto-title-banner .subtitle {
+  margin-bottom: 0.6rem;
+  font-size: 1.3rem;
+}
+
+/* Bands of the palette's own colors, as on the simple slides */
+.tang-title-banner:not(.tang-ornate) .quarto-title-banner {
+  background-image: var(--tang-bands);
+}
+
+.tang-title-banner:not(.tang-ornate) .quarto-title-banner .quarto-title {
+  padding-right: 9vw;
+}
+
+/* Navigation */
+
+.navbar,
+#quarto-header > .quarto-secondary-nav {
+  --bs-navbar-toggler-icon-bg: none;
+  background-color: var(--tang-section-bg);
+  color: var(--tang-section-text);
+}
+
+.navbar .navbar-brand,
+.navbar .navbar-title,
+.navbar .nav-link,
+.navbar .quarto-navigation-tool,
+.quarto-secondary-nav :is(.quarto-btn-toggle, .quarto-page-breadcrumbs, .quarto-page-breadcrumbs a, li::before) {
+  color: var(--tang-section-text) !important;
+}
+
+.navbar .navbar-title {
+  font-family: $headings-font-family;
+  font-size: 1.3rem;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.45em;
+}
+
+.navbar-toggler {
+  border-color: var(--tang-section-text);
+}
+
+.navbar .bi::before,
+.quarto-secondary-nav .bi::before,
+.sidebar-tools-main .bi::before {
+  color: inherit;
+}
+
+/* Icons that Quarto draws in a fixed color */
+.navbar-toggler .navbar-toggler-icon,
+.quarto-secondary-nav .quarto-btn-toggle .bi-layout-text-sidebar-reverse::before {
+  background: currentColor;
+  color: var(--tang-section-text);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 3.500h12v1H2zM2 7.500h12v1H2zM2 11.500h12v1H2z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.dropdown-menu {
+  --bs-dropdown-bg: var(--tang-bg);
+  --bs-dropdown-color: var(--tang-text);
+  --bs-dropdown-link-color: var(--tang-text);
+  --bs-dropdown-link-hover-color: var(--tang-heading);
+  --bs-dropdown-link-hover-bg: var(--tang-panel);
+  --bs-dropdown-link-active-bg: var(--tang-panel);
+  --bs-dropdown-link-active-color: var(--tang-heading);
+  --bs-dropdown-border-color: var(--tang-line);
+}
+
+.sidebar.sidebar-navigation,
+.sidebar nav[role="doc-toc"],
+#quarto-sidebar {
+  background-color: var(--tang-bg);
+  color: var(--tang-text);
+}
+
+.sidebar .sidebar-item a,
+.sidebar .sidebar-title a,
+.sidebar nav[role="doc-toc"] > ul li > a {
+  color: var(--tang-muted);
+}
+
+.sidebar .sidebar-item a:hover,
+.sidebar nav[role="doc-toc"] ul > li > a:hover {
+  color: var(--tang-heading) !important;
+}
+
+.sidebar .sidebar-item .sidebar-item-text.active,
+.sidebar .sidebar-item a.active,
+.sidebar nav[role="doc-toc"] ul > li > a.active,
+.sidebar nav[role="doc-toc"] ul > li > ul > li > a.active {
+  border-color: var(--tang-accent) !important;
+  color: var(--tang-heading) !important;
+}
+
+.sidebar nav[role="doc-toc"] > ul li > a {
+  border-left-color: var(--tang-line);
+}
+
+.page-navigation .nav-page-previous a,
+.page-navigation .nav-page-next a,
+.quarto-page-breadcrumbs a {
+  color: var(--tang-muted);
+}
+
+.page-navigation a:hover {
+  color: var(--tang-heading);
+}
+
+.nav-footer {
+  background-color: var(--tang-bg);
+  border-top: 1px solid var(--tang-line) !important;
+  color: var(--tang-muted);
+}
+
+.nav-footer a {
+  color: var(--tang-link);
+}
+
+#quarto-back-to-top {
+  background: var(--tang-section-bg);
+  color: var(--tang-section-text);
+}
+
+/* Search */
+
+.aa-Form,
+.aa-DetachedSearchButton,
+.aa-Panel,
+.aa-DetachedContainer,
+.aa-DetachedFormContainer,
+#quarto-search-results,
+.sidebar .sidebar-search .aa-Form {
+  --aa-text-color-rgb: inherit;
+  background-color: var(--tang-bg) !important;
+  border-color: var(--tang-line) !important;
+  color: var(--tang-text) !important;
+}
+
+.aa-Input,
+.aa-SubmitIcon,
+.aa-ClearButton,
+.aa-CopyIcon,
+.aa-DetachedCancelButton,
+.aa-ItemContent :is(.search-result-title, .search-result-text, .search-result-crumbs),
+.aa-SourceNoResults,
+.aa-SourceFooter,
+.aa-Panel :is(.search-result-link, .search-result-more, .search-item) {
+  color: var(--tang-text) !important;
+}
+
+.aa-SubmitButton svg,
+.aa-SubmitIcon path {
+  color: inherit;
+  fill: currentColor;
+}
+
+.aa-Panel .aa-Item .search-item,
+.aa-Panel .aa-Item .search-item :is(.search-result-title-container, .search-result-text-container, .search-result-section, .search-result-text, .search-result-title) {
+  background-color: transparent !important;
+  color: var(--tang-text) !important;
+}
+
+.aa-Panel :is(.search-item, .search-result-doc) {
+  border-color: var(--tang-line) !important;
+}
+
+.aa-Panel .aa-Item[aria-selected="true"] {
+  background-color: var(--tang-panel);
+}
+
+.aa-Panel .aa-SourceHeader .search-result-header {
+  background-color: var(--tang-panel);
+  color: var(--tang-muted);
+}
+
+.aa-DetachedContainer {
+  border: 1px solid var(--tang-line);
+  box-shadow: none;
+}
+
+.aa-Panel mark,
+.search-match,
+mark.search-match,
+mark {
+  background: var(--tang-section-bg) !important;
+  color: var(--tang-section-text) !important;
+}
+
+.navbar #quarto-search .aa-DetachedSearchButton {
+  background: transparent !important;
+  color: var(--tang-section-text) !important;
+}
+
+.navbar #quarto-search .aa-SubmitIcon {
+  color: var(--tang-section-text) !important;
+}
+
+/* Code */
+
+div.sourceCode,
+pre.sourceCode,
+pre:not(.sourceCode):not(.mermaid) {
+  background-color: var(--tang-panel);
+  color: var(--tang-text);
+}
+
+div.sourceCode {
+  border: 0;
+  border-left: 3px solid var(--tang-line);
+  border-radius: 0;
+}
+
+.code-with-filename .code-with-filename-file {
+  background-color: var(--tang-panel);
+  border-bottom: 1px solid var(--tang-line);
+  color: var(--tang-muted);
+}
+
+.cell-output pre,
+.cell-output-stdout pre {
+  background-color: transparent !important;
+}
+
+code,
+p code:not(.sourceCode),
+li code:not(.sourceCode),
+td code:not(.sourceCode) {
+  background-color: var(--tang-panel);
+  color: var(--tang-code-function);
+}
+
+pre code,
+pre > code.sourceCode > span {
+  background-color: transparent;
+  color: var(--tang-text);
+}
+
+code span:is(.kw, .cf, .im, .ot, .pp, .bu) { color: var(--tang-code-keyword); }
+code span:is(.kw, .cf, .im) { font-weight: 700; }
+code span:is(.fu, .at, .ex) { color: var(--tang-code-function); }
+code span:is(.st, .ch, .ss, .vs, .sc) { color: var(--tang-code-string); }
+code span:is(.dv, .fl, .bn, .cn, .dt, .al, .er) { color: var(--tang-code-number); }
+code span:is(.co, .do, .an, .cv, .in, .wa) { color: var(--tang-code-comment); }
+code span:is(.op, .va) { color: var(--tang-text); }
+pre.numberSource code > span > a:first-child::before { color: var(--tang-code-comment); }
+
+.code-copy-button > .bi::before,
+.code-tools-button > .bi::before {
+  background: var(--tang-muted) !important;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M5 1h9v11H5zM6 2v9h7V2zM2 4h2v1H3v9h7v-1h1v2H2z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.code-tools-button > .bi::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5.200 4 1.200 8l4 4 .7-.7L2.600 8l3.300-3.300zM10.800 4l4 4-4 4-.7-.7L13.400 8l-3.300-3.300zM8.600 3h1l-2.200 10h-1z'/%3E%3C/svg%3E");
+}
+
+.quarto-title-banner .code-tools-button > .bi::before {
+  background: var(--tang-title-text) !important;
+}
+
+details.code-fold > summary {
+  color: var(--tang-muted);
+}
+
+/* Tables */
+
+.table,
+main table,
+.quarto-dashboard table {
+  --bs-table-color: var(--tang-text);
+  --bs-table-bg: transparent;
+  --bs-table-border-color: var(--tang-line);
+  --bs-table-striped-bg: var(--tang-panel);
+  --bs-table-striped-color: var(--tang-text);
+  --bs-table-hover-bg: var(--tang-panel);
+  --bs-table-hover-color: var(--tang-text);
+  border-top: 2px solid var(--tang-heading);
+  border-bottom: 2px solid var(--tang-heading);
+  color: var(--tang-text);
+  text-align: left;
+}
+
+main table > :not(caption) > * > * {
+  border-color: var(--tang-line);
+}
+
+main table > thead,
+main .table > thead {
+  border-top-width: 0;
+  border-bottom: 1px solid var(--tang-line);
+}
+
+main table > thead > tr > th,
+.quarto-dashboard table > thead > tr > th {
+  background-color: var(--tang-panel);
+  color: var(--tang-heading);
+}
+
+main table > tbody {
+  border-top: 0;
+}
+
+/* Callouts */
+
+div.callout.callout {
+  --tang-callout: var(--tang-note);
+  border: 0;
+  border-left: 5px solid var(--tang-callout);
+  border-radius: 0;
+  padding: 0.3rem 0.4rem;
+  background: var(--tang-panel);
+  color: var(--tang-text);
+}
+
+div.callout.callout-tip { --tang-callout: var(--tang-tip); }
+div.callout.callout-important { --tang-callout: var(--tang-important); }
+div.callout.callout-warning { --tang-callout: var(--tang-warning); }
+div.callout.callout-caution { --tang-callout: var(--tang-caution); }
+
+div.callout.callout > .callout-header {
+  background: transparent;
+  color: var(--tang-text);
+}
+
+div.callout .callout-title-container,
+div.callout .callout-body {
+  color: var(--tang-text);
+}
+
+div.callout .callout-icon::before,
+div.callout .callout-toggle::before {
+  background-image: none !important;
+  background-color: var(--tang-callout);
+  mask: var(--tang-icon) center / contain no-repeat;
+}
+
+div.callout .callout-toggle::before {
+  --tang-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m2.300 5.400.7-.7 5 5 5-5 .7.7L8 11.100z'/%3E%3C/svg%3E");
+}
+
+div.callout-note {
+  --tang-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z'/%3E%3Cpath d='M7.200 6.500h1.600v5H7.200z'/%3E%3Ccircle cx='8' cy='4.500' r='1'/%3E%3C/svg%3E");
+}
+
+div.callout-tip {
+  --tang-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 6a6 6 0 1 1 10.174 4.31c-.203.196-.359.4-.453.619l-.762 1.769A.5.5 0 0 1 10.500 13a.5.5 0 0 1 0 1 .5.5 0 0 1 0 1l-.224.447a1 1 0 0 1-.894.553H6.618a1 1 0 0 1-.894-.553L5.500 15a.5.5 0 0 1 0-1 .5.5 0 0 1 0-1 .5.5 0 0 1-.46-.302l-.761-1.770a1.964 1.964 0 0 0-.453-.618A5.984 5.984 0 0 1 2 6zm6-5a5 5 0 0 0-3.479 8.592c.263.254.514.564.676.941L5.830 12h4.342l.632-1.467c.162-.377.413-.687.676-.941A5 5 0 0 0 8 1z'/%3E%3C/svg%3E");
+}
+
+div.callout-important {
+  --tang-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z'/%3E%3Cpath d='M7.200 4h1.600v5H7.200z'/%3E%3Ccircle cx='8' cy='11' r='1'/%3E%3C/svg%3E");
+}
+
+div.callout-warning {
+  --tang-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8 .8 16 15H0zM8 3 1.800 14h12.400z'/%3E%3Cpath d='M7.200 6.500h1.600v4H7.200z'/%3E%3Ccircle cx='8' cy='12.200' r='.9'/%3E%3C/svg%3E");
+}
+
+div.callout-caution {
+  --tang-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M4.700 0h6.600L16 4.700v6.600L11.300 16H4.700L0 11.300V4.700zM5.100 1 1 5.100v5.800L5.100 15h5.800L15 10.900V5.100L10.900 1z'/%3E%3Cpath d='M7.200 4h1.600v5H7.200z'/%3E%3Ccircle cx='8' cy='11' r='1'/%3E%3C/svg%3E");
+}
+
+/* Tabs, buttons, cards and listings */
+
+.panel-tabset .nav-tabs {
+  border-bottom-color: var(--tang-line);
+}
+
+.panel-tabset .nav-tabs .nav-link {
+  border: 0;
+  color: var(--tang-muted);
+}
+
+.panel-tabset .nav-tabs .nav-link.active {
+  border-bottom: 2px solid var(--tang-accent);
+  background: transparent;
+  color: var(--tang-heading);
+}
+
+.panel-tabset .tab-content {
+  border-color: var(--tang-line);
+}
+
+.btn,
+.card {
+  border-radius: 0;
+}
+
+.card > :first-child,
+.card > section:first-child > :first-child {
+  margin-top: 0;
+}
+
+.btn-primary,
+.btn-primary:is(:hover, :focus, :active) {
+  background: var(--tang-section-bg);
+  border-color: var(--tang-section-bg);
+  color: var(--tang-section-text);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.12);
+}
+
+.btn-secondary,
+.btn-secondary:is(:hover, :focus, :active) {
+  background: var(--tang-panel);
+  border-color: var(--tang-line);
+  color: var(--tang-text);
+}
+
+.btn-outline-primary {
+  background: transparent;
+  border-color: var(--tang-link);
+  color: var(--tang-link);
+}
+
+.btn-outline-primary:is(:hover, :focus, :active) {
+  background: var(--tang-link);
+  border-color: var(--tang-link);
+  color: var(--tang-bg);
+}
+
+.quarto-title-banner .btn {
+  background: var(--tang-title-text);
+  border-color: var(--tang-title-text);
+  color: var(--tang-title-bg);
+}
+
+.card,
+.quarto-grid-item.card {
+  --bs-card-bg: var(--tang-panel);
+  --bs-card-cap-bg: transparent;
+  --bs-card-color: var(--tang-text);
+  background-color: var(--tang-panel);
+  border: 0;
+  border-top: 3px solid var(--tang-accent);
+  color: var(--tang-text);
+}
+
+.quarto-listing .listing-title,
+.quarto-listing .listing-title a,
+.quarto-listing h3 a,
+.quarto-listing .card-title {
+  color: var(--tang-heading) !important;
+}
+
+.quarto-listing a :is(.listing-description, .card-text),
+.quarto-listing .listing-description a {
+  color: var(--tang-text) !important;
+}
+
+div.quarto-post {
+  border-bottom-color: var(--tang-line);
+}
+
+.quarto-category,
+.quarto-listing .listing-category {
+  border-color: var(--tang-line) !important;
+  color: var(--tang-muted) !important;
+}
+
+.quarto-title-banner .quarto-category,
+.quarto-title-banner .quarto-category a {
+  border-color: currentColor !important;
+  color: var(--tang-title-text) !important;
+}
+
+.quarto-listing-category .category {
+  color: var(--tang-muted);
+}
+
+.quarto-listing-category .category.active {
+  color: var(--tang-heading);
+}
+
+.form-control,
+.form-select,
+.input-group-text {
+  background-color: var(--tang-bg);
+  border-color: var(--tang-line);
+  color: var(--tang-text);
+}
+
+.pagination {
+  --bs-pagination-bg: transparent;
+  --bs-pagination-color: var(--tang-link);
+  --bs-pagination-border-color: var(--tang-line);
+  --bs-pagination-active-bg: var(--tang-section-bg);
+  --bs-pagination-active-border-color: var(--tang-section-bg);
+  --bs-pagination-active-color: var(--tang-section-text);
+  --bs-pagination-disabled-bg: transparent;
+  --bs-pagination-disabled-color: var(--tang-muted);
+}
+
+#quarto-appendix.default {
+  background-color: transparent;
+  border-top-color: var(--tang-line);
+}
+
+#quarto-appendix.default .quarto-appendix-heading {
+  color: var(--tang-heading);
+}
+
+.tippy-box[data-theme~="quarto"] {
+  background-color: var(--tang-bg);
+  border-color: var(--tang-line);
+  color: var(--tang-text);
+}
+
+svg[id^="mermaid"] :is(.edgeLabel, .edgeLabel p, .labelBkg) {
+  background-color: var(--tang-bg) !important;
+  color: var(--tang-text) !important;
+}
+
+/* Dashboards */
+
+body.quarto-dashboard .card .card-header,
+body.quarto-dashboard .card .card-footer {
+  background-color: transparent;
+  border-color: var(--tang-line);
+  color: var(--tang-heading);
+}
+
+body.quarto-dashboard #quarto-dashboard-header .navbar .navbar-nav .active {
+  background: transparent;
+}
+
+body.quarto-dashboard .card .nav-tabs .nav-link {
+  border-color: transparent;
+  background: transparent;
+  color: var(--tang-muted);
+}
+
+body.quarto-dashboard .card .nav-tabs .nav-link.active {
+  border-bottom: 2px solid var(--tang-accent);
+  color: var(--tang-heading);
+}
+
+body.quarto-dashboard .bslib-sidebar-layout > .sidebar {
+  background-color: var(--tang-panel);
+  color: var(--tang-text);
+}
+
+body.quarto-dashboard .card-body > .table > :not(caption) > * > * {
+  background-color: transparent;
+}
+
+body.quarto-dashboard .card-body > table > thead,
+body.quarto-dashboard .card-body > .table > thead > tr > th {
+  border-top: 0;
+  background-color: transparent;
+}
+
+/* Value boxes keep Quarto's color names, in the colors of the palette. */
+body.quarto-dashboard .card.valuebox.bslib-card.bslib-value-box {
+  --tang-box: var(--tang-panel);
+  --tang-box-text: var(--tang-text);
+  background-color: var(--tang-box) !important;
+  color: var(--tang-box-text) !important;
+}
+
+body.quarto-dashboard .card.valuebox.bslib-card.bslib-value-box:is(.bg-primary, .bg-dark) {
+  --tang-box: var(--tang-section-bg);
+  --tang-box-text: var(--tang-section-text);
+}
+
+body.quarto-dashboard .card.valuebox.bslib-card.bslib-value-box:is(.bg-success, .bg-info, .bg-warning, .bg-danger) {
+  --tang-box-text: var(--tang-bg);
+}
+
+body.quarto-dashboard .card.valuebox.bslib-card.bslib-value-box.bg-success { --tang-box: var(--tang-tip); }
+body.quarto-dashboard .card.valuebox.bslib-card.bslib-value-box.bg-info { --tang-box: var(--tang-note); }
+body.quarto-dashboard .card.valuebox.bslib-card.bslib-value-box.bg-warning { --tang-box: var(--tang-warning); }
+body.quarto-dashboard .card.valuebox.bslib-card.bslib-value-box.bg-danger { --tang-box: var(--tang-caution); }
+
+body.quarto-dashboard .valuebox :is(.value-box-title, .value-box-value, .bi, .bi::before, .card-body) {
+  color: var(--tang-box-text);
+}
+
+/* Ornate style. The drawings are in motifs/ and tang.lua colors them.
+   The 3D light and shadow come from light.css next to the drawings. */
+
+.tang-ornate.tang-title-banner .quarto-title-banner {
+  display: grid;
+  align-content: center;
+  min-height: max(20vw, 17rem); /* the drawing is five times as wide as it is high */
+  background-image: var(--tang-art-title);
+  background-position: right bottom;
+  background-repeat: no-repeat;
+  background-size: auto 100%;
+  background-blend-mode: hard-light, normal;
+  border-bottom: 0;
+}
+
+.tang-2d.tang-ornate.tang-title-banner .quarto-title-banner {
+  background-blend-mode: normal;
+}
+
+.tang-ornate.tang-title-banner .quarto-title-banner .quarto-title {
+  max-width: 34rem;
+}
+
+/* `cover: true` gives a page a tall title, for a home page. */
+.tang-cover.tang-title-banner .quarto-title-banner {
+  display: grid;
+  align-content: center;
+  min-height: min(56.25vw, 86vh);
+}
+
+.tang-ornate.tang-cover.tang-title-banner .quarto-title-banner {
+  min-height: min(56.25vw, 86vh);
+}
+
+.tang-cover .quarto-title-banner .quarto-title h1.title {
+  font-size: clamp(2.4rem, 1rem + 4.4vw, 5rem);
+}
+
+.tang-ornate.tang-cover.tang-title-banner .quarto-title-banner .quarto-title {
+  max-width: min(30vw, 44rem);
+}
+
+/* The seal closes the title text. */
+.tang-ornate.tang-title-banner .quarto-title-banner .quarto-title::after {
+  content: var(--tang-seal, none);
+  display: block;
+  width: max-content;
+  margin: 1.3rem 0 0 3px;
+  padding: 0.25em;
+  border-radius: 4px;
+  outline: 1.5px solid var(--tang-seal-bg);
+  outline-offset: 2px;
+  background: var(--tang-seal-bg);
+  color: var(--tang-seal-text);
+  font-family: $headings-font-family;
+  font-size: 1.1rem;
+  line-height: 1.1;
+  white-space: pre;
+}
+
+.tang-ornate .nav-footer {
+  position: relative;
+  margin-top: 5rem;
+  border-top: 0 !important;
+}
+
+.tang-ornate .nav-footer::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 100%;
+  height: 32px;
+  background-color: var(--tang-bg);
+  background-image: var(--tang-art-border);
+  background-position: left bottom;
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  background-blend-mode: hard-light, normal;
+}
+
+.tang-2d .nav-footer::before {
+  background-blend-mode: normal;
+}
+
+/* Callouts take the notched corners of a hanging plaque. */
+.tang-ornate div.callout.callout {
+  mask:
+    radial-gradient(circle at 0 0, transparent 9px, #000 9.5px) left top / 51% 51% no-repeat,
+    radial-gradient(circle at 100% 0, transparent 9px, #000 9.5px) right top / 51% 51% no-repeat,
+    radial-gradient(circle at 0 100%, transparent 9px, #000 9.5px) left bottom / 51% 51% no-repeat,
+    radial-gradient(circle at 100% 100%, transparent 9px, #000 9.5px) right bottom / 51% 51% no-repeat;
+}
+
+.tang-3d div.callout.callout,
+.tang-3d .card {
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 0.35),
+    inset 0 -2px 2px rgb(26 18 18 / 0.12);
+}
+
+.tang-3d.tang-title-banner .quarto-title-banner .quarto-title::after {
+  box-shadow:
+    inset 1px 2px 2px rgb(255 255 255 / 0.35),
+    inset -1px -2px 3px rgb(26 18 18 / 0.35),
+    3px 5px 8px rgb(26 18 18 / 0.35);
+}
+
+/* On narrow screens the drawing moves below the text. */
+@media (max-width: 767px) {
+  .tang-ornate.tang-title-banner .quarto-title-banner {
+    align-content: start;
+    padding-top: 1.5rem;
+    padding-bottom: 13rem;
+    background-size: auto 12rem;
+  }
+
+  .tang-ornate.tang-cover.tang-title-banner .quarto-title-banner {
+    padding-bottom: 19rem;
+    background-size: auto 18rem;
+  }
+
+  .tang-ornate.tang-cover.tang-title-banner .quarto-title-banner .quarto-title {
+    max-width: none;
+  }
+}
+
+@media print {
+  .quarto-title-banner,
+  .nav-footer::before {
+    print-color-adjust: exact;
+  }
+}

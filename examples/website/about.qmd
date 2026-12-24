@@ -1,0 +1,9 @@
+---
+title: "About"
+subtitle: "关于"
+decoration: simple # this page uses color only
+---
+
+Replace this page with a few lines about you or your project.
+
+This page sets `decoration: simple`, so it shows the bands of the palette instead of the artwork.

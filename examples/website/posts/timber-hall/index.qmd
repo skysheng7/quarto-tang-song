@@ -1,0 +1,16 @@
+---
+title: "A hall that has stood since 857"
+description: "The East Hall of Foguang Temple shows what large Tang buildings looked like."
+author: "Your name"
+date: 2026-12-18
+categories: [architecture]
+palette: chang-an-ye-yan # this page has its own palette
+---
+
+The East Hall of Foguang Temple (佛光寺) on Mount Wutai was built in 857. It is one of the few Tang timber buildings still standing.
+
+Look for three things in the drawing on a Tang section slide:
+
+1. A low, wide roof with a gentle slope.
+2. Large brackets that carry the deep eaves.
+3. Curved ornaments at both ends of the ridge, called *chiwei* (鸱尾).

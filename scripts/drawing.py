@@ -8,6 +8,7 @@ import random
 from dataclasses import dataclass
 
 WIDTH, HEIGHT = 1600, 900
+BANNER_WIDTH, BANNER_HEIGHT = 4000, 800  # title art of web pages, always cut off on the left
 
 
 def num(value):

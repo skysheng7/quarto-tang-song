@@ -2,7 +2,7 @@
 
 import math
 
-from drawing import HEIGHT, WIDTH, area_below, flat_parts, hall, num, smooth, svg
+from drawing import BANNER_HEIGHT, BANNER_WIDTH, HEIGHT, WIDTH, area_below, flat_parts, hall, num, smooth, svg
 from relief import Relief, noise
 
 # Baoxiang flower: rings of cusped petals, a Tang textile and mural pattern
@@ -57,6 +57,9 @@ def flower():
     )
 
 
+BANNER_SHIFT = BANNER_WIDTH - WIDTH  # moves the title drawing to the right end of the banner
+
+
 # Layered hills with thin gold contour lines, after blue-green landscape painting
 
 def hill(ridge, color, index, contours=5, spacing=15):
@@ -94,8 +97,24 @@ def ridges():
     ]
 
 
-def hills():
-    drawn = [hill(ridge, color, i) for i, (ridge, color) in enumerate(ridges())]
+def banner_ridges():
+    """The same hills for a wide page banner: lower, with foothills running out to the left."""
+    foothills = {
+        2: [(-20, 878), (380, 846), (760, 870), (1180, 842), (1600, 866), (2020, 846), (2260, 862)],
+        3: [(-20, 846), (300, 872), (700, 852), (1100, 884), (1500, 862), (1900, 880), (2200, 838)],
+    }
+    return [
+        ([(x, lowered(y)) for x, y in foothills.get(i, []) + [(x + BANNER_SHIFT, y) for x, y in ridge]], color)
+        for i, (ridge, color) in enumerate(ridges())
+    ]
+
+
+def lowered(y):
+    return BANNER_HEIGHT - (HEIGHT - y) * 0.85
+
+
+def hills(shapes=None):
+    drawn = [hill(ridge, color, i) for i, (ridge, color) in enumerate(shapes or ridges())]
     return "".join(d[0] for d in drawn), "".join(d[1] for d in drawn)
 
 
@@ -156,18 +175,34 @@ def waves(width, rows, radius):
     return "".join(parts)
 
 
-def title_slide():
-    defs, landscape = hills()
+def title_scene(width, height, shapes, flower_at, clouds):
+    defs, landscape = hills(shapes)
+    x, y = flower_at
     body = (
-        f'<rect width="{WIDTH}" height="{HEIGHT}" fill="{{{{title-bg}}}}"/>'
-        f'<circle cx="1230" cy="352" r="262" fill="none" stroke="{{{{gold}}}}" stroke-opacity=".5"/>'
-        f'<circle cx="1230" cy="352" r="272" fill="none" stroke="{{{{gold}}}}" stroke-opacity=".3"/>'
-        f'<g transform="translate(1230 352)">{flower()}</g>'
+        f'<rect width="{width}" height="{height}" fill="{{{{title-bg}}}}"/>'
+        f'<circle cx="{x}" cy="{y}" r="262" fill="none" stroke="{{{{gold}}}}" stroke-opacity=".5"/>'
+        f'<circle cx="{x}" cy="{y}" r="272" fill="none" stroke="{{{{gold}}}}" stroke-opacity=".3"/>'
+        f'<g transform="translate({x} {y})">{flower()}</g>'
         + landscape
-        + cloud_at(890, 655, 0.9, "{{gold}}", 1, "{{title-bg}}")
-        + cloud_at(1440, 330, 0.9, "{{gold}}", 1, "{{title-bg}}", flip=True)
+        + cloud_at(*clouds[0], 0.9, "{{gold}}", 1, "{{title-bg}}")
+        + cloud_at(*clouds[1], 0.9, "{{gold}}", 1, "{{title-bg}}", flip=True)
     )
-    return svg(body, defs=defs + CLOUD_CLIP)
+    return svg(body, width, height, defs + CLOUD_CLIP)
+
+
+TITLE = (WIDTH, HEIGHT, None, (1230, 352), [(890, 655), (1440, 330)])
+
+
+def banner():
+    return BANNER_WIDTH, BANNER_HEIGHT, banner_ridges(), (3630, 322), [(3300, 585), (3840, 300)]
+
+
+def title_slide():
+    return title_scene(*TITLE)
+
+
+def page_banner():
+    return title_scene(*banner())
 
 
 SECTION_GROUND = [(560, 812), (760, 796), (960, 806), (1180, 798), (1400, 808), (1610, 794)]
@@ -279,10 +314,10 @@ def relief_cloud(relief, x, y, scale, color, rim, z, flip=False):
         relief.add(f'<path {place} d="{smooth(inner)}"/>', rim, rise=3.5, line=3 * scale, edge=2)
 
 
-def relief_hills(relief):
+def relief_hills(relief, shapes=None):
     texture = noise(relief.surface.shape, 60, 3, stretch=(1.6, 0.8), octaves=5)
     folds = (0.5 - abs(texture)) * 9
-    for i, (ridge, color) in enumerate(ridges()):
+    for i, (ridge, color) in enumerate(shapes or ridges()):
         z = 10 + 16 * i
         relief.add(f'<path d="{area_below(ridge)}"/>', color, z=z, edge=9, texture=folds)
         relief.add(f'<path d="{smooth(ridge)}"/>', "{{gold}}", rise=3, line=4, edge=2)
@@ -294,14 +329,23 @@ def relief_hills(relief):
             )
 
 
-def relief_title():
-    relief = Relief(WIDTH, HEIGHT)
-    relief.add('<circle cx="1230" cy="352" r="266"/>', "{{gold}}", rise=5, line=5, edge=2.5)
-    relief_flower(relief, (1230, 352))
-    relief_hills(relief)
-    relief_cloud(relief, 890, 655, 0.9, "{{petal-4}}", "{{gold}}", 40)
-    relief_cloud(relief, 1440, 330, 0.9, "{{petal-4}}", "{{gold}}", 84, flip=True)
+def relief_scene(width, height, shapes, flower_at, clouds, scale=1.2):
+    relief = Relief(width, height, scale)
+    x, y = flower_at
+    relief.add(f'<circle cx="{x}" cy="{y}" r="266"/>', "{{gold}}", rise=5, line=5, edge=2.5)
+    relief_flower(relief, flower_at)
+    relief_hills(relief, shapes)
+    relief_cloud(relief, *clouds[0], 0.9, "{{petal-4}}", "{{gold}}", 40)
+    relief_cloud(relief, *clouds[1], 0.9, "{{petal-4}}", "{{gold}}", 84, flip=True)
     return relief
+
+
+def relief_title():
+    return relief_scene(*TITLE)
+
+
+def relief_banner():
+    return relief_scene(*banner(), scale=0.9)
 
 
 def relief_section():

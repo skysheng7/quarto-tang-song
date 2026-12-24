@@ -7,7 +7,7 @@ import math
 import random
 
 from drawing import (
-    HEIGHT, WIDTH, Part, blossom_petal, flat_parts, num, pavilion, smooth, stamens, svg, tapered,
+    BANNER_HEIGHT, BANNER_WIDTH, HEIGHT, WIDTH, Part, blossom_petal, flat_parts, num, pavilion, smooth, stamens, svg, tapered,
 )
 from relief import Relief, noise
 
@@ -198,7 +198,10 @@ def circle(radius, attributes=""):
     return f'<circle cx="{GATE[0]}" cy="{GATE[1]}" r="{radius}" {attributes}/>'
 
 
-def title_slide():
+BANNER = (BANNER_WIDTH, BANNER_HEIGHT, (1, 2400, -40))
+
+
+def title_scene(width, height, place):
     defs = clip_circle(INNER) + "".join(fade(f"m{i}", c, t, f) for i, (_, c, t, f) in enumerate(GATE_HILLS))
     hills = "".join(
         f'<path d="{mountain(ridge, foot)}" fill="url(#m{i})"/>'
@@ -211,8 +214,8 @@ def title_slide():
         for part in boat()
     )
     body = (
-        f'<rect width="{WIDTH}" height="{HEIGHT}" fill="{{{{title-bg}}}}"/>'
-        + '<g transform="translate({1} {2}) scale({0})">'.format(*TITLE_PLACE)
+        f'<rect width="{width}" height="{height}" fill="{{{{title-bg}}}}"/>'
+        + '<g transform="translate({1} {2}) scale({0})">'.format(*place)
         + circle(OUTER, 'fill="{{gate}}"')
         + circle(OUTER - 9, 'fill="none" stroke="{{title-bg}}" stroke-width="1.4" stroke-opacity=".7"')
         + circle(INNER, 'fill="{{view}}"')
@@ -221,7 +224,15 @@ def title_slide():
         + f'<g transform="translate(1180 628) scale(.8)" stroke-linecap="round">{craft}</g></g>'
         + flat_blossom(TITLE_BRANCHES, TITLE_FLOWERS, TITLE_BUDS) + "</g>"
     )
-    return svg(body, defs=defs)
+    return svg(body, width, height, defs)
+
+
+def title_slide():
+    return title_scene(WIDTH, HEIGHT, TITLE_PLACE)
+
+
+def page_banner():
+    return title_scene(*BANNER)
 
 
 def section_slide():
@@ -281,10 +292,10 @@ def relief_hills(relief, hills, base, height, prefix, clip=""):
         )
 
 
-def relief_title():
+def relief_scene(width, height, place, scale=1.2):
     clip = 'clip-path="url(#gate)"'
     defs = clip_circle(INNER) + "".join(fade(f"m{i}", c, t, f) for i, (_, c, t, f) in enumerate(GATE_HILLS))
-    relief = Relief(WIDTH, HEIGHT, defs=defs, place=TITLE_PLACE)
+    relief = Relief(width, height, scale, defs=defs, place=place)
     relief.add(circle(OUTER), "{{gate}}", z=22, edge=12)
     for radius in (OUTER - 14, INNER + 14):
         relief.add(circle(radius), "{{branch}}", rise=-3, line=2.4, edge=1.2, opacity=0.35)
@@ -309,6 +320,14 @@ def relief_title():
             relief.add(shape, color, z=part.z - 5, edge=part.edge)
     relief_blossom(relief, TITLE_BRANCHES, TITLE_FLOWERS, TITLE_BUDS, 20)
     return relief
+
+
+def relief_title():
+    return relief_scene(WIDTH, HEIGHT, TITLE_PLACE)
+
+
+def relief_banner():
+    return relief_scene(*BANNER, scale=0.9)
 
 
 def relief_section():

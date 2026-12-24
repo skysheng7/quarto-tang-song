@@ -1,0 +1,13 @@
+---
+title: "Leaving the paper empty"
+description: "In Song landscapes, blank paper stands for mist, water and sky."
+author: "Your name"
+date: 2026-12-15
+categories: [painting]
+palette: rui-he-tu
+depth: 2d
+---
+
+Song painters often left large parts of a picture blank. The habit has a name, 留白, which means leaving white.
+
+The empty part is not unfinished. It can be mist between two hills, or a lake with one boat on it. Slides and web pages can use the same idea: when a page feels crowded, take something away.

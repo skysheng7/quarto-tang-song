@@ -1,0 +1,9 @@
+/* Light and shadow for the 3D artwork on web pages, blended over the drawing. */
+
+.tang-song-3d.tang-title-banner .quarto-title-banner {
+  background-image: url("banner.webp"), var(--tang-art-title);
+}
+
+.tang-song-3d .nav-footer::before {
+  background-image: url("border.webp"), var(--tang-art-border);
+}

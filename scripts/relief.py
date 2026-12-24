@@ -147,12 +147,20 @@ class Relief:
             sky += 1 / (1 + slope * slope)
         return 0.52 * facing * lit + 0.48 * sky / 12
 
-    def shading(self, strength=1.0):
+    def shading(self, strength=1.0, grain=0.012):
         """An opaque picture for the hard-light blend: mid gray leaves a color as it is."""
-        light = self.light() + noise(self.surface.shape, 3, 7, octaves=2) * 0.012
+        light = self.light() + noise(self.surface.shape, 3, 7, octaves=2) * grain
         dark = np.clip(1 - light, 0, 1)[..., None] * 0.9 * strength
         bright = np.clip(light - 1, 0, 1)[..., None] * 0.8 * strength
         # Shadows keep a little warmth instead of going to pure black.
         shadow = 1 - dark * (1 - np.array(SHADOW, np.float32) / 255)
         value = np.where(dark > 0, shadow / 2, 0.5 + bright / 2)
         return Image.fromarray((value * 255).round().astype(np.uint8), "RGB")
+
+
+def print_layer(shading):
+    """The same light and shadow for PDFs, which cannot blend: transparent black and white."""
+    value = np.asarray(shading.convert("L")).astype(np.float32) / 255 * 2 - 1
+    value[np.abs(value) < 0.012] = 0  # keep flat areas fully clear, so no edge shows
+    color = np.where(value > 0, 255, 0)
+    return Image.fromarray(np.dstack([color, np.abs(value) * 255]).round().astype(np.uint8), "LA")

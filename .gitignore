@@ -1,5 +1,7 @@
 .DS_Store
-/.quarto/
+.quarto/
+_site/
+_book/
 *_files/
 /*.html
 

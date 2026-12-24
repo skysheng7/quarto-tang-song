@@ -1,0 +1,93 @@
+---
+title: "Guide"
+subtitle: "指南"
+description: "What a page can hold, and how each part looks."
+---
+
+## Colors and artwork
+
+Set these once in `_quarto.yml`. Any single page can change them in its own header.
+
+| Setting      | Values                    | What it does                         |
+|--------------|---------------------------|--------------------------------------|
+| `palette`    | Any of the 127 names      | Sets every color on the page         |
+| `decoration` | `simple`, `ornate`        | Adds the artwork                     |
+| `depth`      | `2d`, `3d`                | Flat line art or carved relief       |
+| `dynasty`    | `tang`, `song`            | Chooses the artwork                  |
+| `seal`       | 1, 2 or 4 characters      | The red seal under the title         |
+| `cover`      | `true`, `false`           | A tall title, for a home page        |
+
+: Settings for `tang-html` {#tbl-settings}
+
+@tbl-settings lists the settings. Links, **bold** and *italic* text follow the palette[^1].
+
+[^1]: Footnotes do too.
+
+### 中文排版
+
+正文使用宋体，标题使用楷体。中文与 English 可以混排，**加粗**与[链接](https://quarto.org)会跟随配色变化。
+
+## Code
+
+```{.python filename="heights.py"}
+import pandas as pd
+
+# Average height by group
+def summarize(path, digits=2):
+    df = pd.read_csv(path)
+    return df.groupby("group")["height"].mean().round(digits)
+```
+
+Inline code such as `quarto render` works in the middle of a sentence.
+
+## Callouts
+
+::: {.callout-note}
+Background that helps but isn't essential.
+:::
+
+::: {.callout-tip}
+## 提示
+可以给提示框加上自己的标题。
+:::
+
+::: {.callout-important}
+The one thing a reader must not miss.
+:::
+
+::: {.callout-warning collapse="true"}
+## A warning you can open
+Something to be careful about.
+:::
+
+::: {.callout-caution}
+Something that could go wrong.
+:::
+
+## Tabs
+
+::: {.panel-tabset}
+
+### Tang 唐
+
+618 to 907. The capital was Chang'an (长安).
+
+### Song 宋
+
+960 to 1279. The capital was Bianjing (汴京), then Lin'an (临安).
+
+:::
+
+## Math and diagrams
+
+$$
+\bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i
+$$
+
+```{mermaid}
+flowchart LR
+  A[Palette] --> B[Simple]
+  A --> C[Ornate]
+  C --> D[2D]
+  C --> E[3D]
+```

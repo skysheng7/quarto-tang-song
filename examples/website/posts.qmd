@@ -1,0 +1,10 @@
+---
+title: "Posts"
+subtitle: "文章"
+toc: false
+listing:
+  contents: posts
+  sort: "date desc"
+  type: default
+  categories: true
+---
