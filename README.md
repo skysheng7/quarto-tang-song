@@ -4,7 +4,7 @@ Bilingual slides, websites and PDFs with 127 color palettes and artwork inspired
 
 [**Try the live preview →**](https://skysheng7.github.io/quarto-tang-song/) · [Slides](template.qmd) · [Website](examples/website) · [PDF](examples/document/document.pdf)
 
-[![Tang — Autumn Haze, Malachite Lotus, Pale Purple and Apricot Gold, Amber Agarwood, Night Banquet in Chang’an. Song — Loquats in Night Rain, Lotus Pink and Rosewood, and A Thousand Li of Rivers and Mountains.](docs/pairings.png)](https://skysheng7.github.io/quarto-tang-song/)
+[![Tang — Autumn Haze, Pale Purple and Apricot Gold, Amber Agarwood, Night Banquet in Chang’an. Song — Loquats in Night Rain and A Thousand Li of Rivers and Mountains.](docs/pairings.png)](https://skysheng7.github.io/quarto-tang-song/)
 
 <details>
 <summary><strong>See all 127 palettes</strong> · 62 Tang, 40 Song, 25 general</summary>

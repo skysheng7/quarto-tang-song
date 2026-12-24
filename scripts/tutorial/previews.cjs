@@ -25,10 +25,9 @@ async function run() {
     `})
     for(const [name,items] of Object.entries({
       pairings:[
-        ['bao-xiang-qiu-lan','3d'],['shi-lv-lian-ying','2d'],
-        ['dan-zi-xing-jin','2d'],['hu-po-chen-xiang','3d'],
-        ['chang-an-ye-yan','3d'],['pi-pa-ye-yu','2d'],
-        ['ou-he-zi-tan','2d'],['qian-li-jiang-shan','3d']
+        ['bao-xiang-qiu-lan','3d'],['dan-zi-xing-jin','2d'],
+        ['hu-po-chen-xiang','3d'],['chang-an-ye-yan','3d'],
+        ['pi-pa-ye-yu','2d'],['qian-li-jiang-shan','3d']
       ],
       depth:['chang-an-ye-yan','bao-xiang-qiu-lan','bi-tan-ming-cui'].flatMap(id=>[[id,'2d'],[id,'3d']])
     })){
