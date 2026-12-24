@@ -147,7 +147,7 @@ def main():
 <h2>Try a combination</h2>
 <div class="mix">
 <div class="sample"><b id="title">{ENGLISH_TITLE}<br>{CHINESE_TITLE}</b><p id="text">{ENGLISH_TEXT} {CHINESE_TEXT}</p></div>
-<div>{menu("chinese-font", chinese, "clean-kai")}{menu("english-font", english, "eb-garamond")}
+<div>{menu("chinese-font", chinese, "clerical")}{menu("english-font", english, "alegreya")}
 {menu("chinese-text-font", chinese, "song")}{menu("english-text-font", english, "source-serif")}
 <pre id="lines"></pre><button id="copy">Copy these lines</button></div>
 </div>

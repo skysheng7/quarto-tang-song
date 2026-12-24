@@ -10,7 +10,7 @@ format:
     #   Tang:    chang-an-ye-yan, han-yuan-xiao-zhong, dan-ling-zhi-jin, ta-xue-xun-mei
     #   Song:    xing-jin-wan-zhao, lian-pu-wen-ying, zhu-yin-liu-hen, he-li-qing-xiao
     #   General: qing-hua-ci-yun, zi-qi-dong-lai, dan-bi-liu-guang
-    palette: jiang-que-zhao-xia
+    palette: jin-an-ta-yue
 
     # simple = colors only, ornate = colors and artwork
     decoration: ornate
@@ -29,8 +29,8 @@ format:
     # seal: 盛世
 
     # Optional overrides. These are the defaults. See docs/fonts.html.
-    # chinese-font: clean-kai
-    # english-font: eb-garamond
+    # chinese-font: clerical
+    # english-font: alegreya
     # chinese-text-font: song
     # english-text-font: source-serif
 
@@ -54,7 +54,7 @@ Start a slide with `##` and a colored section slide with `#`.
 
 用 `##` 新建一页，用 `#` 新建章节页。
 
-- 正文使用宋体，标题使用楷体
+- 正文使用宋体，标题使用隶书
 - 中文与 English 可以混排
 - **加粗**与[链接](https://quarto.org)会跟随配色变化
 

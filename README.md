@@ -31,13 +31,13 @@ Set `depth: 2d` or `depth: 3d`. For color alone, use `decoration: simple`.
 
 ![Chinese and English font samples with their Quarto setting names](docs/typefaces.png)
 
-The defaults pair LXGW WenKai TC with EB Garamond for headings, and Noto Serif SC with Source Serif 4 for body text.
+The defaults pair clerical script (隶书) with Alegreya for headings, and Noto Serif SC with Source Serif 4 for body text. Clerical script uses the fonts that come with macOS or Windows. Where there are none, headings use Ma Shan Zheng, a brush font.
 
 ```yaml
 format:
   tang-revealjs:
-    chinese-font: clean-kai
-    english-font: eb-garamond
+    chinese-font: clerical
+    english-font: alegreya
     chinese-text-font: song
     english-text-font: source-serif
 ```
@@ -60,14 +60,14 @@ For an existing project, run `quarto add skysheng7/quarto-tang-song`. Then choos
 | --- | --- | --- | --- |
 | `tang-revealjs` | `tang-html` | `tang-typst` | `tang-dashboard` |
 
-Try **Emerald Rosettes 翠锦团花** or replace `palette` with any name from the chart.
+The default is **Moonlit Saddle 金鞍踏月**. Keep it or replace `palette` with any name from the chart.
 
 ```yaml
 ---
-title: "Emerald Rosettes 翠锦团花"
+title: "Moonlit Saddle 金鞍踏月"
 format:
   tang-revealjs:
-    palette: cui-jin-tuan-hua
+    palette: jin-an-ta-yue
     depth: 3d
 ---
 ```

@@ -1,7 +1,7 @@
 const $ = id => document.getElementById(id);
 const initial = {
-  format:'slides', palette:'jiang-que-zhao-xia', dynasty:'auto', look:'3d',
-  'chinese-font':'clean-kai', 'english-font':'eb-garamond',
+  format:'slides', palette:'jin-an-ta-yue', dynasty:'auto', look:'3d',
+  'chinese-font':'clerical', 'english-font':'alegreya',
   'chinese-text-font':'song', 'english-text-font':'source-serif', cover:false
 };
 const fontKeys = Object.keys(initial).filter(key => key.endsWith('font'));
@@ -51,7 +51,7 @@ function init() {
   $('share').onclick=()=>copy(location.href.split('#')[0]);
   for(const button of document.querySelectorAll('[data-copy]')) button.onclick=()=>copy($(button.dataset.copy).textContent);
   for(const [palette,label,look,ch,en] of [
-    [initial.palette,'Dawn','3d','clean-kai','eb-garamond'],
+    [initial.palette,'Saddle','3d',initial['chinese-font'],initial['english-font']],
     ['cui-jin-tuan-hua','Jade','3d','woodblock-song','cinzel'],
     ['lian-pu-wen-ying','Lotus','2d','song','crimson-pro'],
     ['xing-jin-wan-zhao','Night','2d','brush-kai','alegreya']
@@ -152,8 +152,10 @@ function paintFrame(w,p,art,dynasty) {
   if(state.cover && state.format==='site') root.classList.add('tang-cover');
   const set=(k,v)=>root.style.setProperty('--tang-'+k,v);
   Object.entries(p.roles).forEach(([k,v])=>set(k,v));
-  set('heading-font','"'+family(names[1])+'","'+family(names[0])+'",serif');
-  set('text-font','"'+family(names[3])+'","'+family(names[2])+'",serif');
+  // Clerical and Wei stele use the reader's own font first, as in Quarto.
+  const stack=key=>[...Object.values(fonts(key)[state[key]].computer||{}).flat(),family(resolve(key))].map(f=>'"'+f+'"').join();
+  set('heading-font',stack('english-font')+','+stack('chinese-font')+',serif');
+  set('text-font',stack('english-text-font')+','+stack('chinese-text-font')+',serif');
   set('bands',band);
   set('seal-bg',p.art['seal-bg']);set('seal-text',p.art['seal-text']);
   set('seal',dynasty==='tang'?'"大\\a 唐"':'"大\\a 宋"');

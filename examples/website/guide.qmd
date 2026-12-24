@@ -27,7 +27,7 @@ Set these once in `_quarto.yml`. Any single page can change them in its own head
 
 ### 中文排版
 
-正文使用宋体，标题使用楷体。中文与 English 可以混排，**加粗**与[链接](https://quarto.org)会跟随配色变化。
+正文使用宋体，标题使用隶书。中文与 English 可以混排，**加粗**与[链接](https://quarto.org)会跟随配色变化。
 
 ## Code
 

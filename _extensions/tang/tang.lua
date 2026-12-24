@@ -3,7 +3,7 @@
 -- read them as --tang-* CSS variables, and PDFs (typst-template.typ) as `tang-theme`.
 
 local DEFAULT_FONTS = {
-  ["chinese-font"] = "clean-kai", ["english-font"] = "eb-garamond",
+  ["chinese-font"] = "clerical", ["english-font"] = "alegreya",
   ["chinese-text-font"] = "song", ["english-text-font"] = "source-serif",
 }
 
@@ -117,7 +117,7 @@ end
 
 -- Reads the settings shared by all formats and returns the dynasty of the artwork.
 local function read_theme(meta)
-  local palette_name = setting(meta, "palette", "jiang-que-zhao-xia")
+  local palette_name = setting(meta, "palette", "jin-an-ta-yue")
   palette = load_palette(palette_name)
   ornate = choice(meta, "decoration", "ornate", { "simple", "ornate" }) == "ornate"
   local depth = choice(meta, "depth", "3d", { "2d", "3d" })
@@ -207,7 +207,7 @@ end
 -- Fonts already on the computer, used after the chosen ones.
 local SYSTEM_FONTS = {
   heading = {
-    english = '"EB Garamond", "Palatino Linotype", Palatino',
+    english = '"Alegreya", "Palatino Linotype", Palatino',
     chinese = '"LXGW WenKai", "LXGW WenKai TC", "Kaiti SC", STKaiti, KaiTi, "Noto Serif SC", "Songti SC", serif',
   },
   text = {
@@ -401,7 +401,7 @@ local function typst_fonts(meta, use)
   end
   -- An English font has to stay in front of a Chinese one, which has Latin letters too.
   if chosen.chinese and not chosen.english then
-    table.insert(families, 1, use == "heading" and "EB Garamond" or "Source Serif 4")
+    table.insert(families, 1, use == "heading" and "Alegreya" or "Source Serif 4")
   end
   return families
 end
