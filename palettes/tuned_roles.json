@@ -1,5 +1,5 @@
 {
-  "bi-tan-ming-cui": {
+  "lian-pu-wen-ying": {
     "scheme": "light",
     "roles": {
       "bg": "#EEEAD9",
@@ -26,7 +26,7 @@
       "caution": "#A0452E"
     }
   },
-  "xing-he-ye-du": {
+  "xing-jin-wan-zhao": {
     "scheme": "dark",
     "roles": {
       "bg": "#303C50",
@@ -53,7 +53,7 @@
       "caution": "#D98273"
     }
   },
-  "zhu-sha-jin-hui": {
+  "dan-ling-zhi-jin": {
     "scheme": "vivid",
     "roles": {
       "bg": "#FAF3E3",

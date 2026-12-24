@@ -117,7 +117,7 @@ end
 
 -- Reads the settings shared by all formats and returns the dynasty of the artwork.
 local function read_theme(meta)
-  local palette_name = setting(meta, "palette", "sheng-tang-qi-xiang")
+  local palette_name = setting(meta, "palette", "jiang-que-zhao-xia")
   palette = load_palette(palette_name)
   ornate = choice(meta, "decoration", "ornate", { "simple", "ornate" }) == "ornate"
   local depth = choice(meta, "depth", "3d", { "2d", "3d" })

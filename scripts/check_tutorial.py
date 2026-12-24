@@ -31,6 +31,7 @@ assert not any(p.is_symlink() for p in DOCS.rglob("*"))
 
 # A browser reassembles these SVGs from a color table and a shared stream of
 # PNG pixels. Verify that every table matches the correct image and checksum.
+assert {p.stem for p in (ASSETS / "art").glob("*.json")} == set(catalog["palettes"]), "Stale or missing palette files"
 tails = {}
 count = 0
 for name in catalog["palettes"]:

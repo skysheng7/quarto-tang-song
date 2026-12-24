@@ -7,10 +7,10 @@ date-format: "YYYY-MM-DD"
 format:
   tang-revealjs:
     # Color theme. Open docs/index.html to see all 127 and copy a name.
-    #   Tang:    chang-an-ye-yan, da-ming-gong-que, zhu-sha-jin-hui, ta-xue-xun-mei
-    #   Song:    xing-he-ye-du, bi-tan-ming-cui, mo-hong-ying-sha, rui-he-tu
-    #   General: qing-hua-ci-yun, zi-qi-dong-lai, gu-gong-dan-chi
-    palette: sheng-tang-qi-xiang
+    #   Tang:    chang-an-ye-yan, han-yuan-xiao-zhong, dan-ling-zhi-jin, ta-xue-xun-mei
+    #   Song:    xing-jin-wan-zhao, lian-pu-wen-ying, zhu-yin-liu-hen, he-li-qing-xiao
+    #   General: qing-hua-ci-yun, zi-qi-dong-lai, dan-bi-liu-guang
+    palette: jiang-que-zhao-xia
 
     # simple = colors only, ornate = colors and artwork
     decoration: ornate

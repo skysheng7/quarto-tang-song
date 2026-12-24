@@ -32,11 +32,11 @@ python3 scripts/build_tutorial.py --frames --fonts
 python3 scripts/check_tutorial.py
 ```
 
-For artwork or palette changes, omit the two flags if the sample files and fonts are unchanged. The `--frames` option renders [the example documents](tutorial/). The `--fonts` option generates renamed font subsets with the characters in those examples. To refresh the README screenshots, install Playwright and Chromium, start the server above and run `node scripts/tutorial/previews.cjs`.
+For artwork or palette changes, omit the two flags if the sample files and fonts are unchanged. The `--frames` option renders [the example documents](tutorial/). The `--fonts` option generates renamed font subsets with the characters in those examples. To refresh the README screenshots and the full palette chart, install Playwright and Chromium, start the server above and run `node scripts/tutorial/previews.cjs`.
 
 ## Add a palette
 
-1. Add a palette to [mixes.json](../palettes/mixes.json). Choose `light`, `dark` or `vivid` for the scheme and `tang`, `song` or `general` for the dynasty. General palettes use Tang by default.
+1. Add a palette to [mixes.json](../palettes/mixes.json). Choose a unique four-character Chinese title, an English translation and a hyphenated pinyin ID. Use `light`, `dark` or `vivid` for the scheme and `tang`, `song` or `general` for the dynasty. General palettes use Tang by default.
 2. Optionally assign colors to individual roles in [tuned_roles.json](../palettes/tuned_roles.json).
 3. Choose a title subject in [subjects.json](../_extensions/tang/motifs/subjects.json). [scenes.json](../_extensions/tang/motifs/scenes.json) pairs it with a section subject.
 4. Rebuild and check the contrast report. Refresh [the swatch chart](../palettes/palettes_preview.png) if you change the collection.

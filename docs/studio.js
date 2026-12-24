@@ -1,6 +1,6 @@
 const $ = id => document.getElementById(id);
 const initial = {
-  format:'slides', palette:'sheng-tang-qi-xiang', dynasty:'auto', look:'3d',
+  format:'slides', palette:'jiang-que-zhao-xia', dynasty:'auto', look:'3d',
   'chinese-font':'clean-kai', 'english-font':'eb-garamond',
   'chinese-text-font':'song', 'english-text-font':'source-serif', cover:false
 };
@@ -51,10 +51,10 @@ function init() {
   $('share').onclick=()=>copy(location.href.split('#')[0]);
   for(const button of document.querySelectorAll('[data-copy]')) button.onclick=()=>copy($(button.dataset.copy).textContent);
   for(const [palette,label,look,ch,en] of [
-    [initial.palette,'High Tang','3d','clean-kai','eb-garamond'],
-    ['bao-xiang-qiu-lan','Jade','3d','woodblock-song','cinzel'],
-    ['bi-tan-ming-cui','Lotus','2d','song','crimson-pro'],
-    ['xing-he-ye-du','Night','2d','brush-kai','alegreya']
+    [initial.palette,'Dawn','3d','clean-kai','eb-garamond'],
+    ['cui-jin-tuan-hua','Jade','3d','woodblock-song','cinzel'],
+    ['lian-pu-wen-ying','Lotus','2d','song','crimson-pro'],
+    ['xing-jin-wan-zhao','Night','2d','brush-kai','alegreya']
   ]) {
     const b=document.createElement('button'),swatch=document.createElement('span');
     const p=catalog.palettes[palette]; swatch.style.background=p.scheme==='light'?p.roles.heading:p.roles['title-bg'];

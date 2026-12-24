@@ -16,16 +16,16 @@ from check_palettes import contrast
 ROOT = Path(__file__).parent.parent
 OUTPUT = ROOT / "_extensions" / "tang" / "palettes.json"
 
-DARK = """ye-bo-qing-hui mu-lan-jiu-jin mu-guang-zi-jin hai-wu-fen-cheng ji-guang-lv-zi
-song-hua-ya-qing teng-huang-mo-lv qiu-xiang-wu-jin zhu-sha-xuan-qing shi-qing-ming-huang
-bao-xiang-qiu-lan
-hu-po-chen-xiang gu-bao-lv-hong ou-he-zi-tan song-yan-hai-tang xi-qu-lian-pu
-qian-li-jiang-shan tang-gong-ye-yan""".split()
-VIVID = """sheng-tang-qi-se shi-liu-fei-xia kong-que-cui-ying bao-xiang-qing-shan juan-se-zi-tan
-yan-zhi-yue-bai tian-shui-bi-zhu-sha-hong dun-huang-bi-hua mo-hong-jin-sha
-sheng-tang-qi-xiang liu-jin-qing-lan guo-se-emperor guo-se-interior
-guo-se-county-princess tao-hong-kong-que gu-lan-mi-jin zhu-sha-shen-he gong-qiang-ying-xue
-gu-gong-dan-chi you-lan-tang-cheng yan-zhi-kong-que""".split()
+DARK = """han-pu-gu-zhou cang-ming-zhui-xing teng-luo-ying-hui hai-tang-chao-sheng bi-xiao-zi-qi
+song-yin-liu-ying jin-rui-shen-ting xuan-duan-qiu-xiang xuan-ye-dan-deng qing-xiao-jin-que
+cui-jin-tuan-hua
+jin-an-ta-yue shen-yuan-zhu-fei ou-hua-ying-tan song-yan-hai-tang fen-mo-deng-tai
+jiang-tian-die-zhang feng-xiao-hua-yan""".split()
+VIVID = """jin-shou-liu-fang liu-hua-zhao-yan cui-yu-sheng-guang hua-dian-ning-bi tan-an-su-jian
+jiang-xue-chu-rong bi-bo-dan-fang sha-ku-yi-cai qi-xia-cang-jin
+jiang-que-zhao-xia jin-he-rao-xiu jin-dian-ming-ke hua-tang-lie-jin
+xiu-ge-ning-xiang dan-tao-cui-you qing-hua-miao-jin zhu-sha-gu-yan gong-qiang-ying-xue
+dan-bi-liu-guang lan-you-rong-xia dan-xia-kong-cui""".split()
 
 # Traditional pigments for meanings a palette may have no color for.
 PINE_GREEN, OCHRE, CINNABAR = "#3E6340", "#946316", "#A0452E"

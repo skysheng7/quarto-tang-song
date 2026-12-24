@@ -4,7 +4,7 @@ Bilingual slides, websites and PDFs with 127 color palettes and artwork inspired
 
 [**Try the live preview →**](https://skysheng7.github.io/quarto-tang-song/) · [Slides](template.qmd) · [Website](examples/website) · [PDF](examples/document/document.pdf)
 
-[![Tang — Autumn Haze, Pale Purple and Apricot Gold, Amber Agarwood, Night Banquet in Chang’an. Song — Loquats in Night Rain and A Thousand Li of Rivers and Mountains.](docs/pairings.png)](https://skysheng7.github.io/quarto-tang-song/)
+[![Tang — Emerald Rosettes, Wisteria and Apricot Rain, Moonlit Saddle, Night Banquet in Chang’an. Song — Loquats in Night Rain and Peaks beyond the River.](docs/pairings.png)](https://skysheng7.github.io/quarto-tang-song/)
 
 <details>
 <summary><strong>See all 127 palettes</strong> · 62 Tang, 40 Song, 25 general</summary>
@@ -60,14 +60,14 @@ For an existing project, run `quarto add skysheng7/quarto-tang-song`. Then choos
 | --- | --- | --- | --- |
 | `tang-revealjs` | `tang-html` | `tang-typst` | `tang-dashboard` |
 
-Try **Autumn Haze 宝相秋岚** or replace `palette` with any name from the chart.
+Try **Emerald Rosettes 翠锦团花** or replace `palette` with any name from the chart.
 
 ```yaml
 ---
-title: "Autumn Haze 宝相秋岚"
+title: "Emerald Rosettes 翠锦团花"
 format:
   tang-revealjs:
-    palette: bao-xiang-qiu-lan
+    palette: cui-jin-tuan-hua
     depth: 3d
 ---
 ```
@@ -85,3 +85,7 @@ format:
 </details>
 
 [Build the tutorial or publish to GitHub Pages](scripts/README.md) · [Palette notes](palettes/THEMES.md) · [License](LICENSE)
+
+## Contributing
+
+[Contributing guide](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md)

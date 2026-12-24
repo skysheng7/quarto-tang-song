@@ -5,6 +5,7 @@ Contrast follows WCAG: 4.5 for text, 3.0 for callout bars and icons.
 """
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -46,8 +47,15 @@ def problems(palette):
 
 def main():
     failed = False
+    names = set()
     for name, palette in json.loads(PALETTES.read_text(encoding="utf-8")).items():
         found = problems(palette)
+        title = palette["name_zh"]
+        if not re.fullmatch(r"[\u4e00-\u9fff]{4}", title):
+            found.append(f"{title!r} must contain exactly four Chinese characters")
+        if title in names:
+            found.append(f"duplicate Chinese title {title!r}")
+        names.add(title)
         failed = failed or bool(found)
         print(f"{'FAIL' if found else 'ok  '} {name}")
         for problem in found:

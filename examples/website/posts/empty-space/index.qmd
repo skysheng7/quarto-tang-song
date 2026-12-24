@@ -4,7 +4,7 @@ description: "In Song landscapes, blank paper stands for mist, water and sky."
 author: "Your name"
 date: 2026-12-15
 categories: [painting]
-palette: rui-he-tu
+palette: he-li-qing-xiao
 depth: 2d
 ---
 

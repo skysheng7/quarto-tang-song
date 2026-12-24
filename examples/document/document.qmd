@@ -11,10 +11,10 @@ format:
   tang-typst:
     # Color theme. Open docs/index.html to see all 127 and copy a name.
     # Light palettes are best for printing.
-    #   Tang:    chang-an-ye-yan, da-ming-gong-que, zhu-sha-jin-hui, ta-xue-xun-mei
-    #   Song:    xing-he-ye-du, bi-tan-ming-cui, mo-hong-ying-sha, rui-he-tu
-    #   General: qing-hua-ci-yun, zi-qi-dong-lai, gu-gong-dan-chi
-    palette: sheng-tang-qi-xiang
+    #   Tang:    chang-an-ye-yan, han-yuan-xiao-zhong, dan-ling-zhi-jin, ta-xue-xun-mei
+    #   Song:    xing-jin-wan-zhao, lian-pu-wen-ying, zhu-yin-liu-hen, he-li-qing-xiao
+    #   General: qing-hua-ci-yun, zi-qi-dong-lai, dan-bi-liu-guang
+    palette: jiang-que-zhao-xia
 
     # simple = colors only, ornate = colors and artwork
     decoration: ornate
@@ -59,7 +59,7 @@ Many palettes in this template are named after mineral pigments.[^1] @tbl-pigmen
 
 [^1]: Azurite and malachite are often found next to each other.
 
-## 青绿山水
+## 山水设色
 
 石青与石绿是青绿山水画的主要颜色。中文正文使用宋体，标题使用楷体，也可以和 English 混排。
 

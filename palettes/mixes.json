@@ -2,111 +2,111 @@
   "notes": "Color combinations. Where available, from identifies a source palette in palettes.json.",
   "palettes": [
     {"id": "chang-an-ye-yan", "name_zh": "长安夜宴", "name_en": "Night Banquet in Chang'an", "scheme": "dark", "dynasty": "tang", "colors": [
-      {"name_zh": "暮蓝", "hex": "#24324A", "from": "mu-lan-jiu-jin"},
-      {"name_zh": "顺圣", "hex": "#7C191E", "from": "guo-se-emperor"},
-      {"name_zh": "黄河琉璃", "hex": "#E5A84B", "from": "guo-se-emperor"},
-      {"name_zh": "乳玉白", "hex": "#E9E3D8", "from": "zi-tan-xiang-wu"}
+      {"name_zh": "暮蓝", "hex": "#24324A", "from": "cang-ming-zhui-xing"},
+      {"name_zh": "顺圣", "hex": "#7C191E", "from": "jin-dian-ming-ke"},
+      {"name_zh": "黄河琉璃", "hex": "#E5A84B", "from": "jin-dian-ming-ke"},
+      {"name_zh": "乳玉白", "hex": "#E9E3D8", "from": "zi-mo-chen-yan"}
     ]},
     {"id": "qu-jiang-chun-yan", "name_zh": "曲江春宴", "name_en": "Spring Feast at Qujiang", "scheme": "light", "dynasty": "tang", "colors": [
       {"name_zh": "柳烟墨", "hex": "#354B42"},
       {"name_zh": "桃红", "hex": "#CF9690"},
-      {"hex": "#D7B06E", "from": "sha-ling-zhe-jin"},
+      {"hex": "#D7B06E", "from": "ming-sha-luo-zhao"},
       {"name_zh": "桃绢", "hex": "#F3E8DE"}
     ]},
     {"id": "ni-shang-yu-yi", "name_zh": "霓裳羽衣", "name_en": "Robe of Rainbow Feathers", "scheme": "vivid", "dynasty": "tang", "colors": [
-      {"name_zh": "紫檀紫", "hex": "#5D3D62", "from": "zi-tan-xiang-wu"},
-      {"name_zh": "藕荷粉", "hex": "#D78883", "from": "shi-liu-fei-xia"},
-      {"name_zh": "月白", "hex": "#86B1B9", "from": "qing-jin-yue-bai"},
-      {"name_zh": "暖绢白", "hex": "#FAF5F1", "from": "shi-liu-fei-xia"}
+      {"name_zh": "紫檀紫", "hex": "#5D3D62", "from": "zi-mo-chen-yan"},
+      {"name_zh": "藕荷粉", "hex": "#D78883", "from": "liu-hua-zhao-yan"},
+      {"name_zh": "月白", "hex": "#86B1B9", "from": "yao-tai-su-yue"},
+      {"name_zh": "暖绢白", "hex": "#FAF5F1", "from": "liu-hua-zhao-yan"}
     ]},
     {"id": "fei-tian-san-hua", "name_zh": "飞天散花", "name_en": "Apsaras Scattering Flowers", "scheme": "light", "dynasty": "tang", "colors": [
-      {"hex": "#2E5B9A", "from": "qing-jin-fei-tian"},
-      {"hex": "#B85A4A", "from": "yan-zhi-gong-hua"},
-      {"hex": "#D9C186", "from": "qing-jin-fei-tian"},
-      {"hex": "#4F8E86", "from": "qing-jin-fei-tian"},
-      {"hex": "#F2E9DA", "from": "shi-lv-lian-ying"}
+      {"hex": "#2E5B9A", "from": "yun-yi-fu-xiao"},
+      {"hex": "#B85A4A", "from": "fei-lian-xian-rui"},
+      {"hex": "#D9C186", "from": "yun-yi-fu-xiao"},
+      {"hex": "#4F8E86", "from": "yun-yi-fu-xiao"},
+      {"hex": "#F2E9DA", "from": "cui-gai-yao-feng"}
     ]},
-    {"id": "da-ming-gong-que", "name_zh": "大明宫阙", "name_en": "Daming Palace", "scheme": "vivid", "dynasty": "tang", "colors": [
-      {"name_zh": "胭脂", "hex": "#9D2933", "from": "yan-zhi-yue-bai"},
-      {"name_zh": "孔雀翠", "hex": "#0B4730", "from": "kong-que-cui-ying"},
-      {"hex": "#D7B06E", "from": "sha-ling-zhe-jin"},
-      {"name_zh": "象牙白", "hex": "#E2D6BC", "from": "kong-que-cui-ying"}
+    {"id": "han-yuan-xiao-zhong", "name_zh": "含元晓钟", "name_en": "Dawn Bells at Hanyuan", "scheme": "vivid", "dynasty": "tang", "colors": [
+      {"name_zh": "胭脂", "hex": "#9D2933", "from": "jiang-xue-chu-rong"},
+      {"name_zh": "孔雀翠", "hex": "#0B4730", "from": "cui-yu-sheng-guang"},
+      {"hex": "#D7B06E", "from": "ming-sha-luo-zhao"},
+      {"name_zh": "象牙白", "hex": "#E2D6BC", "from": "cui-yu-sheng-guang"}
     ]},
     {"id": "tai-ye-qiu-feng", "name_zh": "太液秋风", "name_en": "Autumn Wind on Taiye Lake", "scheme": "light", "dynasty": "tang", "colors": [
-      {"name_zh": "青雘", "hex": "#007175", "from": "guo-se-emperor"},
-      {"name_zh": "赭石", "hex": "#A56A43", "from": "qiu-shan-she-se"},
-      {"name_zh": "琥珀黄", "hex": "#E1B24B", "from": "hu-po-qiu-zhe"},
-      {"name_zh": "岩象牙", "hex": "#EEEAD9", "from": "bi-tan-ming-cui"}
+      {"name_zh": "青雘", "hex": "#007175", "from": "jin-dian-ming-ke"},
+      {"name_zh": "赭石", "hex": "#A56A43", "from": "zhe-shan-qiu-ji"},
+      {"name_zh": "琥珀黄", "hex": "#E1B24B", "from": "zhe-ling-xie-hui"},
+      {"name_zh": "岩象牙", "hex": "#EEEAD9", "from": "lian-pu-wen-ying"}
     ]},
     {"id": "san-cai-you-guang", "name_zh": "三彩釉光", "name_en": "Three-Color Glaze", "scheme": "vivid", "dynasty": "tang", "colors": [
-      {"name_zh": "官绿", "hex": "#2A6E3F", "from": "guo-se-jiang-room"},
-      {"name_zh": "琥珀黄", "hex": "#CB8F17", "from": "hu-po-qiu-zhe"},
-      {"name_zh": "秋赭", "hex": "#91531A", "from": "hu-po-qiu-zhe"},
-      {"name_zh": "绢色", "hex": "#F1E3B3", "from": "juan-se-zi-tan"}
+      {"name_zh": "官绿", "hex": "#2A6E3F", "from": "ye-lan-chen-shui"},
+      {"name_zh": "琥珀黄", "hex": "#CB8F17", "from": "zhe-ling-xie-hui"},
+      {"name_zh": "秋赭", "hex": "#91531A", "from": "zhe-ling-xie-hui"},
+      {"name_zh": "绢色", "hex": "#F1E3B3", "from": "tan-an-su-jian"}
     ]},
     {"id": "ta-xue-xun-mei", "name_zh": "踏雪寻梅", "name_en": "Seeking Plum Blossoms in Snow", "scheme": "light", "dynasty": "tang", "colors": [
-      {"name_zh": "胭脂", "hex": "#9D2933", "from": "yan-zhi-yue-bai"},
+      {"name_zh": "胭脂", "hex": "#9D2933", "from": "jiang-xue-chu-rong"},
       {"name_zh": "冬墨青", "hex": "#3B4C53"},
-      {"hex": "#D59BA8", "from": "yan-zhi-nuan-hui"},
+      {"hex": "#D59BA8", "from": "can-hong-ran-su"},
       {"name_zh": "银雪灰", "hex": "#CFD8D4"},
-      {"name_zh": "雪绢白", "hex": "#F5F2EC", "from": "xue-yi-han-lin"}
+      {"name_zh": "雪绢白", "hex": "#F5F2EC", "from": "qiong-zhi-mu-xue"}
     ]},
     {"id": "yu-men-da-mo", "name_zh": "玉门大漠", "name_en": "Desert at Yumen Pass", "scheme": "light", "dynasty": "tang", "colors": [
-      {"name_zh": "松烟墨", "hex": "#38332E", "from": "qiu-shan-she-se"},
+      {"name_zh": "松烟墨", "hex": "#38332E", "from": "zhe-shan-qiu-ji"},
       {"name_zh": "丹砂土", "hex": "#A35E4E"},
-      {"hex": "#D7B06E", "from": "sha-ling-zhe-jin"},
-      {"name_zh": "石青", "hex": "#4E7E8C", "from": "qing-lv-shan-shui"},
-      {"hex": "#E9D7B8", "from": "sha-ling-zhe-jin"}
+      {"hex": "#D7B06E", "from": "ming-sha-luo-zhao"},
+      {"name_zh": "石青", "hex": "#4E7E8C", "from": "qian-feng-die-cui"},
+      {"hex": "#E9D7B8", "from": "ming-sha-luo-zhao"}
     ]},
     {"id": "kong-que-ming-wang", "name_zh": "孔雀明王", "name_en": "Peacock Wisdom King", "scheme": "dark", "dynasty": "tang", "colors": [
-      {"name_zh": "墨绿", "hex": "#1A3A3A", "from": "ji-guang-lv-zi"},
-      {"name_zh": "青雘", "hex": "#007175", "from": "guo-se-emperor"},
-      {"name_zh": "黄河琉璃", "hex": "#E5A84B", "from": "guo-se-emperor"},
-      {"name_zh": "天水碧", "hex": "#6CC4C1", "from": "tian-shui-bi-zhu-sha-hong"},
+      {"name_zh": "墨绿", "hex": "#1A3A3A", "from": "bi-xiao-zi-qi"},
+      {"name_zh": "青雘", "hex": "#007175", "from": "jin-dian-ming-ke"},
+      {"name_zh": "黄河琉璃", "hex": "#E5A84B", "from": "jin-dian-ming-ke"},
+      {"name_zh": "天水碧", "hex": "#6CC4C1", "from": "bi-bo-dan-fang"},
       {"name_zh": "象牙白", "hex": "#F2EDDC"}
     ]},
     {"id": "qing-hua-ci-yun", "name_zh": "青花瓷韵", "name_en": "Blue and White Porcelain", "scheme": "light", "dynasty": "general", "colors": [
-      {"name_zh": "绀宇", "hex": "#003D74", "from": "guo-se-emperor"},
+      {"name_zh": "绀宇", "hex": "#003D74", "from": "jin-dian-ming-ke"},
       {"name_zh": "群青", "hex": "#3F5F8F"},
-      {"hex": "#A8C3D6", "from": "wu-lan-yin-hui"},
-      {"name_zh": "霜白", "hex": "#E8F0F4", "from": "tian-qing-zhu-sha"}
+      {"hex": "#A8C3D6", "from": "yin-han-wei-mang"},
+      {"name_zh": "霜白", "hex": "#E8F0F4", "from": "qing-kong-zhu-lu"}
     ]},
     {"id": "zi-teng-chui-lu", "name_zh": "紫藤垂露", "name_en": "Wisteria with Dew", "scheme": "light", "dynasty": "general", "colors": [
-      {"name_zh": "暮山紫", "hex": "#605B7A", "from": "mu-shan-zi-qian-jiang"},
-      {"name_zh": "烟霞", "hex": "#7B5E8E", "from": "mu-guang-zi-jin"},
-      {"name_zh": "紫霞", "hex": "#B888C4", "from": "ji-guang-lv-zi"},
+      {"name_zh": "暮山紫", "hex": "#605B7A", "from": "zi-xiu-han-hui"},
+      {"name_zh": "烟霞", "hex": "#7B5E8E", "from": "teng-luo-ying-hui"},
+      {"name_zh": "紫霞", "hex": "#B888C4", "from": "bi-xiao-zi-qi"},
       {"hex": "#6C7F4F"},
-      {"hex": "#F5F0EA", "from": "yan-zhi-nuan-hui"}
+      {"hex": "#F5F0EA", "from": "can-hong-ran-su"}
     ]},
     {"id": "li-zhi-hong-chen", "name_zh": "荔枝红尘", "name_en": "Lychees by Fast Horse", "scheme": "light", "dynasty": "tang", "colors": [
-      {"name_zh": "石榴绯", "hex": "#B8413B", "from": "shi-liu-fei-xia"},
-      {"name_zh": "荷粉", "hex": "#CFA3AA", "from": "he-tang"},
-      {"name_zh": "荷叶", "hex": "#526D59", "from": "he-tang"},
-      {"name_zh": "藕白", "hex": "#F1E8DF", "from": "he-tang"}
+      {"name_zh": "石榴绯", "hex": "#B8413B", "from": "liu-hua-zhao-yan"},
+      {"name_zh": "荷粉", "hex": "#CFA3AA", "from": "he-feng-xiao-lu"},
+      {"name_zh": "荷叶", "hex": "#526D59", "from": "he-feng-xiao-lu"},
+      {"name_zh": "藕白", "hex": "#F1E8DF", "from": "he-feng-xiao-lu"}
     ]},
     {"id": "pi-pa-ye-yu", "name_zh": "枇杷夜雨", "name_en": "Loquats in Night Rain", "scheme": "dark", "dynasty": "song", "colors": [
-      {"name_zh": "鸦青", "hex": "#424C50", "from": "song-hua-ya-qing"},
+      {"name_zh": "鸦青", "hex": "#424C50", "from": "song-yin-liu-ying"},
       {"name_zh": "松烟", "hex": "#4F6B57"},
-      {"name_zh": "熔光", "hex": "#E5B878", "from": "luo-ri-rong-jin"},
+      {"name_zh": "熔光", "hex": "#E5B878", "from": "jin-wu-xi-zhui"},
       {"name_zh": "雾蓝", "hex": "#89AEB4"},
-      {"name_zh": "雨白", "hex": "#E8EFEC", "from": "yan-yu"}
+      {"name_zh": "雨白", "hex": "#E8EFEC", "from": "yan-ting-ting-yu"}
     ]},
     {"id": "shi-liu-qun-ying", "name_zh": "石榴裙影", "name_en": "Pomegranate Skirt", "scheme": "vivid", "dynasty": "tang", "colors": [
-      {"name_zh": "石榴绯", "hex": "#A31E1F", "from": "shi-liu-fei-xia"},
-      {"name_zh": "墨绿", "hex": "#2E4A43", "from": "teng-huang-mo-lv"},
-      {"name_zh": "藤黄", "hex": "#E6C34A", "from": "teng-huang-mo-lv"},
-      {"name_zh": "暖绢白", "hex": "#F2D8BF", "from": "shi-liu-fei-xia"}
+      {"name_zh": "石榴绯", "hex": "#A31E1F", "from": "liu-hua-zhao-yan"},
+      {"name_zh": "墨绿", "hex": "#2E4A43", "from": "jin-rui-shen-ting"},
+      {"name_zh": "藤黄", "hex": "#E6C34A", "from": "jin-rui-shen-ting"},
+      {"name_zh": "暖绢白", "hex": "#F2D8BF", "from": "liu-hua-zhao-yan"}
     ]},
     {"id": "mo-chi-dan-qing", "name_zh": "墨池丹青", "name_en": "Ink Pool and Cinnabar", "scheme": "dark", "dynasty": "song", "colors": [
-      {"hex": "#20262B", "from": "ye-bo-qing-hui"},
-      {"name_zh": "朱砂", "hex": "#D1494E", "from": "zhu-sha-xuan-qing"},
+      {"hex": "#20262B", "from": "han-pu-gu-zhou"},
+      {"name_zh": "朱砂", "hex": "#D1494E", "from": "xuan-ye-dan-deng"},
       {"name_zh": "暮烟灰", "hex": "#8F8B83"},
-      {"hex": "#ECE8DF", "from": "ye-bo-qing-hui"}
+      {"hex": "#ECE8DF", "from": "han-pu-gu-zhou"}
     ]},
     {"id": "jin-feng-yu-lu", "name_zh": "金风玉露", "name_en": "Golden Wind, Jade Dew", "scheme": "light", "dynasty": "song", "colors": [
       {"name_zh": "墨青", "hex": "#567076"},
-      {"name_zh": "石绿", "hex": "#6E8F6A", "from": "qing-lv-shan-shui"},
-      {"name_zh": "秋香色", "hex": "#B8A05A", "from": "qiu-xiang-wu-jin"},
+      {"name_zh": "石绿", "hex": "#6E8F6A", "from": "qian-feng-die-cui"},
+      {"name_zh": "秋香色", "hex": "#B8A05A", "from": "xuan-duan-qiu-xiang"},
       {"name_zh": "冷瓷", "hex": "#CDDDDF"},
       {"name_zh": "银贝", "hex": "#ECEEEB"}
     ]},
@@ -117,41 +117,41 @@
       {"name_zh": "晨光米白", "hex": "#F0EDDF"}
     ]},
     {"id": "hai-shang-ming-yue", "name_zh": "海上明月", "name_en": "Bright Moon over the Sea", "scheme": "dark", "dynasty": "tang", "colors": [
-      {"name_zh": "深蓝", "hex": "#1E3E6E", "from": "hai-wu-fen-cheng"},
-      {"name_zh": "雾蓝紫", "hex": "#5A6E9E", "from": "hai-wu-fen-cheng"},
-      {"name_zh": "杏暖", "hex": "#D4B896", "from": "mu-guang-zi-jin"},
-      {"name_zh": "月绢白", "hex": "#E3E2D7", "from": "xing-he-ye-du"}
+      {"name_zh": "深蓝", "hex": "#1E3E6E", "from": "hai-tang-chao-sheng"},
+      {"name_zh": "雾蓝紫", "hex": "#5A6E9E", "from": "hai-tang-chao-sheng"},
+      {"name_zh": "杏暖", "hex": "#D4B896", "from": "teng-luo-ying-hui"},
+      {"name_zh": "月绢白", "hex": "#E3E2D7", "from": "xing-jin-wan-zhao"}
     ]},
     {"id": "zi-qi-dong-lai", "name_zh": "紫气东来", "name_en": "Purple Air from the East", "scheme": "dark", "dynasty": "general", "colors": [
-      {"name_zh": "暮紫", "hex": "#3E2564", "from": "mu-guang-zi-jin"},
-      {"name_zh": "烟霞", "hex": "#7B5E8E", "from": "mu-guang-zi-jin"},
-      {"name_zh": "明黄", "hex": "#F2C23E", "from": "shi-qing-ming-huang"},
-      {"name_zh": "暮光", "hex": "#B898A0", "from": "mu-guang-zi-jin"},
+      {"name_zh": "暮紫", "hex": "#3E2564", "from": "teng-luo-ying-hui"},
+      {"name_zh": "烟霞", "hex": "#7B5E8E", "from": "teng-luo-ying-hui"},
+      {"name_zh": "明黄", "hex": "#F2C23E", "from": "qing-xiao-jin-que"},
+      {"name_zh": "暮光", "hex": "#B898A0", "from": "teng-luo-ying-hui"},
       {"name_zh": "象牙白", "hex": "#F2EDDC"}
     ]},
     {"id": "cui-wei-gu-si", "name_zh": "翠微古寺", "name_en": "Old Temple in Green Hills", "scheme": "light", "dynasty": "tang", "colors": [
-      {"hex": "#2D5B56", "from": "dan-xia-cui-gu"},
-      {"hex": "#8C2F2D", "from": "mo-hong-jin-sha"},
-      {"hex": "#9CB287", "from": "shi-lv-lian-ying"},
+      {"hex": "#2D5B56", "from": "cui-gu-qing-xia"},
+      {"hex": "#8C2F2D", "from": "qi-xia-cang-jin"},
+      {"hex": "#9CB287", "from": "cui-gai-yao-feng"},
       {"name_zh": "米绢白", "hex": "#EFE8DB"}
     ]},
-    {"id": "jiang-feng-yu-huo", "name_zh": "江枫渔火", "name_en": "River Maples and Fishing Lights", "scheme": "dark", "dynasty": "tang", "colors": [
-      {"hex": "#25374A", "from": "ye-bo-qing-hui"},
-      {"name_zh": "枫赭", "hex": "#B97557", "from": "feng-shan"},
-      {"name_zh": "蜜瓜橙", "hex": "#E0A878", "from": "mi-cheng-wu-lan"},
-      {"hex": "#ECE8DF", "from": "ye-bo-qing-hui"}
+    {"id": "feng-qiao-ye-deng", "name_zh": "枫桥夜灯", "name_en": "Lanterns at Maple Bridge", "scheme": "dark", "dynasty": "tang", "colors": [
+      {"hex": "#25374A", "from": "han-pu-gu-zhou"},
+      {"name_zh": "枫赭", "hex": "#B97557", "from": "feng-he-cang-song"},
+      {"name_zh": "蜜瓜橙", "hex": "#E0A878", "from": "ju-pu-zhao-yan"},
+      {"hex": "#ECE8DF", "from": "han-pu-gu-zhou"}
     ]},
     {"id": "yan-zhi-shan-xue", "name_zh": "燕支山雪", "name_en": "Snow on Mount Yanzhi", "scheme": "light", "dynasty": "tang", "colors": [
       {"name_zh": "陶绯", "hex": "#BD6264"},
-      {"name_zh": "雾蓝紫", "hex": "#5A6E9E", "from": "hai-wu-fen-cheng"},
+      {"name_zh": "雾蓝紫", "hex": "#5A6E9E", "from": "hai-tang-chao-sheng"},
       {"name_zh": "冷瓷", "hex": "#CDDDDF"},
       {"name_zh": "银贝", "hex": "#ECEEEB"}
     ]},
     {"id": "hu-xuan-jin-ling", "name_zh": "胡旋金铃", "name_en": "Sogdian Whirl and Gold Bells", "scheme": "vivid", "dynasty": "tang", "colors": [
-      {"name_zh": "青金月白", "hex": "#0B7884", "from": "sheng-tang-qi-se"},
-      {"name_zh": "朱砂红", "hex": "#D94A3A", "from": "tian-shui-bi-zhu-sha-hong"},
-      {"name_zh": "鎏金", "hex": "#E5C87B", "from": "mu-guang-zi-jin"},
-      {"name_zh": "乳玉白", "hex": "#E9E3D8", "from": "zi-tan-xiang-wu"}
+      {"name_zh": "瑶台宿月", "hex": "#0B7884", "from": "jin-shou-liu-fang"},
+      {"name_zh": "朱砂红", "hex": "#D94A3A", "from": "bi-bo-dan-fang"},
+      {"name_zh": "鎏金", "hex": "#E5C87B", "from": "teng-luo-ying-hui"},
+      {"name_zh": "乳玉白", "hex": "#E9E3D8", "from": "zi-mo-chen-yan"}
     ]}
   ]
 }

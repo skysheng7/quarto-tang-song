@@ -24,12 +24,18 @@ async function run() {
       #sheet h2{margin:8px 0 0;font:31px Book;color:#7e2525;text-align:center}
     `})
     for(const [name,items] of Object.entries({
-      pairings:[
-        ['bao-xiang-qiu-lan','3d'],['dan-zi-xing-jin','2d'],
-        ['hu-po-chen-xiang','3d'],['chang-an-ye-yan','3d'],
-        ['pi-pa-ye-yu','2d'],['qian-li-jiang-shan','3d']
+      artwork:[
+        ['cui-jin-tuan-hua','3d'],['sheng-tang-jun-ma','2d'],
+        ['chang-an-ye-yan','3d'],['fei-lian-xian-rui','2d'],
+        ['jiang-tian-die-zhang','3d'],['jiang-xue-chu-rong','2d'],
+        ['he-li-qing-xiao','2d'],['lian-pu-wen-ying','3d']
       ],
-      depth:['chang-an-ye-yan','bao-xiang-qiu-lan','bi-tan-ming-cui'].flatMap(id=>[[id,'2d'],[id,'3d']])
+      pairings:[
+        ['cui-jin-tuan-hua','3d'],['zi-teng-xing-yu','2d'],
+        ['jin-an-ta-yue','3d'],['chang-an-ye-yan','3d'],
+        ['pi-pa-ye-yu','2d'],['jiang-tian-die-zhang','3d']
+      ],
+      depth:['chang-an-ye-yan','cui-jin-tuan-hua','lian-pu-wen-ying'].flatMap(id=>[[id,'2d'],[id,'3d']])
     })){
       await page.evaluate(async ({items,name})=>{
         watcher.disconnect()
@@ -65,6 +71,37 @@ async function run() {
       },{items,name})
       await page.locator('#sheet').screenshot({path:'docs/'+name+'.png'})
     }
+    await page.addStyleTag({content:`
+      #chart{padding:6px 26px 32px;color:#32291f}
+      #chart section{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+      #chart h2{margin:24px 0 14px;font:32px Book,serif;color:#862e23}
+      #chart b{font:21px 'Kaiti SC',STKaiti,serif}
+      #chart code{font:13px ui-monospace,monospace;margin-left:8px}
+      #chart .swatch{margin-top:6px;width:100%;height:32px}
+    `})
+    await page.evaluate(async ()=>{
+      const themes=(await (await fetch('assets/catalog.json')).json()).palettes
+      const chart=document.createElement('main')
+      chart.id='chart'
+      for(const dynasty of ['Tang','Song','General']){
+        const group=Object.entries(themes).filter(([,p])=>p.dynasty===dynasty.toLowerCase())
+        const title=document.createElement('h2')
+        title.textContent=dynasty+' ('+group.length+')'
+        const grid=document.createElement('section')
+        chart.append(title,grid)
+        for(const [id,p] of group){
+          const entry=document.createElement('div')
+          entry.innerHTML='<b>'+p.name_zh+'</b><code>'+id+'</code><div class="swatch">'+p.colors.map(c=>'<i style="background:'+c+'"></i>').join('')+'</div>'
+          grid.append(entry)
+        }
+      }
+      document.body.replaceChildren(chart)
+      await document.fonts.ready
+      for(const entry of chart.querySelectorAll('section > div')){
+        if(entry.scrollWidth>entry.clientWidth || entry.clientHeight>75)throw Error(entry.textContent)
+      }
+    })
+    await page.locator('#chart').screenshot({path:'palettes/palettes_preview.png'})
     await page.goto(base+'fonts.html')
     await page.addStyleTag({content:`
       body{padding:0;background:#faf8f2}
