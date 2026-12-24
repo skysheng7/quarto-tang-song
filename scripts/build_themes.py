@@ -18,11 +18,11 @@ OUTPUT = ROOT / "_extensions" / "tang" / "palettes.json"
 
 DARK = """ye-bo-qing-hui mu-lan-jiu-jin mu-guang-zi-jin hai-wu-fen-cheng ji-guang-lv-zi
 song-hua-ya-qing teng-huang-mo-lv qiu-xiang-wu-jin zhu-sha-xuan-qing shi-qing-ming-huang
-bao-xiang-qiu-lan mo-pao-jin-zhang liu-li-jin-guang chi-jin-yun-hai shi-qing-liu-lan
+bao-xiang-qiu-lan
 hu-po-chen-xiang gu-bao-lv-hong ou-he-zi-tan song-yan-hai-tang xi-qu-lian-pu
 qian-li-jiang-shan tang-gong-ye-yan""".split()
 VIVID = """sheng-tang-qi-se shi-liu-fei-xia kong-que-cui-ying bao-xiang-qing-shan juan-se-zi-tan
-yan-zhi-yue-bai tian-shui-bi-zhu-sha-hong dun-huang-bi-hua mo-hong-jin-sha mu-dan-yan-zhi
+yan-zhi-yue-bai tian-shui-bi-zhu-sha-hong dun-huang-bi-hua mo-hong-jin-sha
 sheng-tang-qi-xiang liu-jin-qing-lan guo-se-emperor guo-se-interior
 guo-se-county-princess tao-hong-kong-que gu-lan-mi-jin zhu-sha-shen-he gong-qiang-ying-xue
 gu-gong-dan-chi you-lan-tang-cheng yan-zhi-kong-que""".split()

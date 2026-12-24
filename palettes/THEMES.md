@@ -1,8 +1,8 @@
-# Color themes: kept and dropped
+# Color palettes
 
-190 themes compared, 127 kept, 63 dropped. Kept: 62 Tang, 40 Song, 25 general.
+127 palettes · 62 Tang · 40 Song · 25 general
 
-## Kept: Tang (62)
+## Tang (62)
 
 | Theme | Name | Setting | From |
 |---|---|---|---|
@@ -69,7 +69,7 @@
 | 金褐乳白 | Golden Brown and Milk White | `jin-he-ru-bai` | new images |
 | 唐宫夜宴 | Night Banquet in the Tang Palace | `tang-gong-ye-yan` | new images |
 
-## Kept: Song (40)
+## Song (40)
 
 | Theme | Name | Setting | From |
 |---|---|---|---|
@@ -114,7 +114,7 @@
 | 秋山长廊 | Autumn Corridor | `qiu-shan-chang-lang` | new images |
 | 青绿绢本 | Blue-Green on Silk | `qing-lv-juan-ben` | new images |
 
-## Kept: General (25)
+## General (25)
 
 | Theme | Name | Setting | From |
 |---|---|---|---|
@@ -143,73 +143,3 @@
 | 中秋团圆 | Mid-Autumn Reunion | `zhong-qiu-tuan-yuan` | new images |
 | 故宫丹墀 | Forbidden City Steps | `gu-gong-dan-chi` | new images |
 | 宫墙映雪 | Snow on Palace Walls | `gong-qiang-ying-xue` | new images |
-
-## Dropped (63)
-
-| Dropped theme | Name | Setting | From | Too similar to |
-|---|---|---|---|---|
-| 石青鎏蓝 | Azurite and Gilt Blue | `shi-qing-liu-lan` | first images | 瑞鹤图 `rui-he-tu` |
-| 牡丹胭脂 | Peony Rouge | `mu-dan-yan-zhi` | first images | 琥珀沉香 `hu-po-chen-xiang` |
-| 墨袍金章 | Ink Robe, Gold Seal | `mo-pao-jin-zhang` | first images | 苔绿藕粉 `tai-lv-ou-fen` |
-| 琉璃金光 | Glazed Golden Light | `liu-li-jin-guang` | first images | 沙岭赭金 `sha-ling-zhe-jin` |
-| 绛紫凝烟 | Crimson Purple Mist | `jiang-zi-ning-yan` | first images | 苔绿藕粉 `tai-lv-ou-fen` |
-| 月白映金 | Moon White and Gold | `yue-bai-ying-jin` | first images | 艾绿驼色 `ai-lv-tuo-se` |
-| 赭石梵音 | Ochre Chant | `zhe-shi-fan-yin` | first images | 苔绿藕粉 `tai-lv-ou-fen` |
-| 赤金云海 | Red-Gold Sea of Clouds | `chi-jin-yun-hai` | first images | 秋山设色 `qiu-shan-she-se` |
-| 月白流沙 | Moon White Drifting Sand | `yue-bai-liu-sha` | first images | 茶烟米褐 `cha-yan-mi-he` |
-| 紫檀梵音 | Sandalwood Chant | `zi-tan-fan-yin` | first images | 紫檀香雾 `zi-tan-xiang-wu` |
-| 琥珀暮云 | Amber Dusk Clouds | `hu-po-mu-yun` | first images | 胭脂供花 `yan-zhi-gong-hua` |
-| 松烟黛青 | Pine Smoke Teal | `song-yan-dai-qing` | first images | 碧潭鸣翠 `bi-tan-ming-cui` |
-| 粉霞溪谷 | Pink Dawn Valley | `fen-xia-xi-gu` | first images | 桃花春水 `tao-hua-chun-shui` |
-| 霁蓝雪岭 | Clear Blue Snow Ridge | `ji-lan-xue-ling` | first images | 青金飞天 `qing-jin-fei-tian` |
-| 秘色千峰 | Celadon Peaks | `mi-se-qian-feng` | new mix | 竹影槐黄 `zhu-ying-huai-huang` |
-| 石青赭红 | Azurite & Ochre Red | `shi-qing-zhe-hong` | new images | 月白青黛 `yue-bai-qing-dai` |
-| 竹青 × 牙白 | Bamboo Green and Ivory | `zhu-qing-ya-bai` | first images | 釉绿暖米 `you-lv-nuan-mi` |
-| 桃绢 · 桃红 · 溪碧 | Peach Blossom Stream | `tao-xi` | first images | 藕白 · 荷粉 · 荷叶 `he-tang` |
-| 烟岚暮山 | Misty Dusk Mountains | `yan-lan-mu-shan` | first images | 五台山图 `wu-tai-shan-tu` |
-| 荷塘清夏 | Lotus Pond in Summer | `he-tang-qing-xia` | first images | 桃花春水 `tao-hua-chun-shui` |
-| 青瓦竹影 | Gray Tiles, Bamboo Shadow | `qing-wa-zhu-ying` | first images | 碧潭鸣翠 `bi-tan-ming-cui` |
-| 槐黄石绿 | Pagoda Yellow, Mineral Green | `huai-huang-shi-lv` | first images | 石绿莲影 `shi-lv-lian-ying` |
-| 烟柳画桥 | Willow Bridge in Mist | `yan-liu-hua-qiao` | first images | 碧潭鸣翠 `bi-tan-ming-cui` |
-| 杏花疏雨 | Apricot Blossoms in Rain | `xing-hua-shu-yu` | first images | 茶烟米褐 `cha-yan-mi-he` |
-| 桂影浮金 | Osmanthus in Golden Light | `gui-ying-fu-jin` | first images | 竹影槐黄 `zhu-ying-huai-huang` |
-| 丹崖落照 | Vermilion Cliffs at Sunset | `dan-ya-luo-zhao` | first images | 胭脂供花 `yan-zhi-gong-hua` |
-| 霜林栖鹤 | Cranes in a Frosted Grove | `shuang-lin-qi-he` | first images | 雪意寒林 `xue-yi-han-lin` |
-| 听雪煮茶 | Tea & Falling Snow | `ting-xue-zhu-cha` | first images | 青金月白 `qing-jin-yue-bai` |
-| 天水新晴 | Clear Sky after Rain | `tian-shui-xin-qing` | new mix | 青金飞天 `qing-jin-fei-tian` |
-| 烟波钓艇 | Fishing Boat on Misty Water | `yan-bo-diao-ting` | new mix | 青金月白 `qing-jin-yue-bai` |
-| 宋瓷天青 | Song Porcelain Sky Blue | `song-ci-tian-qing` | new images | 雾蓝银灰 `wu-lan-yin-hui` |
-| 雪山行骑图 | Riding through Snowy Mountains | `xue-shan-xing-qi` | new images | 瑞鹤图 `rui-he-tu` |
-| 枇杷山鸟图 | Loquats and Mountain Bird | `pi-pa-shan-niao` | new images | 瑞鹤图 `rui-he-tu` |
-| 鹿鸣之什图 | Odes Beginning with Deer Call | `lu-ming-zhi-shi` | new images | 溪山春晓图 `xi-shan-chun-xiao` |
-| 茶烟米褐 | Tea Smoke Brown | `cha-yan-mi-he-2` | new images | 茶烟米褐 `cha-yan-mi-he` |
-| 胭脂暖灰 | Rouge and Warm Gray | `yan-zhi-nuan-hui-2` | new images | 燕脂暖灰 `yan-zhi-nuan-hui` |
-| 汴水暮色 | Dusk on the Bian River | `bian-shui-mu-se` | new images | 汴京暮色 `bian-jing-mu-se` |
-| 瓷青烟水 | Celadon and Misty Water | `ci-qing-yan-shui` | new images | 碧潭鸣翠 `bi-tan-ming-cui` |
-| 苍山黛石 | Gray Hills and Dark Stone | `cang-shan-dai-shi` | new images | 雪意寒林 `xue-yi-han-lin` |
-| 茶褐 | Tea Brown | `cha-he` | new images | 秋山长廊 `qiu-shan-chang-lang` |
-| 湖舟 | Boat on the Lake | `hu-zhou` | new images | 茶烟 `cha-yan` |
-| 江岸楼阁 | Riverside Pavilion | `jiang-an-lou-ge` | new images | 山水宫阙 `shan-shui-gong-que` |
-| 松风高岭 | Pine Wind | `song-feng-gao-ling` | new images | 山水宫阙 `shan-shui-gong-que` |
-| 汀洲市井 | Riverside Market | `ting-zhou-shi-jing` | new images | 山水宫阙 `shan-shui-gong-que` |
-| 雨霁庭院 | After Rain | `yu-ji-ting-yuan` | new images | 藕白 · 荷粉 · 荷叶 `he-tang` |
-| 晨雾孤亭 | Morning Mist | `chen-wu-gu-ting` | new images | 雨白 · 烟青 · 黛瓦 `yan-yu` |
-| 朱墙远寺 | Vermilion Temple | `zhu-qiang-yuan-si` | new images | 云绢 · 枫赭 · 墨松 `feng-shan` |
-| 夜泊城阙 | Night Mooring | `ye-bo-cheng-que` | new images | 雨白 · 烟青 · 黛瓦 `yan-yu` |
-| 雪岭松声 | Snow Ridge | `xue-ling-song-sheng` | new images | 山水宫阙 `shan-shui-gong-que` |
-| 江南烟雨 | Misty Rain in Jiangnan | `jiang-nan-yan-yu` | new images | 青绿山水 `qing-lv-shan-shui` |
-| 荷兰暮光 | Dutch Twilight | `he-lan-mu-guang` | first images | 茶烟米褐 `cha-yan-mi-he` |
-| 紫烟旧金 | Purple Smoke and Old Gold | `zi-yan-jiu-jin` | first images | 紫檀香雾 `zi-tan-xiang-wu` |
-| 复古孔雀蓝 | Vintage Peacock Blue | `fu-gu-kong-que-lan` | first images | 褪色蔚蓝 `tui-se-wei-lan` |
-| 铜黛 | Bronze and Umber | `tong-dai` | first images | 茶烟米褐 `cha-yan-mi-he` |
-| 釉青 | Celadon Glaze | `you-qing` | first images | 雨白 · 烟青 · 黛瓦 `yan-yu` |
-| 墨莓 | Ink Berry | `mo-mei` | first images | 海棠春坞 `hai-tang-chun-wu` |
-| 绯岩 | Scarlet Rock | `fei-yan` | first images | 胭脂供花 `yan-zhi-gong-hua` |
-| 月白 × 群青 | Moon White and Ultramarine | `yue-bai-qun-qing` | first images | 青花瓷韵 `qing-hua-ci-yun` |
-| 黛青 × 藕荷 | Dark Slate and Lotus Pink | `dai-qing-ou-he` | first images | 黛蓝 × 藕荷 `dai-lan-ou-he` |
-| 蜜黄海蓝 | Honey Gold and Sea Blue | `mi-huang-hai-lan` | first images | 竹影槐黄 `zhu-ying-huai-huang` |
-| 桃花源里 | Inside Peach Blossom Spring | `tao-hua-yuan-li` | new mix | 桃花春水 `tao-hua-chun-shui` |
-| 兰亭修禊 | Orchid Pavilion Gathering | `lan-ting-xiu-xi` | new mix | 溪山晚翠 `xi-shan-wan-cui` |
-| 蒹葭白露 | Reeds and White Dew | `jian-jia-bai-lu` | new mix | 青金月白 `qing-jin-yue-bai` |
-
-The dropped colors are saved in `dropped_palettes.json`, so any of them can come back.

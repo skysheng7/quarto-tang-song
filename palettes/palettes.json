@@ -1,5 +1,5 @@
 {"notes": {
- "content": "Collected palettes that were kept. Kept new mixes are in mixes.json; dropped themes are in dropped_palettes.json.",
+ "content": "Collected palettes. Additional color combinations are in mixes.json.",
  "dynasty": "tang, song, or general (neither). A theme sits with the dynasty its image or name points to.",
  "dynasty_basis": {
   "stated": "the image names the dynasty",
@@ -14,8 +14,7 @@
   "extracted": "dominant colors computed from the picture",
   "mixed": "combined from other palettes; see mixes.json"
  },
- "swatch_hex": "present only where the printed code clearly differs from the drawn swatch",
- "distance": "0 means identical. It averages two Lab color distances: the mean over best-matched colors, and the largest gap from any color to its nearest one. Under 17, two themes counted as too similar (under 24 for the 10 themes estimated from photos). Three close calls were kept by eye: cha-lu, gong-ting-fen-wu and mi-tao-jin-fen."
+ "swatch_hex": "present only where the printed code clearly differs from the drawn swatch"
 },
 "palettes": [
   {"id": "sheng-tang-qi-xiang", "name_zh": "盛唐气象", "name_en": "High Tang Splendor", "dynasty": "tang", "dynasty_basis": "stated", "origin": "first set", "series": "tang-silk-peony", "value_source": "extracted", "colors": [{"hex": "#AF6E27"}, {"hex": "#8E5B24"}, {"hex": "#5F3F1C"}, {"hex": "#42331F"}, {"hex": "#7B2F13"}, {"hex": "#9D3C15"}], "darkest": "#42331F", "lightest": "#AF6E27", "contrast": 2.9, "source_images": ["images_examples/tang/elements_2d/silk-and-peony/IMG_484729181.JPG"]},

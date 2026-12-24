@@ -1,6 +1,6 @@
 const $ = id => document.getElementById(id);
 const initial = {
-  format:'slides', palette:'da-ming-gong-que', dynasty:'auto', look:'3d',
+  format:'slides', palette:'sheng-tang-qi-xiang', dynasty:'auto', look:'3d',
   'chinese-font':'clean-kai', 'english-font':'eb-garamond',
   'chinese-text-font':'song', 'english-text-font':'source-serif', cover:false
 };
@@ -51,7 +51,7 @@ function init() {
   $('share').onclick=()=>copy(location.href.split('#')[0]);
   for(const button of document.querySelectorAll('[data-copy]')) button.onclick=()=>copy($(button.dataset.copy).textContent);
   for(const [palette,label,look,ch,en] of [
-    ['da-ming-gong-que','Palace','3d','clean-kai','eb-garamond'],
+    [initial.palette,'High Tang','3d','clean-kai','eb-garamond'],
     ['bao-xiang-qiu-lan','Jade','3d','woodblock-song','cinzel'],
     ['bi-tan-ming-cui','Lotus','2d','song','crimson-pro'],
     ['xing-he-ye-du','Night','2d','brush-kai','alegreya']
