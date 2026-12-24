@@ -15,6 +15,8 @@ from urllib.request import urlopen
 
 from fontTools import subset
 
+from gallery_page import page
+
 ROOT = Path(__file__).parent.parent
 FONTS = ROOT / "_extensions" / "tang" / "fonts"
 OUTPUT = ROOT / "docs" / "fonts.html"
@@ -26,30 +28,26 @@ ENGLISH_TEXT = "Azurite and malachite give the hills their blue and green."
 LETTERS = "".join(map(chr, range(32, 127))) + "’“”"
 
 STYLE = """
-body { margin: 0; padding: 2.5rem clamp(1rem, 4vw, 4rem); background: #fff; color: #222; font: 16px/1.5 system-ui, sans-serif; }
-h1 { margin: 0; font-weight: 500; font-size: 2rem; }
-h2 { margin: 2.5rem 0 1rem; font-weight: 500; font-size: 1.5rem; }
-p { max-width: 42rem; }
-a { color: #8a2f2a; }
-code, button, pre, select { font: 13px ui-monospace, Menlo, Consolas, monospace; }
-.mix { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 1.5rem; }
-.sample { padding: 2rem; background: #efe7da; color: #5e2f2f; }
-.sample b { display: block; font-weight: 400; font-size: 2.6rem; line-height: 1.25; }
-.sample p { margin: 1rem 0 0; font-size: 1.15rem; line-height: 1.7; }
-label { display: grid; grid-template-columns: 9rem 1fr; align-items: center; margin-bottom: .5rem; }
-select { padding: .4rem; min-width: 0; }
-pre { margin: 1rem 0 .5rem; padding: 1rem; background: #f5f3ef; overflow: auto; }
-button { cursor: pointer; border: 1px solid #bbb; background: #fff; color: #222; padding: .4rem .7rem; }
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 1.5rem; }
-article { border: 1px solid #ddd; padding: 1.25rem; }
-article b { display: block; font-weight: 400; font-size: 2.4rem; line-height: 1.3; }
-article p { margin: .5rem 0 1rem; font-size: 1.1rem; }
-article small { display: block; margin-top: .6rem; color: #666; }
+.mix { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 24px; margin-top: 20px; }
+.sample { padding: 32px; background: #482911; color: #EFE6DD; border-radius: 5px; box-shadow: 0 6px 20px #38230d12; }
+.sample b { display: block; font-weight: 400; font-size: 42px; line-height: 1.25; }
+.sample p { margin: 16px 0 0; font-size: 18px; line-height: 1.7; color: inherit; }
+label { display: grid; grid-template-columns: 9rem 1fr; align-items: center; margin-bottom: 8px; }
+select { margin: 0; min-width: 0; }
+pre { margin: 16px 0 8px; }
+.cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 24px; }
+article { background: #fffefa; border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+article b { display: block; font-weight: 400; font-size: 38px; line-height: 1.3; }
+article p { margin: 8px 0 16px; font-size: 17px; color: inherit; }
+article small { display: block; margin-top: 10px; }
 """.strip()
 
 SCRIPT = """
 const choices = [...document.querySelectorAll("select")];
-const family = name => name ? `"show-${name}"` : "serif";
+// Each card lists its fonts, with any from the reader's computer first.
+const families = Object.fromEntries([...document.querySelectorAll("article")].map(card =>
+  [card.querySelector("button").textContent, card.querySelector("div").style.fontFamily.replace(/, serif$/, "")]));
+const family = name => families[name];
 
 function show() {
   const pick = Object.fromEntries(choices.map(c => [c.name, c.value]));
@@ -123,28 +121,11 @@ def main():
     faces = [font_face(name, font, CHINESE_TITLE + CHINESE_TEXT)
              for name, font in chinese.items() if "print" in font]
     faces += [font_face(name, font, LETTERS) for name, font in english.items()]
-    for name, font in chinese.items():
-        if "like" in font:  # in the preview, too, show the reader's own font if there is one
-            local = ", ".join(f'local("{family}")' for own in font["computer"].values() for family in own)
-            stand_in = next(face for face in faces if f'"show-{font["like"]}"' in face)
-            faces.append(stand_in.replace(f'"show-{font["like"]}"; src: ', f'"show-{name}"; src: {local}, '))
     chinese_cards = "\n".join(chinese_card(name, font) for name, font in chinese.items())
     english_cards = "\n".join(
         card(name, font["label"], f"'show-{name}'", ENGLISH_TITLE, ENGLISH_TEXT, f"Best for {font['best_for']}.")
         for name, font in english.items())
-    page = f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tang and Song template fonts</title>
-<style>{chr(10).join(faces)}
-{STYLE}</style>
-</head>
-<body>
-<a href="index.html">← Back to the tutorial</a><h1>Fonts</h1>
-<p>Choose one font for Chinese and one for English, for titles and for body text. All four settings are optional and work in slides, web pages and PDFs. See also the <a href="palettes.html">palettes</a>.</p>
-<h2>Try a combination</h2>
+    content = f"""<h2>Try a combination</h2>
 <div class="mix">
 <div class="sample"><b id="title">{ENGLISH_TITLE}<br>{CHINESE_TITLE}</b><p id="text">{ENGLISH_TEXT} {CHINESE_TEXT}</p></div>
 <div>{menu("chinese-font", chinese, "clerical")}{menu("english-font", english, "alegreya")}
@@ -159,11 +140,10 @@ def main():
 <div class="cards">
 {english_cards}
 </div>
-<script>{SCRIPT}</script>
-</body>
-</html>
-"""
-    OUTPUT.write_text(page, encoding="utf-8")
+<script>{SCRIPT}</script>"""
+    intro = "Choose one font for Chinese and one for English, for titles and for body text. All four settings are optional and work in slides, web pages and PDFs."
+    style = "\n".join(faces) + "\n" + STYLE
+    OUTPUT.write_text(page("fonts", "Fonts 字体", intro, style, content), encoding="utf-8")
     print(f"Wrote {OUTPUT.relative_to(ROOT)} with {len(chinese)} Chinese and {len(english)} English fonts")
 
 

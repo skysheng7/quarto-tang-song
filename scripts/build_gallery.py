@@ -11,36 +11,33 @@ import subprocess
 from html import escape
 from pathlib import Path
 
+from gallery_page import page
+
 ROOT = Path(__file__).parent.parent
 THEMES = ROOT / "_extensions" / "tang" / "palettes.json"
 MOTIFS = THEMES.parent / "motifs"
 OUTPUT = ROOT / "docs" / "palettes.html"
 
 STYLE = """
-body { margin: 0; padding: 2.5rem clamp(1rem, 4vw, 4rem); background: #fff; color: #222;
-  font: 16px/1.5 Palatino, "Palatino Linotype", "Songti SC", "Noto Serif SC", serif; }
-h1 { margin: 0; font-weight: 500; font-size: 2rem; }
-h2 { margin: 2.5rem 0 1rem; font-weight: 500; font-size: 1.5rem; }
-p { max-width: 42rem; }
-code, button { font: 13px ui-monospace, Menlo, Consolas, monospace; }
-nav { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding: .75rem 0; background: #fff; }
-nav div { display: flex; flex-wrap: wrap; gap: .4rem; }
-button { cursor: pointer; border: 1px solid #bbb; background: #fff; color: #222; padding: .4rem .7rem; }
-button[aria-pressed=true] { background: #222; color: #fff; border-color: #222; }
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 1.75rem 1.5rem; }
-[hidden] { display: none !important; }
-.pair { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #ddd; }
-.slide { position: relative; aspect-ratio: 16/9; padding: 12px; box-sizing: border-box; overflow: hidden;
-  font-size: 10px; line-height: 1.45; background-size: cover; background-position: right bottom;
-  background-repeat: no-repeat; }
-.title b { max-width: 58%; display: block; margin-top: 14px; font: 500 18px/1.2 "Kaiti SC", STKaiti, "LXGW WenKai", KaiTi, serif; }
-.title span { display: block; max-width: 48%; }
+i { all: unset; }
+.filters { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 12px 0; background: var(--paper); }
+.filters div { display: flex; flex-wrap: wrap; gap: 6px; }
+.filters button { font-family: inherit; }
+.filters button[aria-pressed=true] { background: var(--red); border-color: var(--red); color: white; }
+.cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 28px 24px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; border-radius: 5px; overflow: hidden; box-shadow: 0 0 0 1px var(--line), 0 6px 20px #38230d12; }
+.slide { position: relative; aspect-ratio: 16/9; padding: 12px; overflow: hidden;
+  font: 10px/1.45 Palatino, "Palatino Linotype", "Songti SC", "Noto Serif SC", serif;
+  background-size: cover; background-position: right bottom; background-repeat: no-repeat; }
+.title b { max-width: 58%; display: block; margin-top: 14px; font: 400 18px/1.2 var(--book); }
+.title span { display: block; max-width: 48%; font: 12px/1.25 var(--book); margin-top: 3px; }
 .bands { position: absolute; inset: 0 0 0 auto; width: 14px; display: flex; }
 .bands i { flex: 1; }
-.body b { font-size: 13px; font-weight: 500; }
+.body b { font: 400 14px/1.4 var(--book); }
 .box { margin-top: 5px; padding: 2px 6px; border-left: 3px solid; }
-.meta { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; margin-top: .5rem; }
-.meta small { color: #666; }
+.meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; }
+.meta a { text-decoration: none; font-size: 14px; }
+.meta a:hover { text-decoration: underline; }
 """.strip()
 
 SCRIPT = """
@@ -159,33 +156,17 @@ def main():
         )
     art = json.dumps(gallery_art()).replace("</", "<\\/")
     OUTPUT.parent.mkdir(exist_ok=True)
-    OUTPUT.write_text(
-        f"""<!DOCTYPE html>
-<html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width">
-<title>Tang template palettes</title>
-<style>
-{STYLE}
-</style>
-<a href="index.html">← Back to the tutorial</a>
-<h1>{len(themes)} palettes 配色</h1>
-<p>Each card shows a title slide and a content slide. Click a name to copy its <code>palette</code> setting.</p>
-<nav>
-<div id="look"><button value="simple" aria-pressed="false">Simple</button><button value="2d" aria-pressed="false">Ornate 2D</button><button value="3d" aria-pressed="true">Ornate 3D</button></div>
+    content = f"""<div class="filters">
+<div id="look"><button value="simple" aria-pressed="false">Simple</button><button value="2d" aria-pressed="false">2D painting</button><button value="3d" aria-pressed="true">3D relief</button></div>
 <div id="filter">{buttons}</div>
-</nav>
-<main>
+</div>
 {sections}
-</main>
 <script type="application/json" id="art">{art}</script>
 <script>
 {SCRIPT}
-</script>
-</html>
-""",
-        encoding="utf-8",
-    )
+</script>"""
+    intro = "Each card shows a title slide and a content slide. Click a name to copy its <code>palette</code> setting."
+    OUTPUT.write_text(page("palettes", f"{len(themes)} palettes 配色", intro, STYLE, content), encoding="utf-8")
     print(f"Wrote {OUTPUT.relative_to(ROOT)}")
 
 
