@@ -24,7 +24,7 @@ format:
     #   Tang:    chang-an-ye-yan, da-ming-gong-que, zhu-sha-jin-hui, ta-xue-xun-mei
     #   Song:    xing-he-ye-du, bi-tan-ming-cui, mo-hong-ying-sha, rui-he-tu
     #   General: qing-hua-ci-yun, zi-qi-dong-lai, gu-gong-dan-chi
-    palette: da-ming-gong-que
+    palette: sheng-tang-qi-xiang
 
     # simple = colors only, ornate = colors and artwork
     decoration: ornate

@@ -10,7 +10,6 @@ def render(folder, file, format_name):
     source = (SOURCE / file).read_text()
     options = f"""format:
   tang-{format_name}:
-    palette: sheng-tang-qi-xiang
     decoration: simple
     web-fonts: false
     embed-resources: true

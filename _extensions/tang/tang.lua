@@ -117,7 +117,8 @@ end
 
 -- Reads the settings shared by all formats and returns the dynasty of the artwork.
 local function read_theme(meta)
-  palette = load_palette(setting(meta, "palette", "da-ming-gong-que"))
+  local palette_name = setting(meta, "palette", "sheng-tang-qi-xiang")
+  palette = load_palette(palette_name)
   ornate = choice(meta, "decoration", "ornate", { "simple", "ornate" }) == "ornate"
   local depth = choice(meta, "depth", "3d", { "2d", "3d" })
   local dynasty = choice(meta, "dynasty", palette.dynasty == "song" and "song" or "tang", { "tang", "song" })
@@ -125,7 +126,7 @@ local function read_theme(meta)
   if ornate then
     collection = quarto.json.decode(read_file("motifs/scenes.json"))[dynasty]
     local subjects = quarto.json.decode(read_file("motifs/subjects.json"))
-    subject = subjects[setting(meta, "palette", "da-ming-gong-que")]
+    subject = subjects[palette_name]
     local native = palette.dynasty == "song" and "song" or "tang"
     if dynasty ~= native or not collection.subjects[subject] then subject = collection.default end
   end

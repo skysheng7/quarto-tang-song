@@ -60,7 +60,7 @@ For an existing project, run `quarto add skysheng7/tang-dynasty-quarto-template`
 | --- | --- | --- | --- |
 | `tang-revealjs` | `tang-html` | `tang-typst` | `tang-dashboard` |
 
-To recreate **High Tang Splendor 盛唐气象**, use this header. Omit the palette to use the default, Daming Palace 大明宫阙.
+**High Tang Splendor 盛唐气象** is the default. To try another palette, change the `palette` line.
 
 ```yaml
 ---

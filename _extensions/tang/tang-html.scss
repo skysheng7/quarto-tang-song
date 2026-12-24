@@ -2,14 +2,14 @@
 
 // Real colors come from palettes.json through the --tang-* variables below.
 // Sass needs plain values here because Quarto calculates with some of them.
-$body-bg: #EEEAD9 !default;
-$body-color: #2D4F51 !default;
-$link-color: #2F6664 !default;
-$primary: #2F6664 !default;
-$navbar-bg: #2D4F51 !default;
-$navbar-fg: #F5F0E3 !default;
-$footer-bg: #EEEAD9 !default;
-$footer-fg: #2D4F51 !default;
+$body-bg: #F0E6DD !default;
+$body-color: #42331F !default;
+$link-color: #8A4A00 !default;
+$primary: #8A4A00 !default;
+$navbar-bg: #9D3C15 !default;
+$navbar-fg: #F0E6DD !default;
+$footer-bg: #F0E6DD !default;
+$footer-fg: #42331F !default;
 
 // Body: Song style serif. Headings: Kai (regular script) for Chinese.
 $font-family-sans-serif: "Source Serif 4", "Palatino Linotype", Palatino, "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, serif !default;
