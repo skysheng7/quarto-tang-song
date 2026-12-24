@@ -15,13 +15,14 @@ async function run() {
       .scene{aspect-ratio:16/9;background-size:100% 100%;padding:0 6.8%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
       .scene strong{font:normal 37px/1.2 'Kaiti SC',STKaiti,serif;letter-spacing:.065em}
       .scene span{font:26px/1.2 Book,serif;margin-top:8px;max-width:55%}
+      .scene[data-palette="dan-zi-xing-jin"] span{text-wrap:balance}
       figcaption{display:flex;align-items:center;justify-content:space-between;padding:12px 3px 6px;color:#362e27;font:17px ui-monospace,monospace}
       .swatch{display:flex;overflow:hidden;border-radius:3px;width:39%;height:16px}
       .swatch i{flex:1}
       #sheet h2{margin:8px 0 0;font:31px Book;color:#7e2525;text-align:center}
     `})
     for(const [name,items] of Object.entries({
-      pairings:[['da-ming-gong-que','3d'],['bi-tan-ming-cui','2d'],['rui-he-tu','2d'],['bao-xiang-qiu-lan','3d']],
+      pairings:[['sheng-tang-qi-xiang','3d'],['bao-xiang-qiu-lan','3d'],['shi-lv-lian-ying','2d'],['dan-zi-xing-jin','2d']],
       depth:['chang-an-ye-yan','bao-xiang-qiu-lan','bi-tan-ming-cui'].flatMap(id=>[[id,'2d'],[id,'3d']])
     })){
       await page.evaluate(async ({items,name})=>{
@@ -38,6 +39,7 @@ async function run() {
           const fig=document.createElement('figure')
           fig.innerHTML='<div class="scene"><strong>'+p.name_zh+'</strong><span>'+p.name_en+'</span></div>'
           if(name==='pairings')fig.innerHTML+='<figcaption>'+id+'<div class="swatch">'+p.colors.map(c=>'<i style="background:'+c+'"></i>').join('')+'</div></figcaption>'
+          fig.firstChild.dataset.palette=id
           Object.assign(fig.firstChild.style,{backgroundImage:bg,color:p.roles['title-text']})
           sheet.append(fig)
           const img=new Image()

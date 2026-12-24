@@ -2,9 +2,9 @@
 
 Bilingual slides, websites and PDFs with 127 color palettes and artwork inspired by Tang and Song paintings.
 
-[**Try the live preview →**](https://skysheng7.github.io/tang-dynasty-quarto-template/) · [Slides](template.qmd) · [Website](examples/website) · [PDF](examples/document/document.pdf)
+[**Try High Tang Splendor 盛唐气象 →**](https://skysheng7.github.io/tang-dynasty-quarto-template/?palette=sheng-tang-qi-xiang) · [Slides](template.qmd) · [Website](examples/website) · [PDF](examples/document/document.pdf)
 
-[![Daming Palace in vermilion, Jade Pool in celadon, Auspicious Cranes in ivory and Autumn Haze in deep green. Each example includes its palette name and swatches.](docs/pairings.png)](https://skysheng7.github.io/tang-dynasty-quarto-template/)
+[![High Tang Splendor, Autumn Haze, Malachite Lotus and Pale Purple and Apricot Gold, with palette names and color swatches.](docs/pairings.png)](https://skysheng7.github.io/tang-dynasty-quarto-template/?palette=sheng-tang-qi-xiang)
 
 <details>
 <summary><strong>See all 127 palettes</strong> · 62 Tang, 40 Song, 25 general</summary>
@@ -60,15 +60,15 @@ For an existing project, run `quarto add skysheng7/tang-dynasty-quarto-template`
 | --- | --- | --- | --- |
 | `tang-revealjs` | `tang-html` | `tang-typst` | `tang-dashboard` |
 
-The default is **Daming Palace 大明宫阙** with Tang artwork in 3D. To switch to a Song landscape, try this header.
+To recreate **High Tang Splendor 盛唐气象**, use this header. Omit the palette to use the default, Daming Palace 大明宫阙.
 
 ```yaml
 ---
-title: "Rivers and Mountains 千里江山"
+title: "High Tang Splendor 盛唐气象"
 format:
   tang-revealjs:
-    palette: qian-li-jiang-shan
-    depth: 2d
+    palette: sheng-tang-qi-xiang
+    depth: 3d
 ---
 ```
 
