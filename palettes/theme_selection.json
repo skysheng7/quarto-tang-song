@@ -1,0 +1,1082 @@
+{
+ "kept": [
+  {
+   "id": "sheng-tang-qi-xiang",
+   "dynasty": "tang",
+   "origin": "first set"
+  },
+  {
+   "id": "hu-po-chen-xiang",
+   "dynasty": "tang",
+   "origin": "first set"
+  },
+  {
+   "id": "sheng-tang-qi-se",
+   "dynasty": "tang",
+   "origin": "first set"
+  },
+  {
+   "id": "zhu-sha-jin-hui",
+   "dynasty": "tang",
+   "origin": "first set"
+  },
+  {
+   "id": "qing-jin-yue-bai",
+   "dynasty": "tang",
+   "origin": "first set"
+  },
+  {
+   "id": "zi-tan-xiang-wu",
+   "dynasty": "tang",
+   "origin": "first set"
+  },
+  {
+   "id": "kong-que-cui-ying",
+   "dynasty": "tang",
+   "origin": "first set"
+  },
+  {
+   "id": "shi-liu-fei-xia",
+   "dynasty": "tang",
+   "origin": "first set"
+  },
+  {
+   "id": "hu-po-qiu-zhe",
+   "dynasty": "tang",
+   "origin": "first set"
+  },
+  {
+   "id": "bao-xiang-qing-shan",
+   "dynasty": "tang",
+   "origin": "first set"
+  },
+  {
+   "id": "dun-huang-bi-hua",
+   "dynasty": "tang",
+   "origin": "first set"
+  },
+  {
+   "id": "sha-ling-zhe-jin",
+   "dynasty": "tang",
+   "origin": "first set"
+  },
+  {
+   "id": "qing-jin-fei-tian",
+   "dynasty": "tang",
+   "origin": "first set"
+  },
+  {
+   "id": "shi-lv-lian-ying",
+   "dynasty": "tang",
+   "origin": "first set"
+  },
+  {
+   "id": "yan-zhi-gong-hua",
+   "dynasty": "tang",
+   "origin": "first set"
+  },
+  {
+   "id": "liu-jin-qing-lan",
+   "dynasty": "tang",
+   "origin": "first set"
+  },
+  {
+   "id": "dan-xia-cui-gu",
+   "dynasty": "tang",
+   "origin": "first set"
+  },
+  {
+   "id": "cai-xiu-fu-yun",
+   "dynasty": "tang",
+   "origin": "first set"
+  },
+  {
+   "id": "bao-xiang-qiu-lan",
+   "dynasty": "tang",
+   "origin": "first set"
+  },
+  {
+   "id": "guo-se-emperor",
+   "dynasty": "tang",
+   "origin": "first set"
+  },
+  {
+   "id": "guo-se-liu-household",
+   "dynasty": "tang",
+   "origin": "first set"
+  },
+  {
+   "id": "guo-se-county-princess",
+   "dynasty": "tang",
+   "origin": "first set"
+  },
+  {
+   "id": "guo-se-study",
+   "dynasty": "tang",
+   "origin": "first set"
+  },
+  {
+   "id": "guo-se-jiang-room",
+   "dynasty": "tang",
+   "origin": "first set"
+  },
+  {
+   "id": "guo-se-interior",
+   "dynasty": "tang",
+   "origin": "first set"
+  },
+  {
+   "id": "chang-an-ye-yan",
+   "dynasty": "tang",
+   "origin": "mix"
+  },
+  {
+   "id": "qu-jiang-chun-yan",
+   "dynasty": "tang",
+   "origin": "mix"
+  },
+  {
+   "id": "ni-shang-yu-yi",
+   "dynasty": "tang",
+   "origin": "mix"
+  },
+  {
+   "id": "fei-tian-san-hua",
+   "dynasty": "tang",
+   "origin": "mix"
+  },
+  {
+   "id": "da-ming-gong-que",
+   "dynasty": "tang",
+   "origin": "mix"
+  },
+  {
+   "id": "tai-ye-qiu-feng",
+   "dynasty": "tang",
+   "origin": "mix"
+  },
+  {
+   "id": "san-cai-you-guang",
+   "dynasty": "tang",
+   "origin": "mix"
+  },
+  {
+   "id": "ta-xue-xun-mei",
+   "dynasty": "tang",
+   "origin": "mix"
+  },
+  {
+   "id": "yu-men-da-mo",
+   "dynasty": "tang",
+   "origin": "mix"
+  },
+  {
+   "id": "kong-que-ming-wang",
+   "dynasty": "tang",
+   "origin": "mix"
+  },
+  {
+   "id": "li-zhi-hong-chen",
+   "dynasty": "tang",
+   "origin": "mix"
+  },
+  {
+   "id": "shi-liu-qun-ying",
+   "dynasty": "tang",
+   "origin": "mix"
+  },
+  {
+   "id": "hai-shang-ming-yue",
+   "dynasty": "tang",
+   "origin": "mix"
+  },
+  {
+   "id": "cui-wei-gu-si",
+   "dynasty": "tang",
+   "origin": "mix"
+  },
+  {
+   "id": "jiang-feng-yu-huo",
+   "dynasty": "tang",
+   "origin": "mix"
+  },
+  {
+   "id": "yan-zhi-shan-xue",
+   "dynasty": "tang",
+   "origin": "mix"
+  },
+  {
+   "id": "hu-xuan-jin-ling",
+   "dynasty": "tang",
+   "origin": "mix"
+  },
+  {
+   "id": "sheng-tang-jun-ma",
+   "dynasty": "tang",
+   "origin": "second set"
+  },
+  {
+   "id": "wu-tai-shan-tu",
+   "dynasty": "tang",
+   "origin": "second set"
+  },
+  {
+   "id": "shi-lv-tu-huang",
+   "dynasty": "tang",
+   "origin": "second set"
+  },
+  {
+   "id": "lv-song-dan-xing",
+   "dynasty": "tang",
+   "origin": "second set"
+  },
+  {
+   "id": "zhu-sha-shen-he",
+   "dynasty": "tang",
+   "origin": "second set"
+  },
+  {
+   "id": "sha-se-qian-qing",
+   "dynasty": "tang",
+   "origin": "second set"
+  },
+  {
+   "id": "song-shi-shan-hu",
+   "dynasty": "tang",
+   "origin": "second set"
+  },
+  {
+   "id": "dou-lv-xing-jin",
+   "dynasty": "tang",
+   "origin": "second set"
+  },
+  {
+   "id": "yan-zhi-kong-que",
+   "dynasty": "tang",
+   "origin": "second set"
+  },
+  {
+   "id": "yan-hong-qian-jin",
+   "dynasty": "tang",
+   "origin": "second set"
+  },
+  {
+   "id": "ou-zi-qiu-xiang",
+   "dynasty": "tang",
+   "origin": "second set"
+  },
+  {
+   "id": "dan-zi-xing-jin",
+   "dynasty": "tang",
+   "origin": "second set"
+  },
+  {
+   "id": "you-lan-tang-cheng",
+   "dynasty": "tang",
+   "origin": "second set"
+  },
+  {
+   "id": "tao-hong-kong-que",
+   "dynasty": "tang",
+   "origin": "second set"
+  },
+  {
+   "id": "you-lv-nuan-mi",
+   "dynasty": "tang",
+   "origin": "second set"
+  },
+  {
+   "id": "you-lv-zhe-cheng",
+   "dynasty": "tang",
+   "origin": "second set"
+  },
+  {
+   "id": "nuan-cheng-qing-hui",
+   "dynasty": "tang",
+   "origin": "second set"
+  },
+  {
+   "id": "gu-lan-mi-jin",
+   "dynasty": "tang",
+   "origin": "second set"
+  },
+  {
+   "id": "jin-he-ru-bai",
+   "dynasty": "tang",
+   "origin": "second set"
+  },
+  {
+   "id": "tang-gong-ye-yan",
+   "dynasty": "tang",
+   "origin": "second set"
+  },
+  {
+   "id": "dai-lan-ou-he",
+   "dynasty": "song",
+   "origin": "first set"
+  },
+  {
+   "id": "yan-zhi-yue-bai",
+   "dynasty": "song",
+   "origin": "first set"
+  },
+  {
+   "id": "song-hua-ya-qing",
+   "dynasty": "song",
+   "origin": "first set"
+  },
+  {
+   "id": "zhu-sha-xuan-qing",
+   "dynasty": "song",
+   "origin": "first set"
+  },
+  {
+   "id": "he-tang",
+   "dynasty": "song",
+   "origin": "first set"
+  },
+  {
+   "id": "yan-yu",
+   "dynasty": "song",
+   "origin": "first set"
+  },
+  {
+   "id": "shuang-shan",
+   "dynasty": "song",
+   "origin": "first set"
+  },
+  {
+   "id": "feng-shan",
+   "dynasty": "song",
+   "origin": "first set"
+  },
+  {
+   "id": "qing-lv-shan-shui",
+   "dynasty": "song",
+   "origin": "first set"
+  },
+  {
+   "id": "tao-hua-chun-shui",
+   "dynasty": "song",
+   "origin": "first set"
+  },
+  {
+   "id": "qiu-shan-she-se",
+   "dynasty": "song",
+   "origin": "first set"
+  },
+  {
+   "id": "ye-bo-qing-hui",
+   "dynasty": "song",
+   "origin": "first set"
+  },
+  {
+   "id": "xue-yi-han-lin",
+   "dynasty": "song",
+   "origin": "first set"
+  },
+  {
+   "id": "bian-jing-mu-se",
+   "dynasty": "song",
+   "origin": "first set"
+  },
+  {
+   "id": "yan-zhi-nuan-hui",
+   "dynasty": "song",
+   "origin": "first set"
+  },
+  {
+   "id": "cha-yan-mi-he",
+   "dynasty": "song",
+   "origin": "first set"
+  },
+  {
+   "id": "mo-hong-jin-sha",
+   "dynasty": "song",
+   "origin": "first set"
+  },
+  {
+   "id": "wu-lan-yin-hui",
+   "dynasty": "song",
+   "origin": "first set"
+  },
+  {
+   "id": "hai-tang-chun-wu",
+   "dynasty": "song",
+   "origin": "first set"
+  },
+  {
+   "id": "bi-tan-ming-cui",
+   "dynasty": "song",
+   "origin": "first set"
+  },
+  {
+   "id": "xing-he-ye-du",
+   "dynasty": "song",
+   "origin": "first set"
+  },
+  {
+   "id": "pi-pa-ye-yu",
+   "dynasty": "song",
+   "origin": "mix"
+  },
+  {
+   "id": "mo-chi-dan-qing",
+   "dynasty": "song",
+   "origin": "mix"
+  },
+  {
+   "id": "jin-feng-yu-lu",
+   "dynasty": "song",
+   "origin": "mix"
+  },
+  {
+   "id": "xi-shan-wan-cui",
+   "dynasty": "song",
+   "origin": "mix"
+  },
+  {
+   "id": "yue-bai-qing-dai",
+   "dynasty": "song",
+   "origin": "second set"
+  },
+  {
+   "id": "ou-he-zi-tan",
+   "dynasty": "song",
+   "origin": "second set"
+  },
+  {
+   "id": "ai-lv-tuo-se",
+   "dynasty": "song",
+   "origin": "second set"
+  },
+  {
+   "id": "tai-lv-ou-fen",
+   "dynasty": "song",
+   "origin": "second set"
+  },
+  {
+   "id": "song-yan-hai-tang",
+   "dynasty": "song",
+   "origin": "second set"
+  },
+  {
+   "id": "rui-he-tu",
+   "dynasty": "song",
+   "origin": "second set"
+  },
+  {
+   "id": "qian-li-jiang-shan",
+   "dynasty": "song",
+   "origin": "second set"
+  },
+  {
+   "id": "xi-shan-chun-xiao",
+   "dynasty": "song",
+   "origin": "second set"
+  },
+  {
+   "id": "mo-hong-ying-sha",
+   "dynasty": "song",
+   "origin": "second set"
+  },
+  {
+   "id": "zhu-ying-huai-huang",
+   "dynasty": "song",
+   "origin": "second set"
+  },
+  {
+   "id": "cha-lu",
+   "dynasty": "song",
+   "origin": "second set"
+  },
+  {
+   "id": "cha-yan",
+   "dynasty": "song",
+   "origin": "second set"
+  },
+  {
+   "id": "shan-shui-gong-que",
+   "dynasty": "song",
+   "origin": "second set"
+  },
+  {
+   "id": "qiu-shan-chang-lang",
+   "dynasty": "song",
+   "origin": "second set"
+  },
+  {
+   "id": "qing-lv-juan-ben",
+   "dynasty": "song",
+   "origin": "second set"
+  },
+  {
+   "id": "mu-lan-jiu-jin",
+   "dynasty": "general",
+   "origin": "first set"
+  },
+  {
+   "id": "gong-ting-fen-wu",
+   "dynasty": "general",
+   "origin": "first set"
+  },
+  {
+   "id": "gu-bao-lv-hong",
+   "dynasty": "general",
+   "origin": "first set"
+  },
+  {
+   "id": "tui-se-wei-lan",
+   "dynasty": "general",
+   "origin": "first set"
+  },
+  {
+   "id": "wu-shan-qing-yan-zhi-hong",
+   "dynasty": "general",
+   "origin": "first set"
+  },
+  {
+   "id": "teng-huang-mo-lv",
+   "dynasty": "general",
+   "origin": "first set"
+  },
+  {
+   "id": "juan-se-zi-tan",
+   "dynasty": "general",
+   "origin": "first set"
+  },
+  {
+   "id": "tian-shui-bi-zhu-sha-hong",
+   "dynasty": "general",
+   "origin": "first set"
+  },
+  {
+   "id": "mu-shan-zi-qian-jiang",
+   "dynasty": "general",
+   "origin": "first set"
+  },
+  {
+   "id": "shi-qing-ming-huang",
+   "dynasty": "general",
+   "origin": "first set"
+  },
+  {
+   "id": "qiu-xiang-wu-jin",
+   "dynasty": "general",
+   "origin": "first set"
+  },
+  {
+   "id": "mu-guang-zi-jin",
+   "dynasty": "general",
+   "origin": "first set"
+  },
+  {
+   "id": "hai-wu-fen-cheng",
+   "dynasty": "general",
+   "origin": "first set"
+  },
+  {
+   "id": "mi-tao-jin-fen",
+   "dynasty": "general",
+   "origin": "first set"
+  },
+  {
+   "id": "luo-ri-rong-jin",
+   "dynasty": "general",
+   "origin": "first set"
+  },
+  {
+   "id": "ji-guang-lv-zi",
+   "dynasty": "general",
+   "origin": "first set"
+  },
+  {
+   "id": "mi-cheng-wu-lan",
+   "dynasty": "general",
+   "origin": "first set"
+  },
+  {
+   "id": "tian-qing-zhu-sha",
+   "dynasty": "general",
+   "origin": "first set"
+  },
+  {
+   "id": "qing-hua-ci-yun",
+   "dynasty": "general",
+   "origin": "mix"
+  },
+  {
+   "id": "zi-teng-chui-lu",
+   "dynasty": "general",
+   "origin": "mix"
+  },
+  {
+   "id": "zi-qi-dong-lai",
+   "dynasty": "general",
+   "origin": "mix"
+  },
+  {
+   "id": "xi-qu-lian-pu",
+   "dynasty": "general",
+   "origin": "second set"
+  },
+  {
+   "id": "zhong-qiu-tuan-yuan",
+   "dynasty": "general",
+   "origin": "second set"
+  },
+  {
+   "id": "gu-gong-dan-chi",
+   "dynasty": "general",
+   "origin": "second set"
+  },
+  {
+   "id": "gong-qiang-ying-xue",
+   "dynasty": "general",
+   "origin": "second set"
+  }
+ ],
+ "dropped": [
+  {
+   "id": "shi-qing-liu-lan",
+   "dynasty": "tang",
+   "origin": "first set",
+   "too_similar_to": "rui-he-tu",
+   "distance": 22.2
+  },
+  {
+   "id": "mu-dan-yan-zhi",
+   "dynasty": "tang",
+   "origin": "first set",
+   "too_similar_to": "hu-po-chen-xiang",
+   "distance": 12.9
+  },
+  {
+   "id": "mo-pao-jin-zhang",
+   "dynasty": "tang",
+   "origin": "first set",
+   "too_similar_to": "tai-lv-ou-fen",
+   "distance": 14.8
+  },
+  {
+   "id": "liu-li-jin-guang",
+   "dynasty": "tang",
+   "origin": "first set",
+   "too_similar_to": "sha-ling-zhe-jin",
+   "distance": 17.5
+  },
+  {
+   "id": "jiang-zi-ning-yan",
+   "dynasty": "tang",
+   "origin": "first set",
+   "too_similar_to": "tai-lv-ou-fen",
+   "distance": 16.9
+  },
+  {
+   "id": "yue-bai-ying-jin",
+   "dynasty": "tang",
+   "origin": "first set",
+   "too_similar_to": "ai-lv-tuo-se",
+   "distance": 14.7
+  },
+  {
+   "id": "zhe-shi-fan-yin",
+   "dynasty": "tang",
+   "origin": "first set",
+   "too_similar_to": "tai-lv-ou-fen",
+   "distance": 16.3
+  },
+  {
+   "id": "chi-jin-yun-hai",
+   "dynasty": "tang",
+   "origin": "first set",
+   "too_similar_to": "qiu-shan-she-se",
+   "distance": 16.5
+  },
+  {
+   "id": "yue-bai-liu-sha",
+   "dynasty": "tang",
+   "origin": "first set",
+   "too_similar_to": "cha-yan-mi-he",
+   "distance": 13.7
+  },
+  {
+   "id": "zi-tan-fan-yin",
+   "dynasty": "tang",
+   "origin": "first set",
+   "too_similar_to": "zi-tan-xiang-wu",
+   "distance": 14.7
+  },
+  {
+   "id": "hu-po-mu-yun",
+   "dynasty": "tang",
+   "origin": "first set",
+   "too_similar_to": "yan-zhi-gong-hua",
+   "distance": 13.2
+  },
+  {
+   "id": "he-lan-mu-guang",
+   "dynasty": "general",
+   "origin": "first set",
+   "too_similar_to": "cha-yan-mi-he",
+   "distance": 15.9
+  },
+  {
+   "id": "zi-yan-jiu-jin",
+   "dynasty": "general",
+   "origin": "first set",
+   "too_similar_to": "zi-tan-xiang-wu",
+   "distance": 8.6
+  },
+  {
+   "id": "fu-gu-kong-que-lan",
+   "dynasty": "general",
+   "origin": "first set",
+   "too_similar_to": "tui-se-wei-lan",
+   "distance": 12.1
+  },
+  {
+   "id": "tong-dai",
+   "dynasty": "general",
+   "origin": "first set",
+   "too_similar_to": "cha-yan-mi-he",
+   "distance": 6.8
+  },
+  {
+   "id": "you-qing",
+   "dynasty": "general",
+   "origin": "first set",
+   "too_similar_to": "yan-yu",
+   "distance": 10.9
+  },
+  {
+   "id": "mo-mei",
+   "dynasty": "general",
+   "origin": "first set",
+   "too_similar_to": "hai-tang-chun-wu",
+   "distance": 10.6
+  },
+  {
+   "id": "fei-yan",
+   "dynasty": "general",
+   "origin": "first set",
+   "too_similar_to": "yan-zhi-gong-hua",
+   "distance": 14.6
+  },
+  {
+   "id": "zhu-qing-ya-bai",
+   "dynasty": "song",
+   "origin": "first set",
+   "too_similar_to": "you-lv-nuan-mi",
+   "distance": 8.9
+  },
+  {
+   "id": "tao-xi",
+   "dynasty": "song",
+   "origin": "first set",
+   "too_similar_to": "he-tang",
+   "distance": 12.1
+  },
+  {
+   "id": "yue-bai-qun-qing",
+   "dynasty": "general",
+   "origin": "first set",
+   "too_similar_to": "qing-hua-ci-yun",
+   "distance": 14.6
+  },
+  {
+   "id": "dai-qing-ou-he",
+   "dynasty": "general",
+   "origin": "first set",
+   "too_similar_to": "dai-lan-ou-he",
+   "distance": 11.2
+  },
+  {
+   "id": "yan-lan-mu-shan",
+   "dynasty": "song",
+   "origin": "first set",
+   "too_similar_to": "wu-tai-shan-tu",
+   "distance": 15.9
+  },
+  {
+   "id": "he-tang-qing-xia",
+   "dynasty": "song",
+   "origin": "first set",
+   "too_similar_to": "tao-hua-chun-shui",
+   "distance": 11.9
+  },
+  {
+   "id": "song-yan-dai-qing",
+   "dynasty": "tang",
+   "origin": "first set",
+   "too_similar_to": "bi-tan-ming-cui",
+   "distance": 14.3
+  },
+  {
+   "id": "fen-xia-xi-gu",
+   "dynasty": "tang",
+   "origin": "first set",
+   "too_similar_to": "tao-hua-chun-shui",
+   "distance": 11.0
+  },
+  {
+   "id": "ji-lan-xue-ling",
+   "dynasty": "tang",
+   "origin": "first set",
+   "too_similar_to": "qing-jin-fei-tian",
+   "distance": 16.7
+  },
+  {
+   "id": "qing-wa-zhu-ying",
+   "dynasty": "song",
+   "origin": "first set",
+   "too_similar_to": "bi-tan-ming-cui",
+   "distance": 11.2
+  },
+  {
+   "id": "huai-huang-shi-lv",
+   "dynasty": "song",
+   "origin": "first set",
+   "too_similar_to": "shi-lv-lian-ying",
+   "distance": 16.2
+  },
+  {
+   "id": "yan-liu-hua-qiao",
+   "dynasty": "song",
+   "origin": "first set",
+   "too_similar_to": "bi-tan-ming-cui",
+   "distance": 12.2
+  },
+  {
+   "id": "xing-hua-shu-yu",
+   "dynasty": "song",
+   "origin": "first set",
+   "too_similar_to": "cha-yan-mi-he",
+   "distance": 11.7
+  },
+  {
+   "id": "gui-ying-fu-jin",
+   "dynasty": "song",
+   "origin": "first set",
+   "too_similar_to": "zhu-ying-huai-huang",
+   "distance": 14.2
+  },
+  {
+   "id": "dan-ya-luo-zhao",
+   "dynasty": "song",
+   "origin": "first set",
+   "too_similar_to": "yan-zhi-gong-hua",
+   "distance": 14.6
+  },
+  {
+   "id": "shuang-lin-qi-he",
+   "dynasty": "song",
+   "origin": "first set",
+   "too_similar_to": "xue-yi-han-lin",
+   "distance": 16.8
+  },
+  {
+   "id": "ting-xue-zhu-cha",
+   "dynasty": "song",
+   "origin": "first set",
+   "too_similar_to": "qing-jin-yue-bai",
+   "distance": 16.8
+  },
+  {
+   "id": "mi-huang-hai-lan",
+   "dynasty": "general",
+   "origin": "first set",
+   "too_similar_to": "zhu-ying-huai-huang",
+   "distance": 16.9
+  },
+  {
+   "id": "mi-se-qian-feng",
+   "dynasty": "tang",
+   "origin": "mix",
+   "too_similar_to": "zhu-ying-huai-huang",
+   "distance": 14.4
+  },
+  {
+   "id": "tian-shui-xin-qing",
+   "dynasty": "song",
+   "origin": "mix",
+   "too_similar_to": "qing-jin-fei-tian",
+   "distance": 16.2
+  },
+  {
+   "id": "yan-bo-diao-ting",
+   "dynasty": "song",
+   "origin": "mix",
+   "too_similar_to": "qing-jin-yue-bai",
+   "distance": 14.6
+  },
+  {
+   "id": "tao-hua-yuan-li",
+   "dynasty": "general",
+   "origin": "mix",
+   "too_similar_to": "tao-hua-chun-shui",
+   "distance": 13.4
+  },
+  {
+   "id": "lan-ting-xiu-xi",
+   "dynasty": "general",
+   "origin": "mix",
+   "too_similar_to": "xi-shan-wan-cui",
+   "distance": 15.8
+  },
+  {
+   "id": "jian-jia-bai-lu",
+   "dynasty": "general",
+   "origin": "mix",
+   "too_similar_to": "qing-jin-yue-bai",
+   "distance": 15.9
+  },
+  {
+   "id": "shi-qing-zhe-hong",
+   "dynasty": "tang",
+   "origin": "second set",
+   "too_similar_to": "yue-bai-qing-dai",
+   "distance": 14.5
+  },
+  {
+   "id": "song-ci-tian-qing",
+   "dynasty": "song",
+   "origin": "second set",
+   "too_similar_to": "wu-lan-yin-hui",
+   "distance": 15.1
+  },
+  {
+   "id": "xue-shan-xing-qi",
+   "dynasty": "song",
+   "origin": "second set",
+   "too_similar_to": "rui-he-tu",
+   "distance": 16.6
+  },
+  {
+   "id": "pi-pa-shan-niao",
+   "dynasty": "song",
+   "origin": "second set",
+   "too_similar_to": "rui-he-tu",
+   "distance": 12.3
+  },
+  {
+   "id": "lu-ming-zhi-shi",
+   "dynasty": "song",
+   "origin": "second set",
+   "too_similar_to": "xi-shan-chun-xiao",
+   "distance": 13.4
+  },
+  {
+   "id": "cha-yan-mi-he-2",
+   "dynasty": "song",
+   "origin": "second set",
+   "too_similar_to": "cha-yan-mi-he",
+   "distance": 0.0
+  },
+  {
+   "id": "yan-zhi-nuan-hui-2",
+   "dynasty": "song",
+   "origin": "second set",
+   "too_similar_to": "yan-zhi-nuan-hui",
+   "distance": 0.0
+  },
+  {
+   "id": "bian-shui-mu-se",
+   "dynasty": "song",
+   "origin": "second set",
+   "too_similar_to": "bian-jing-mu-se",
+   "distance": 0.0
+  },
+  {
+   "id": "ci-qing-yan-shui",
+   "dynasty": "song",
+   "origin": "second set",
+   "too_similar_to": "bi-tan-ming-cui",
+   "distance": 10.3
+  },
+  {
+   "id": "cang-shan-dai-shi",
+   "dynasty": "song",
+   "origin": "second set",
+   "too_similar_to": "xue-yi-han-lin",
+   "distance": 11.8
+  },
+  {
+   "id": "cha-he",
+   "dynasty": "song",
+   "origin": "second set",
+   "too_similar_to": "qiu-shan-chang-lang",
+   "distance": 14.9
+  },
+  {
+   "id": "hu-zhou",
+   "dynasty": "song",
+   "origin": "second set",
+   "too_similar_to": "cha-yan",
+   "distance": 12.4
+  },
+  {
+   "id": "jiang-an-lou-ge",
+   "dynasty": "song",
+   "origin": "second set",
+   "too_similar_to": "shan-shui-gong-que",
+   "distance": 14.5
+  },
+  {
+   "id": "song-feng-gao-ling",
+   "dynasty": "song",
+   "origin": "second set",
+   "too_similar_to": "shan-shui-gong-que",
+   "distance": 13.5
+  },
+  {
+   "id": "ting-zhou-shi-jing",
+   "dynasty": "song",
+   "origin": "second set",
+   "too_similar_to": "shan-shui-gong-que",
+   "distance": 9.9
+  },
+  {
+   "id": "yu-ji-ting-yuan",
+   "dynasty": "song",
+   "origin": "second set",
+   "too_similar_to": "he-tang",
+   "distance": 13.7
+  },
+  {
+   "id": "chen-wu-gu-ting",
+   "dynasty": "song",
+   "origin": "second set",
+   "too_similar_to": "yan-yu",
+   "distance": 16.0
+  },
+  {
+   "id": "zhu-qiang-yuan-si",
+   "dynasty": "song",
+   "origin": "second set",
+   "too_similar_to": "feng-shan",
+   "distance": 14.4
+  },
+  {
+   "id": "ye-bo-cheng-que",
+   "dynasty": "song",
+   "origin": "second set",
+   "too_similar_to": "yan-yu",
+   "distance": 13.1
+  },
+  {
+   "id": "xue-ling-song-sheng",
+   "dynasty": "song",
+   "origin": "second set",
+   "too_similar_to": "shan-shui-gong-que",
+   "distance": 14.9
+  },
+  {
+   "id": "jiang-nan-yan-yu",
+   "dynasty": "song",
+   "origin": "second set",
+   "too_similar_to": "qing-lv-shan-shui",
+   "distance": 14.8
+  }
+ ]
+}

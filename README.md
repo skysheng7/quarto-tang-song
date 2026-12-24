@@ -1,1 +1,91 @@
-# tang-dynasty-quarto-template
+# Tang Dynasty Quarto template
+
+Quarto slides in Tang and Song dynasty colors and art, for English and Chinese content.
+
+## Use it
+
+You need [Quarto](https://quarto.org/docs/get-started/) 1.6 or later.
+
+```bash
+# Start a new presentation
+quarto use template skysheng7/tang-dynasty-quarto-template
+
+# Or add the format to a project you already have
+quarto add skysheng7/tang-dynasty-quarto-template
+```
+
+Then choose a palette at the top of your `.qmd` file:
+
+```yaml
+format:
+  tang-revealjs:
+    palette: chang-an-ye-yan
+    decoration: ornate
+    depth: 3d
+```
+
+## Settings
+
+| Setting | Values | Default |
+|---|---|---|
+| `palette` | Any of the 127 palette names | `bi-tan-ming-cui` |
+| `decoration` | `simple` uses color only. `ornate` adds artwork. | `simple` |
+| `depth` | `2d` is flat line art. `3d` looks like carved relief with light and shadow. Used with `ornate`. | `2d` |
+| `dynasty` | `tang` or `song` artwork. Used with `ornate`. | The dynasty of the palette, or `tang` for general palettes |
+| `seal` | One, two or four characters for the red seal on the `ornate` title slide, or `false` for no seal. | `大唐` or `大宋` |
+| `web-fonts` | `true` downloads the fonts from jsDelivr when the slides open. `false` uses fonts already on the computer. | `false` |
+
+All the usual [Quarto slide options](https://quarto.org/docs/reference/formats/presentations/revealjs.html) work too.
+
+## Artwork
+
+- **Tang:** a baoxiang flower (宝相花) over layered hills, a timber hall, rolled clouds and sea waves.
+- **Song:** a moon gate (月洞门) with misty hills and a lone boat, plum blossom, a waterside pavilion and willow.
+
+## Palettes
+
+There are 127 palettes: 62 Tang, 40 Song and 25 general ones that belong to neither. Open `docs/index.html` in a browser to see each one with its artwork, in simple, 2D and 3D, and copy its name.
+
+103 were collected from reference images and 24 are new mixes of the collected colors. `palettes/THEMES.md` lists them, along with the ones left out for being too similar.
+
+A few to start with:
+
+| Name | Chinese | English | Dynasty | Look |
+|---|---|---|---|---|
+| `chang-an-ye-yan` | 长安夜宴 | Night Banquet in Chang'an | Tang | Dark |
+| `da-ming-gong-que` | 大明宫阙 | Daming Palace | Tang | Vivid |
+| `ta-xue-xun-mei` | 踏雪寻梅 | Seeking Plum Blossoms in Snow | Tang | Light |
+| `bi-tan-ming-cui` | 碧潭鸣翠 | Jade Pool & Verdant Peaks | Song | Light |
+| `mo-hong-ying-sha` | 墨红映砂 | Ink Red on Sand | Song | Light |
+| `xing-he-ye-du` | 星河夜渡 | Crossing the Starry River | Song | Dark |
+
+Some shades are lightened or darkened so that text stays readable. The bands on the `simple` title slide show the original colors.
+
+## Add a palette
+
+1. Add your colors to `palettes/mixes.json`. Set `scheme` to `light`, `dark` or `vivid` (a colored title slide), and `dynasty` to `tang`, `song` or `general`.
+2. Run these from the repo folder:
+
+```bash
+python scripts/build_themes.py     # decides which color does which job
+python scripts/check_palettes.py   # checks that text is readable
+python scripts/build_gallery.py    # updates docs/index.html
+```
+
+To choose the jobs yourself, add the palette to `palettes/tuned_roles.json`.
+
+## Change the artwork
+
+All the artwork is original and drawn by code, in `scripts/tang_art.py` and `scripts/song_art.py`. To redraw it:
+
+```bash
+pip install numpy scipy pillow resvg-py
+python scripts/draw_motifs.py
+python scripts/build_gallery.py
+```
+
+Every drawing takes its colors from the palette. The 3D version adds one picture of light and shadow, which is the same for every palette.
+
+## Fonts
+
+Chinese headings use a Kai font and Chinese body text uses a Song font. With `web-fonts: true` these are LXGW WenKai and Noto Serif SC, with EB Garamond and Source Serif 4 for English. All four use the SIL Open Font License.

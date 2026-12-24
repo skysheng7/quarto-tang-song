@@ -1,0 +1,446 @@
+/*-- scss:defaults --*/
+
+// Real colors come from palettes.json through the --tang-* variables below.
+// Sass needs plain values here because Quarto calculates with some of them.
+$body-bg: #EEEAD9 !default;
+$body-color: #2D4F51 !default;
+$link-color: #2F6664 !default;
+$light-bg-text-color: #2B2B2B !default;
+$dark-bg-text-color: #F5F0E3 !default;
+$light-bg-link-color: #2B2B2B !default;
+$dark-bg-link-color: #F5F0E3 !default;
+$light-bg-code-color: #2B2B2B !default;
+$dark-bg-code-color: #F5F0E3 !default;
+
+// Body: Song style serif. Headings: Kai (regular script) for Chinese.
+$font-family-sans-serif: "Source Serif 4", "Palatino Linotype", Palatino, "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, serif !default;
+$presentation-heading-font: "EB Garamond", "Palatino Linotype", Palatino, "LXGW WenKai", "Kaiti SC", STKaiti, KaiTi, "Noto Serif SC", serif !default;
+$presentation-heading-font-weight: 500 !default;
+$presentation-heading-line-height: 1.25 !default;
+$presentation-font-size-root: 32px !default;
+$presentation-line-height: 1.5 !default;
+$presentation-h1-font-size: 2.6em !default;
+$presentation-h2-font-size: 1.7em !default;
+$presentation-h3-font-size: 1.2em !default;
+$presentation-title-slide-text-align: left !default;
+$code-block-font-size: 0.72em !default;
+$border-radius: 0 !default;
+
+/*-- scss:rules --*/
+
+:root {
+  --r-background-color: var(--tang-bg);
+  --r-main-color: var(--tang-text);
+  --r-heading-color: var(--tang-heading);
+  --r-link-color: var(--tang-link);
+  --r-link-color-dark: var(--tang-link);
+  --r-link-color-hover: var(--tang-accent);
+  --r-selection-background-color: var(--tang-text);
+  --r-selection-color: var(--tang-bg);
+  --quarto-hl-co-color: var(--tang-code-comment);
+  --quarto-hl-fu-color: var(--tang-code-function);
+  --quarto-hl-normal-color: var(--tang-text);
+  --mermaid-bg-color: var(--tang-bg);
+  --mermaid-edge-color: var(--tang-muted);
+  --mermaid-fg-color: var(--tang-text);
+  --mermaid-fg-color--lighter: var(--tang-text);
+  --mermaid-fg-color--lightest: var(--tang-muted);
+  --mermaid-label-bg-color: var(--tang-bg);
+  --mermaid-label-fg-color: var(--tang-text);
+  --mermaid-node-bg-color: var(--tang-panel);
+  --mermaid-node-fg-color: var(--tang-text);
+}
+
+.reveal-viewport {
+  background: var(--tang-bg);
+  color: var(--tang-text);
+}
+
+/* Text */
+
+.reveal .slide > h2 {
+  margin-bottom: 0.7em;
+}
+
+.reveal .slide a:not(.btn) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.reveal .slide li::marker {
+  color: var(--tang-accent);
+}
+
+.reveal .slide li {
+  margin-bottom: 0.35em;
+}
+
+.reveal .slide blockquote {
+  width: auto;
+  margin: 1em 0;
+  padding: 0 0 0 1.2em;
+  border-left: 3px solid var(--tang-accent);
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  font-style: normal;
+}
+
+.reveal .slide figure > figcaption,
+.reveal .slide img.stretch + p.caption,
+.reveal .slide img.r-stretch + p.caption,
+.reveal .slide table caption,
+.reveal .slide .aside,
+.reveal .slide aside,
+.reveal .slide aside .aside-footnotes {
+  color: var(--tang-muted);
+}
+
+.reveal .slide hr {
+  border: 0;
+  border-top: 1px solid var(--tang-line);
+}
+
+/* Title slide */
+
+.reveal .slides #title-slide,
+.reveal .slides section.quarto-title-block {
+  text-align: left;
+}
+
+.reveal .slides #title-slide,
+.reveal .slides #title-slide :is(h1, p, a, div),
+.reveal .slides section.quarto-title-block,
+.reveal .slides section.quarto-title-block :is(h1, p, a, div) {
+  color: var(--tang-title-text);
+}
+
+.reveal .slides #title-slide > *,
+.reveal .slides section.quarto-title-block > * {
+  max-width: 90%;
+}
+
+.reveal .slides #title-slide h1.title,
+.reveal .slides section.quarto-title-block h1.title {
+  font-size: 2.6em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.reveal .slides #title-slide .subtitle,
+.reveal .slides section.quarto-title-block .subtitle {
+  margin: 0.4em 0 2.6em;
+  font-size: 1.2em;
+}
+
+/* Section slides */
+
+.reveal .slides section.tang-section,
+.reveal .slides section.tang-section :is(h1, h2, h3, a) {
+  color: var(--tang-section-text);
+}
+
+.reveal .slides section.tang-section h1 {
+  max-width: 80%;
+  font-size: 2.4em;
+  text-align: left;
+  text-wrap: balance;
+}
+
+/* Code */
+
+.reveal div.sourceCode,
+.reveal pre.sourceCode code,
+.reveal .slide pre code {
+  background-color: var(--tang-panel);
+  border-color: transparent;
+  color: var(--tang-text);
+}
+
+.reveal .slide div.sourceCode {
+  border-left: 3px solid var(--tang-line);
+}
+
+.reveal .cell-output pre code,
+.reveal .cell-output-stdout code {
+  background-color: transparent;
+}
+
+.reveal .slides :not(pre) > code {
+  color: var(--tang-code-function);
+}
+
+.reveal .slides :is(.has-dark-background, .has-light-background) :not(pre) > code {
+  color: inherit;
+}
+
+.reveal pre > code.sourceCode > span {
+  color: var(--tang-text);
+}
+
+.reveal code span:is(.kw, .cf, .im, .ot, .pp, .bu) { color: var(--tang-code-keyword); }
+.reveal code span:is(.kw, .cf, .im) { font-weight: 700; }
+.reveal code span:is(.fu, .at, .ex) { color: var(--tang-code-function); }
+.reveal code span:is(.st, .ch, .ss, .vs, .sc) { color: var(--tang-code-string); }
+.reveal code span:is(.dv, .fl, .bn, .cn, .dt, .al, .er) { color: var(--tang-code-number); }
+.reveal code span:is(.co, .do, .an, .cv, .in, .wa) { color: var(--tang-code-comment); }
+.reveal code span:is(.op, .va) { color: var(--tang-text); }
+.reveal pre.numberSource code > span > a:first-child::before { color: var(--tang-code-comment); }
+
+/* Tables */
+
+.reveal .slide table {
+  width: 100%;
+  margin: 0.5em 0;
+  border-top: 2px solid var(--tang-heading);
+  border-bottom: 2px solid var(--tang-heading);
+}
+
+.reveal .slide table :is(th, td) {
+  padding: 0.4em 0.7em;
+  border: 0;
+  border-bottom: 1px solid var(--tang-line);
+}
+
+.reveal .slide table caption {
+  margin-bottom: 0.5em;
+  text-align: left;
+}
+
+.reveal .slide table thead th {
+  background: var(--tang-panel);
+  color: var(--tang-heading);
+}
+
+.reveal .slide table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Callouts */
+
+.reveal .slides section div.callout {
+  font-size: 0.85em;
+  border: 0;
+  border-left: 4px solid var(--tang-callout);
+  background: var(--tang-panel);
+  color: var(--tang-text);
+}
+
+.reveal .slides div.callout .callout-icon::before {
+  background-color: var(--tang-callout);
+  background-image: none !important;
+  mask: var(--tang-icon) center / contain no-repeat;
+}
+
+.reveal .slides div.callout.callout-note {
+  --tang-callout: var(--tang-note);
+  --tang-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z'/%3E%3Cpath d='M7.2 6.5h1.6v5H7.2z'/%3E%3Ccircle cx='8' cy='4.5' r='1'/%3E%3C/svg%3E");
+}
+
+.reveal .slides div.callout.callout-tip {
+  --tang-callout: var(--tang-tip);
+  --tang-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 6a6 6 0 1 1 10.174 4.31c-.203.196-.359.4-.453.619l-.762 1.769A.5.5 0 0 1 10.5 13a.5.5 0 0 1 0 1 .5.5 0 0 1 0 1l-.224.447a1 1 0 0 1-.894.553H6.618a1 1 0 0 1-.894-.553L5.5 15a.5.5 0 0 1 0-1 .5.5 0 0 1 0-1 .5.5 0 0 1-.46-.302l-.761-1.77a1.964 1.964 0 0 0-.453-.618A5.984 5.984 0 0 1 2 6zm6-5a5 5 0 0 0-3.479 8.592c.263.254.514.564.676.941L5.83 12h4.342l.632-1.467c.162-.377.413-.687.676-.941A5 5 0 0 0 8 1z'/%3E%3C/svg%3E");
+}
+
+.reveal .slides div.callout.callout-important {
+  --tang-callout: var(--tang-important);
+  --tang-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z'/%3E%3Cpath d='M7.2 4h1.6v5H7.2z'/%3E%3Ccircle cx='8' cy='11' r='1'/%3E%3C/svg%3E");
+}
+
+.reveal .slides div.callout.callout-warning {
+  --tang-callout: var(--tang-warning);
+  --tang-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8 .8 16 15H0zM8 3 1.8 14h12.400z'/%3E%3Cpath d='M7.2 6.500h1.600v4H7.200z'/%3E%3Ccircle cx='8' cy='12.200' r='.9'/%3E%3C/svg%3E");
+}
+
+.reveal .slides div.callout.callout-caution {
+  --tang-callout: var(--tang-caution);
+  --tang-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M4.700 0h6.600L16 4.700v6.600L11.300 16H4.700L0 11.300V4.700zM5.100 1 1 5.100v5.800L5.100 15h5.800L15 10.900V5.100L10.900 1z'/%3E%3Cpath d='M7.200 4h1.600v5H7.200z'/%3E%3Ccircle cx='8' cy='11' r='1'/%3E%3C/svg%3E");
+}
+
+.reveal .slides div.callout .callout-title {
+  background: transparent !important;
+  color: var(--tang-text);
+  opacity: 1;
+}
+
+.reveal .slides div.callout .callout-icon-container {
+  margin-right: 0.3em;
+}
+
+.reveal .slides div.callout .callout-content > p {
+  margin: 0.2em 0 0.5em;
+}
+
+/* Tabs */
+
+.reveal .panel-tabset [role="tab"] {
+  border-color: transparent;
+  color: var(--tang-muted);
+}
+
+.reveal .panel-tabset [role="tab"][aria-selected="true"] {
+  background: transparent;
+  border-color: transparent;
+  border-bottom: 2px solid var(--tang-accent);
+  color: var(--tang-heading);
+}
+
+.reveal .panel-tabset [role="tablist"] {
+  border-bottom: 1px solid var(--tang-line);
+}
+
+/* Slide furniture */
+
+.reveal .progress { color: var(--tang-accent); }
+
+.reveal .footer,
+.reveal .slide-number,
+.reveal .slide-number a,
+.reveal .slide-menu-button {
+  color: var(--tang-muted);
+}
+
+.reveal.has-dark-background :is(.footer, .slide-number, .slide-number a, .slide-menu-button) {
+  color: $dark-bg-text-color;
+}
+
+.reveal.has-light-background :is(.footer, .slide-number, .slide-number a, .slide-menu-button) {
+  color: $light-bg-text-color;
+}
+
+.reveal .slide-menu-button a {
+  color: inherit;
+}
+
+.reveal .slide-menu-button .fa-bars::before {
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 3.500h12v1H2zM2 7.500h12v1H2zM2 11.500h12v1H2z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* The palette bands sit where the slide number would be. */
+.reveal:has(#title-slide.present) .slide-number {
+  visibility: hidden;
+}
+
+/* Diagram labels keep a gray box from Mermaid unless it is overridden. */
+.reveal .slides svg[id^="mermaid"] :is(.edgeLabel, .edgeLabel p, .labelBkg) {
+  background-color: var(--tang-bg) !important;
+  color: var(--tang-text) !important;
+}
+
+/* Ornate style. The drawings are in motifs/ and tang.lua colors them.
+   Each --tang-art-* holds two layers: light and shadow (3D only), then the drawing. */
+
+:root {
+  --tang-corner-size: 9vw;
+  --tang-title-width: 60%;
+}
+
+.tang-tang-3d {
+  --tang-corner-size: 10.4vw;
+}
+
+.tang-song-2d,
+.tang-song-3d {
+  --tang-corner-size: 14vw;
+  --tang-title-width: 57%;
+}
+
+.tang-ornate .reveal-viewport,
+.tang-ornate .reveal .slides .pdf-page {
+  background-color: var(--tang-bg);
+  background-image: var(--tang-art-corner), var(--tang-art-border);
+  background-position: right top, right top, left bottom, left bottom;
+  background-size: var(--tang-corner-size) auto, var(--tang-corner-size) auto, auto 4vh, auto 4vh;
+  background-repeat: no-repeat, no-repeat, repeat-x, repeat-x;
+  background-blend-mode: hard-light, normal, hard-light, normal;
+}
+
+/* PDF export cannot blend a repeating image, so the border goes without shading. */
+.print-pdf.tang-ornate .reveal-viewport,
+.print-pdf.tang-ornate .reveal .slides .pdf-page {
+  background-image: var(--tang-art-corner), var(--tang-art-border-print);
+}
+
+.tang-title-art .reveal .slide-background.quarto-title-block > .slide-background-content,
+.tang-ornate .reveal .slide-background.tang-section > .slide-background-content {
+  background-position: right bottom;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-blend-mode: hard-light, normal;
+}
+
+.tang-title-art .reveal .slide-background.quarto-title-block > .slide-background-content {
+  background-image: var(--tang-art-title);
+}
+
+.tang-ornate .reveal .slide-background.tang-section > .slide-background-content {
+  background-image: var(--tang-art-section);
+}
+
+.tang-ornate .reveal .slide-number {
+  bottom: calc(4vh + 6px);
+}
+
+.tang-ornate .reveal .footer {
+  bottom: calc(4vh + 10px);
+}
+
+.tang-ornate .reveal .slide > h2 {
+  max-width: 92%;
+}
+
+.tang-ornate .reveal .slides #title-slide > * {
+  max-width: var(--tang-title-width);
+}
+
+.tang-ornate .reveal .slides #title-slide h1.title {
+  font-size: var(--tang-title-size, 2.6em);
+}
+
+.tang-ornate .reveal .slides section.tang-section > :is(h1, p, ul, ol) {
+  max-width: 46%;
+}
+
+/* The seal sits under the author and date without moving them. */
+.tang-ornate .reveal .slides #title-slide::after {
+  content: var(--tang-seal, none);
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  padding: 0.25em 0.25em;
+  border-radius: 4px;
+  outline: 1.5px solid var(--tang-seal-bg);
+  outline-offset: 2px;
+  background: var(--tang-seal-bg);
+  color: var(--tang-seal-text);
+  font-family: $presentation-heading-font;
+  font-size: 0.95em;
+  line-height: 1.1;
+  white-space: pre;
+}
+
+/* Callouts take the notched corners of a hanging plaque. */
+.tang-ornate .reveal .slides div.callout {
+  border-left-width: 6px;
+  mask:
+    radial-gradient(circle at 0 0, transparent 9px, #000 9.5px) left top / 51% 51% no-repeat,
+    radial-gradient(circle at 100% 0, transparent 9px, #000 9.5px) right top / 51% 51% no-repeat,
+    radial-gradient(circle at 0 100%, transparent 9px, #000 9.5px) left bottom / 51% 51% no-repeat,
+    radial-gradient(circle at 100% 100%, transparent 9px, #000 9.5px) right bottom / 51% 51% no-repeat;
+}
+
+/* In 3D the callouts and the seal are raised like the artwork. */
+.tang-3d .reveal .slides div.callout {
+  box-shadow:
+    inset 0 2px 1px rgb(255 255 255 / 0.35),
+    inset -1px -3px 3px rgb(26 18 18 / 0.22);
+}
+
+.tang-3d .reveal .slides #title-slide::after {
+  box-shadow:
+    inset 1px 2px 2px rgb(255 255 255 / 0.35),
+    inset -1px -2px 3px rgb(26 18 18 / 0.35),
+    3px 5px 8px rgb(26 18 18 / 0.35);
+}

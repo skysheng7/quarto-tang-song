@@ -1,0 +1,83 @@
+{
+  "bi-tan-ming-cui": {
+    "scheme": "light",
+    "roles": {
+      "bg": "#EEEAD9",
+      "panel": "#E1E3D1",
+      "text": "#2D4F51",
+      "muted": "#486866",
+      "heading": "#2D4F51",
+      "link": "#2F6664",
+      "accent": "#4F8582",
+      "line": "#8CB5A8",
+      "title-bg": "#EEEAD9",
+      "title-text": "#2D4F51",
+      "section-bg": "#2D4F51",
+      "section-text": "#EEEAD9",
+      "code-keyword": "#2D4F51",
+      "code-function": "#2F6664",
+      "code-string": "#3E6340",
+      "code-number": "#7A4B23",
+      "code-comment": "#506663",
+      "note": "#4F8582",
+      "tip": "#3E6340",
+      "important": "#2D4F51",
+      "warning": "#946316",
+      "caution": "#A0452E"
+    }
+  },
+  "xing-he-ye-du": {
+    "scheme": "dark",
+    "roles": {
+      "bg": "#303C50",
+      "panel": "#3A475D",
+      "text": "#E3E2D7",
+      "muted": "#B4BBCB",
+      "heading": "#C9B888",
+      "link": "#B3BEDB",
+      "accent": "#C9B888",
+      "line": "#586B88",
+      "title-bg": "#303C50",
+      "title-text": "#E3E2D7",
+      "section-bg": "#50627E",
+      "section-text": "#E3E2D7",
+      "code-keyword": "#D6C596",
+      "code-function": "#B3BEDB",
+      "code-string": "#A9C9B4",
+      "code-number": "#E3B08A",
+      "code-comment": "#AEB5C5",
+      "note": "#929BB3",
+      "tip": "#8FB5A0",
+      "important": "#C9B888",
+      "warning": "#D9A25F",
+      "caution": "#D98273"
+    }
+  },
+  "zhu-sha-jin-hui": {
+    "scheme": "vivid",
+    "roles": {
+      "bg": "#FAF3E3",
+      "panel": "#F3E6CB",
+      "text": "#3B2418",
+      "muted": "#6F4221",
+      "heading": "#880D05",
+      "link": "#880D05",
+      "accent": "#D0912F",
+      "line": "#E4CCA0",
+      "title-bg": "#880D05",
+      "title-text": "#E4CCA0",
+      "section-bg": "#880D05",
+      "section-text": "#E4CCA0",
+      "code-keyword": "#880D05",
+      "code-function": "#7A4312",
+      "code-string": "#4F5B22",
+      "code-number": "#8A4B08",
+      "code-comment": "#7A5B43",
+      "note": "#6F4221",
+      "tip": "#5B6B2E",
+      "important": "#880D05",
+      "warning": "#A86A12",
+      "caution": "#B5401F"
+    }
+  }
+}

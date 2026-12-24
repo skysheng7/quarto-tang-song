@@ -1,0 +1,115 @@
+---
+title: "Your presentation title"
+subtitle: "演示文稿标题"
+author: "Your name"
+date: today
+date-format: "YYYY-MM-DD"
+format:
+  tang-revealjs:
+    # Color theme. Open docs/index.html to see all 127 and copy a name.
+    #   Tang:    chang-an-ye-yan, da-ming-gong-que, zhu-sha-jin-hui, ta-xue-xun-mei
+    #   Song:    xing-he-ye-du, bi-tan-ming-cui, mo-hong-ying-sha, rui-he-tu
+    #   General: qing-hua-ci-yun, zi-qi-dong-lai, gu-gong-dan-chi
+    palette: chang-an-ye-yan
+
+    # simple = colors only, ornate = colors and artwork
+    decoration: ornate
+
+    # The next three settings only change ornate slides.
+
+    # 2d = flat line art, 3d = carved look with light and shadow
+    depth: 3d
+
+    # tang or song artwork. Without this line, the art follows the palette
+    # (general palettes use tang).
+    dynasty: tang
+
+    # Red seal on the title slide: 1, 2 or 4 characters, or false for no seal.
+    # Without this line it says 大唐 or 大宋.
+    seal: 盛世
+
+    # true = download Chinese fonts from the web, false = use fonts on your computer
+    web-fonts: false
+---
+
+# Text and lists
+
+## Writing in English
+
+Start a slide with `##` and a colored section slide with `#`.
+
+- Lists, **bold**, *italic* and [links](https://quarto.org) follow the palette
+- Each palette has a heading, text, link and accent color
+    - Nested items work too
+
+> Leave space on the slide. Empty paper is part of the picture.
+
+## 中文排版
+
+用 `##` 新建一页，用 `#` 新建章节页。
+
+- 正文使用宋体，标题使用楷体
+- 中文与 English 可以混排
+- **加粗**与[链接](https://quarto.org)会跟随配色变化
+
+> 行到水穷处，坐看云起时。
+>
+> 王维《终南别业》
+
+## Two columns
+
+:::: {.columns}
+
+::: {.column width="48%"}
+### Left
+
+Set the width of each column in the source.
+:::
+
+::: {.column width="48%"}
+### 右栏
+
+两栏内容可以并排比较。
+:::
+
+::::
+
+# 数据与代码
+
+## Code
+
+```python
+import pandas as pd
+
+# Average height by group
+def summarize(path, digits=2):
+    df = pd.read_csv(path)
+    return df.groupby("group")["height"].mean().round(digits)
+```
+
+## Table
+
+| Dynasty | 朝代 | Began | Ended |
+|---------|------|------:|------:|
+| Sui     | 隋   |   581 |   618 |
+| Tang    | 唐   |   618 |   907 |
+| Song    | 宋   |   960 |  1279 |
+
+: Three dynasties and their dates
+
+## Callouts
+
+::: {.callout-note}
+Background that helps but isn't essential.
+:::
+
+::: {.callout-tip}
+## 提示
+可以给提示框加上自己的标题。
+:::
+
+::: {.callout-warning}
+Something the audience should be careful about.
+:::
+
+# 谢谢 Thank you
