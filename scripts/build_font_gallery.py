@@ -8,9 +8,12 @@ Needs: pip install fonttools brotli
 import base64
 import io
 import json
+import time
 import zipfile
 from html import escape
+from http.client import HTTPException
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.request import urlopen
 
 from fontTools import subset
@@ -69,6 +72,20 @@ show();
 """.strip()
 
 
+def download(url, waits=(2, 5, 15, 30, 60)):
+    """Fetch a file. The font server is sometimes too busy, so wait and try again."""
+    for wait in (*waits, None):
+        try:
+            with urlopen(url, timeout=60) as response:
+                return response.read()
+        except (OSError, HTTPException) as error:
+            missing = isinstance(error, HTTPError) and error.code < 500 and error.code not in (408, 429)
+            if wait is None or missing:
+                raise
+            print(f"{url}: {error}. Trying again in {wait} seconds.", flush=True)
+            time.sleep(wait)
+
+
 def font_bytes(font):
     """Read the regular style of a font, from this repo if it is here."""
     first = font["print"][0]
@@ -79,7 +96,12 @@ def font_bytes(font):
     if "zip" in first:
         with zipfile.ZipFile(ROOT / "fonts" / first["zip"]) as archive:
             return archive.read(first["file"])
-    return urlopen(first["url"]).read()
+    data = download(first["url"])
+    # Keep it where PDFs look for it too. Git ignores these files.
+    part = FONTS / (first["file"] + ".part")
+    part.write_bytes(data)
+    part.replace(FONTS / first["file"])
+    return data
 
 
 def font_face(name, font, characters):
