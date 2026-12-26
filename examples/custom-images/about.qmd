@@ -1,0 +1,6 @@
+---
+title: "About"
+subtitle: "关于"
+---
+
+This page has no `title-block-banner` line, so its title shows the bands of the palette. The logo stays in the menu bar.

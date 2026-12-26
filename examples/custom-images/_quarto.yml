@@ -1,0 +1,19 @@
+project:
+  type: website
+
+website:
+  title: "Apricot Rain"
+  navbar:
+    logo: images/logo.png # your logo, in the menu bar of every page
+    logo-alt: "Red brush circle around a misty mountain"
+    left:
+      - href: index.qmd
+        text: Home
+      - href: about.qmd
+        text: About
+
+format:
+  tang-html:
+    palette: xing-yu-qing-ci
+    decoration: simple
+    css: styles.css

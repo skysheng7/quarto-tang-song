@@ -1,0 +1,16 @@
+---
+title: "Apricot Rain on Celadon"
+subtitle: "杏雨青瓷"
+description: "A website with its own banner and logo."
+title-block-banner: images/banner.jpg # your banner, on this page only
+toc: false
+---
+
+## Use your own images
+
+1. Put your banner and logo in the `images` folder.
+2. Name the banner in the header of a page: `title-block-banner: images/banner.jpg`.
+3. Name the logo in `_quarto.yml`, under `navbar`: `logo: images/logo.png`.
+4. In `styles.css`, set `--paper` to the color at the left edge of your banner, and `--title` to a text color that is easy to read on it.
+
+The [About page](about.qmd) names no banner, so it keeps the colors of the palette.

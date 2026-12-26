@@ -6,6 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EXT = ROOT / '_extensions/tang'
 OUT = ROOT / 'docs/assets'
 SRC = ROOT / 'scripts/tutorial'
+OWN = ('styles.css', 'images/banner.jpg', 'images/logo.png')  # the banner and logo example
 
 def make_fonts(fonts, text):
     from build_font_gallery import font_bytes
@@ -75,6 +76,9 @@ def main():
     if '--frames' in sys.argv:
         subprocess.run([sys.executable,str(SRC/'shells.py')],check=True)
     make_art()
+    (OUT/'own').mkdir(exist_ok=True)
+    for name in OWN:
+        shutil.copyfile(ROOT/'examples/custom-images'/name,OUT/'own'/Path(name).name)
     shutil.copyfile(EXT/'typst-template.typ',OUT/'article.typ')
     settings = {'palettes':json.loads((EXT/'palettes.json').read_text()),'fonts':fonts,'samples':samples}
     (OUT/'catalog.json').write_text(json.dumps(settings,ensure_ascii=False,separators=(',',':')))

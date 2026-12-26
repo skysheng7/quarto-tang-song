@@ -11,7 +11,7 @@
 <body>
 <header><nav class="wrap">
 <a class="brand" href="./"><span lang="zh">唐宋</span>Tang &amp; Song</a>
-<a href="#start">Quick start</a><a href="palettes.html">Palettes</a><a href="fonts.html">Fonts</a>
+<a href="#start">Quick start</a><a href="#images">Your images</a><a href="palettes.html">Palettes</a><a href="fonts.html">Fonts</a>
 <a href="https://github.com/skysheng7/quarto-tang-song">GitHub ↗</a>
 </nav></header>
 <main class="wrap">
@@ -56,6 +56,7 @@
 </div>
 <p id="fallback" hidden>Clerical and Wei stele use fonts on your computer where available. Otherwise, and in this PDF preview, you see their brush fallback.</p>
 <label id="coverRow" hidden><input type="checkbox" id="cover"> <span></span></label>
+<label id="ownRow" hidden><input type="checkbox" id="own"> Sample banner and logo</label>
 <a class="primary" href="#start">Use this theme <span>↓</span></a>
 </aside>
 </div>
@@ -77,6 +78,41 @@
 </div>
 <div><div class="row"><h3 id="filename">Your YAML</h3><button data-copy="yaml">Copy YAML</button></div>
 <pre id="yaml"></pre><p id="yamlNote"></p></div></div>
+</section>
+<section id="images">
+<p class="eyebrow">WEBSITE &nbsp; / &nbsp; 杏雨青瓷</p>
+<h2>Use your own banner and logo</h2>
+<p>This example pairs a painted banner and logo with the <code>xing-yu-qing-ci</code> palette.</p>
+<img class="banner" src="assets/own/banner.jpg" width="3840" height="640" loading="lazy" alt="Wide banner, plain cream on the left. On the right, a red brush circle around a misty mountain, a pine, a swallow, a boat and a deer">
+<button id="ownDemo">Try it in the live preview ↑</button>
+<div class="guide">
+<div>
+<h3><i>1</i>Add your images</h3>
+<p>Make a folder named <code>images</code> beside <code>_quarto.yml</code>. Put your banner and logo in it.</p>
+<p>A wide banner works best, about 6 to 1. The sample is 3840 × 640 pixels. Keep the art on the right and a plain color on the left, where the title goes. For the logo, use a square PNG with a transparent background.</p>
+<h3><i>2</i>Name the banner</h3>
+<p>Add this line to the header of <code>index.qmd</code>, or of any page that should show the banner. Other pages keep the theme’s own title.</p>
+<div class="code"><button data-copy="ownBanner">Copy</button><pre id="ownBanner">title-block-banner: images/banner.jpg</pre></div>
+</div>
+<div>
+<h3><i>3</i>Name the logo</h3>
+<p>Add the <code>logo</code> and <code>css</code> lines to <code>_quarto.yml</code>. The logo shows on every page.</p>
+<div class="code"><button data-copy="ownLogo">Copy</button><pre id="ownLogo">website:
+  navbar:
+    logo: images/logo.png
+
+format:
+  tang-html:
+    palette: xing-yu-qing-ci
+    css: styles.css</pre></div>
+<h3><i>4</i>Match the colors</h3>
+<p>Save <a href="assets/own/styles.css" download>styles.css</a> beside <code>_quarto.yml</code>. It keeps the art in view on wide screens and phones. Change the two colors at the top to suit your banner.</p>
+<div class="code"><button data-copy="ownColors">Copy</button><pre id="ownColors">:root {
+  --paper: #f7e8d8; /* the color at the left edge of your banner */
+  --title: #643b32; /* title text that is easy to read on it */
+}</pre></div>
+</div></div>
+<p><a href="https://github.com/skysheng7/quarto-tang-song/tree/main/examples/custom-images">See the complete example on GitHub ↗</a></p>
 </section>
 <section class="tips"><h2>Common questions</h2>
 <details><summary>What changes when I pick a dynasty?</summary><p>Auto follows the palette. General palettes start with Tang. Switch dynasty to change the imagery, corner ornament, border and seal while keeping the same colors. Related palettes may share a subject. Simple uses only color and typography.</p></details>

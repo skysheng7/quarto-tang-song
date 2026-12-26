@@ -71,8 +71,8 @@ select{padding:9px 7px;background-color:white;text-overflow:ellipsis}
 #fallback{font-size:12px;margin-top:8px}
 .primary{background:var(--red);color:white;padding:11px 16px;margin-top:20px;border:0}
 .primary:hover{background:#762123}
-#start,.tips{border-top:1px solid var(--line);margin-top:54px;padding:44px 0 0}
-#start h2{margin:8px 0 10px}
+#start,#images,.tips{border-top:1px solid var(--line);margin-top:54px;padding:44px 0 0}
+#start h2,#images h2{margin:8px 0 10px}
 .guide{display:grid;grid-template-columns:1.1fr 1fr;gap:6%;margin-top:32px}
 .guide p,.tips p{margin:12px 0 16px;max-width:66ch}
 .guide h3:not(:first-child){margin-top:30px}
@@ -85,6 +85,8 @@ pre{padding:16px;background:#eeeae1;border-radius:6px;white-space:pre-wrap;overf
 .code button{position:absolute;top:9px;right:9px;padding:6px 10px}
 #downloads{display:flex;gap:8px;flex-wrap:wrap}
 #downloads a{color:var(--red);text-decoration:none}
+.banner{display:block;width:100%;height:auto;margin:24px 0 16px;border-radius:5px;border:1px solid var(--line)}
+#images>p:last-child{margin-top:24px}
 .tips h2{margin-bottom:24px}
 details{padding:16px 0;border-top:1px solid var(--line)}
 summary{cursor:pointer;font-weight:550}

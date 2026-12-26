@@ -17,6 +17,8 @@ for key in ("fonts", "palettes"):
 for name, sample in catalog["samples"].items():
     assert sample == (ROOT / "scripts/tutorial" / name).read_text(), name
 assert (EXT / "typst-template.typ").read_bytes() == (ASSETS / "article.typ").read_bytes()
+for name in ["styles.css", "images/banner.jpg", "images/logo.png"]:
+    assert (ROOT / "examples/custom-images" / name).read_bytes() == (ASSETS / "own" / Path(name).name).read_bytes(), name
 for asset in ["index.html", "studio.js", "studio.css", "compile.js", "fonts.html", "palettes.html",
               "assets/slides.html", "assets/site.html", "assets/vendor/typst_ts_web_compiler.mjs",
               "assets/vendor/pdf.min.mjs", "assets/vendor/pdf.worker.min.mjs", "assets/vendor/credits.txt"]:

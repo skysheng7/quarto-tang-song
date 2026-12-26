@@ -2,7 +2,7 @@
 
 Bilingual slides, websites and PDFs with 127 color palettes and artwork inspired by Tang and Song paintings.
 
-[**Try the live preview →**](https://skysheng7.github.io/quarto-tang-song/) · [Slides](template.qmd) · [Website](examples/website) · [PDF](examples/document/document.pdf)
+[**Try the live preview →**](https://skysheng7.github.io/quarto-tang-song/) · [Slides](template.qmd) · [Website](examples/website) · [Website with your own images](examples/custom-images) · [PDF](examples/document/document.pdf)
 
 [![Tang — Emerald Rosettes, Night Banquet in Chang’an, Moonlit Saddle, Wisteria and Apricot Rain. Song — Loquats in Night Rain and Evening Green on Stream and Hill.](docs/pairings.png)](https://skysheng7.github.io/quarto-tang-song/)
 
@@ -81,6 +81,45 @@ format:
 | `seal: 长安` | Shows one, two or four characters. Use `false` to hide the seal. |
 | `cover: true` | Adds a tall website banner or a separate PDF cover. |
 | `decoration: simple` | Hides artwork. Dashboards always use colors only. |
+
+</details>
+
+<details>
+<summary><strong>Use your own website banner and logo</strong></summary>
+
+[![A website with a painted banner and matching logo, in the Apricot Rain on Celadon palette](docs/own-images.png)](https://skysheng7.github.io/quarto-tang-song/?format=site&palette=xing-yu-qing-ci&look=simple&own=true)
+
+This [example site](examples/custom-images) uses the `xing-yu-qing-ci` palette. To use your own images:
+
+1. Put your banner and logo in a folder named `images`, beside `_quarto.yml`. A banner about 6 times as wide as it is tall works best, with the art on the right and a plain color on the left. Use a square PNG with a transparent background for the logo.
+
+2. Name the banner in the header of each page that should show it, such as `index.qmd`.
+
+   ```yaml
+   title-block-banner: images/banner.jpg
+   ```
+
+3. Name the logo and the style sheet in `_quarto.yml`.
+
+   ```yaml
+   website:
+     navbar:
+       logo: images/logo.png
+
+   format:
+     tang-html:
+       palette: xing-yu-qing-ci
+       css: styles.css
+   ```
+
+4. Copy [styles.css](examples/custom-images/styles.css) beside `_quarto.yml`. Change the two colors at the top to suit your banner.
+
+   ```css
+   :root {
+     --paper: #f7e8d8; /* the color at the left edge of your banner */
+     --title: #643b32; /* title text that is easy to read on it */
+   }
+   ```
 
 </details>
 

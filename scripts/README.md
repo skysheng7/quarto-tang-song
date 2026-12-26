@@ -12,6 +12,8 @@ Edit [index.html](../docs/index.html), [studio.css](../docs/studio.css), [studio
 
 The website and slides use Quarto-rendered sample documents with live style changes. The PDF tab loads the browser Typst compiler on demand (about 10 MB compressed). It uses the extension's Typst layout and PDF.js to show the result. [Credits](../docs/assets/vendor/credits.txt)
 
+The banner and logo sample comes from [custom-images](../examples/custom-images). Edit it there. The build copies it to `docs/assets/own/`.
+
 ## GitHub Pages
 
 Once per repository, select **Settings → Pages → Build and deployment → GitHub Actions**. The [Pages workflow](../.github/workflows/pages.yml) rebuilds and checks the tutorial on pull requests to `main`. Pushes to `main` also deploy the contents of `docs/`. To retry, run **Build and publish Quarto tutorial** from the Actions tab on `main`. The deployment job links to the published site.

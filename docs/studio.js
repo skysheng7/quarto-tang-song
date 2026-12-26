@@ -2,7 +2,7 @@ const $ = id => document.getElementById(id);
 const initial = {
   format:'slides', palette:'jin-an-ta-yue', dynasty:'auto', look:'3d',
   'chinese-font':'clerical', 'english-font':'alegreya',
-  'chinese-text-font':'song', 'english-text-font':'source-serif', cover:false
+  'chinese-text-font':'song', 'english-text-font':'source-serif', cover:false, own:false
 };
 const fontKeys = Object.keys(initial).filter(key => key.endsWith('font'));
 const state = {...initial};
@@ -47,6 +47,8 @@ function init() {
     button.onclick=()=>{state[key]=button.value;update()};
   $('paper').onclick=()=>$('paper').classList.toggle('zoom');
   $('cover').onchange=()=>{state.cover=$('cover').checked;update()};
+  $('own').onchange=()=>{state.own=$('own').checked;update()};
+  $('ownDemo').onclick=()=>{showOwn();$('format').scrollIntoView({block:'start'})};
   $('reset').onclick=()=>{Object.assign(state,initial);slide=0;$('paper').classList.remove('zoom');update()};
   $('share').onclick=()=>copy(location.href.split('#')[0]);
   for(const button of document.querySelectorAll('[data-copy]')) button.onclick=()=>copy($(button.dataset.copy).textContent);
@@ -59,13 +61,16 @@ function init() {
     const b=document.createElement('button'),swatch=document.createElement('span');
     const p=catalog.palettes[palette]; swatch.style.background=p.scheme==='light'?p.roles.heading:p.roles['title-bg'];
     b.append(swatch,label); b.title=p.name_zh+' · '+p.name_en;
-    b.onclick=()=>{Object.assign(state,{palette,look,dynasty:'auto','chinese-font':ch,'english-font':en});update()};
+    b.onclick=()=>{Object.assign(state,{palette,look,dynasty:'auto','chinese-font':ch,'english-font':en,own:false});update()};
     $('presets').append(b);
   }
+  const ownPreset=document.createElement('button');
+  ownPreset.textContent='Your images';ownPreset.title='A website with its own banner and logo';ownPreset.onclick=showOwn;
+  $('presets').append(ownPreset);
   for (const [k,v] of new URLSearchParams(location.search)) {
     if(groups.includes(k) && [...$(k).querySelectorAll('button')].some(b=>b.value===v)) state[k]=v;
     if(['palette',...fontKeys].includes(k) && [...$(k).options].some(o=>o.value===v)) state[k]=v;
-    if(k==='cover') state.cover=v==='true';
+    if(k==='cover' || k==='own') state[k]=v==='true';
   }
   $('expand').onclick=()=>{
     const expanded=document.querySelector('.work').classList.toggle('expanded');
@@ -81,6 +86,12 @@ function init() {
   $('prev').onclick=()=>navigate(-1); $('next').onclick=()=>navigate(1);
   update();
 }
+// The example in examples/custom-images, copied here by scripts/build_tutorial.py.
+function showOwn() {
+  Object.assign(state,initial,{format:'site',palette:'xing-yu-qing-ci',look:'simple',own:true});
+  update();
+}
+const usesOwn = () => state.own && state.format==='site';
 function resize() {
   const frame=$(state.format);
   if(state.format==='paper' || frame.hidden) return;
@@ -140,16 +151,17 @@ async function pictures(palette,key,format) {
   }));
   return result;
 }
-function paintFrame(w,p,art,dynasty) {
+function paintFrame(w,p,art,dynasty,ownCss) {
   const doc=w.document, root=doc.documentElement, ornate=Boolean(art);
   const names=fontKeys.map(resolve);
   const bands=p.colors.filter(c=>c!==p.roles['title-bg']);
   const band='linear-gradient(to right,'+p.roles['title-bg']+' 0% 93%,'+bands.map((c,i)=>c+' '+(93+i*7/bands.length)+'% '+(93+(i+1)*7/bands.length)+'%').join(',')+')';
   const url=svg=>'url("data:image/svg+xml;base64,'+btoa(svg)+'")';
   for(const name of [...root.classList]) if(name.startsWith('tang-')) root.classList.remove(name);
-  root.classList.add('tang-'+p.scheme,'tang-heading-font','tang-text-font','tang-title-banner');
+  root.classList.add('tang-'+p.scheme,'tang-heading-font','tang-text-font');
+  if(!usesOwn()) root.classList.add('tang-title-banner');
   if(ornate) root.classList.add('tang-ornate','tang-title-art','tang-'+dynasty+'-'+state.look,'tang-'+state.look);
-  if(state.cover && state.format==='site') root.classList.add('tang-cover');
+  if(state.cover && state.format==='site' && !usesOwn()) root.classList.add('tang-cover');
   const set=(k,v)=>root.style.setProperty('--tang-'+k,v);
   Object.entries(p.roles).forEach(([k,v])=>set(k,v));
   // Clerical and Wei stele use the reader's own font first, as in Quarto.
@@ -174,22 +186,28 @@ function paintFrame(w,p,art,dynasty) {
     w.Reveal.sync();
     w.Reveal.slide(Math.min(target,1),Math.max(target-1,0));
   } else if(ornate) css+='.quarto-title-banner::before{background-image:'+url(art.title)+'}';
+  doc.querySelector('.navbar-logo')?.remove();
+  if(usesOwn()){
+    css+=ownCss+'.quarto-title-block .quarto-title-banner{background-image:url(own/banner.jpg)}';
+    const logo=doc.createElement('img');logo.className='navbar-logo';logo.src='own/logo.png';logo.alt='Sample logo';
+    doc.querySelector('.navbar-brand').before(logo);
+  }
   doc.getElementById('live').textContent=css;
   doc.fonts.ready.then(()=>w.Reveal?.layout());
 }
 function guide(){
-  const id=state.format, name=fileNames[id],site=id==='site', opts=['palette','decoration'];
+  const id=state.format, name=fileNames[id],site=id==='site', own=usesOwn(), opts=['palette','decoration'];
   if(state.look!=='simple') opts.push('depth',...(state.dynasty==='auto'?[]:['dynasty']));
   opts.push(...fontKeys);
   const values={...state,decoration:state.look==='simple'?'simple':'ornate',depth:state.look};
-  const format='format:\n  tang-'+formats[id]+':\n'+opts.map(k=>'    '+k+': '+values[k]).join('\n');
-  const sample=catalog.samples[name].replace('---\n','---\n'+(state.cover && id!=='slides'?'cover: true\n':''));
+  const format='format:\n  tang-'+formats[id]+':\n'+opts.map(k=>'    '+k+': '+values[k]).join('\n')+(own?'\n    css: styles.css':'');
+  const sample=catalog.samples[name].replace('---\n','---\n'+(own?'title-block-banner: images/banner.jpg\n':state.cover && id!=='slides'?'cover: true\n':''));
   const file=site?sample:sample.replace('\n---\n','\n'+format+'\n---\n');
-  const config=catalog.samples['_quarto.yml']+'\n'+format+'\n';
+  const config=catalog.samples['_quarto.yml'].replace('  navbar:\n',own?'  navbar:\n    logo: images/logo.png\n':'  navbar:\n')+'\n'+format+'\n';
   $('filename').textContent=site?'_quarto.yml':name;
   $('yaml').textContent=site?config:file.slice(0,file.indexOf('\n---\n')+4);
-  $('yamlNote').textContent=site?'The site settings go in _quarto.yml. The cover option goes in index.qmd.':'This is the header of the downloaded file. Replace the sample title with your own.';
-  $('instructions').textContent=site?'Save both files in your folder beside _extensions. Keep the filenames as shown.':'Save '+name+' in the folder that now contains _extensions. It already includes these settings.';
+  $('yamlNote').textContent=own?'The logo and theme go in _quarto.yml. The banner is named in index.qmd.':site?'The site settings go in _quarto.yml. The cover option goes in index.qmd.':'This is the header of the downloaded file. Replace the sample title with your own.';
+  $('instructions').textContent=own?'Save index.qmd, _quarto.yml and styles.css beside _extensions. Make a folder named images there for banner.jpg and logo.png.':site?'Save both files in your folder beside _extensions. Keep the filenames as shown.':'Save '+name+' in the folder that now contains _extensions. It already includes these settings.';
   $('editing').textContent=site?'Edit index.qmd for the page content and _quarto.yml for the site theme.':'Open '+name+' in your editor and replace the sample text below the second --- line.';
   $('command').textContent='quarto preview'+(site?'':' '+name);
   $('finish').textContent='Press Ctrl+C to stop previewing. Run quarto render'+(site?'':' '+name)+' to create '+(site?'the _site folder.':id==='slides'?'slides.html and its supporting files.':'paper.pdf.');
@@ -197,6 +215,9 @@ function guide(){
   $('downloads').replaceChildren();
   for(const [filename,data] of site?[[name,file],['_quarto.yml',config]]:[[name,file]]){
     const a=document.createElement('a');a.download=filename;a.href=URL.createObjectURL(new Blob([data],{type:'text/plain'}));a.textContent=filename+' ↓';$('downloads').append(a);
+  }
+  if(own) for(const filename of ['styles.css','banner.jpg','logo.png']){
+    const a=document.createElement('a');a.download=filename;a.href='assets/own/'+filename;a.textContent=filename+' ↓';$('downloads').append(a);
   }
 }
 async function update(){
@@ -208,7 +229,7 @@ async function update(){
   for(const key of groups) for(const b of $(key).querySelectorAll('button')) b.setAttribute('aria-pressed',b.value===state[key]);
   $('swatches').replaceChildren(...p.colors.map(c=>{const s=document.createElement('span');s.style.background=c;s.title=c;return s}));
   $('auto').textContent=state.dynasty==='auto'?'· '+(auto==='tang'?'Tang':'Song'):'';
-  $('dynastyGroup').disabled=state.look==='simple';$('coverRow').hidden=id==='slides';$('cover').checked=state.cover;
+  $('dynastyGroup').disabled=state.look==='simple';$('coverRow').hidden=id==='slides' || usesOwn();$('ownRow').hidden=id!=='site';$('own').checked=state.own;$('cover').checked=state.cover;
   $('coverRow').querySelector('span').textContent=id==='site'?'Tall homepage banner':'Separate cover page';
   $('fallback').hidden=fontKeys.every(k=>state[k]===resolve(k));
   $('stage').classList.toggle('pdf',id==='paper');
@@ -218,9 +239,9 @@ async function update(){
   $('status').hidden=false;$('status').textContent=id==='paper'?'Compiling PDF…':'Preparing preview…';
   guide();resize();pagination();
   try {
-    const [art,w]=await Promise.all([state.look==='simple'?null:pictures(state.palette,dynasty+state.look,id),id==='paper'?null:getFrame(id)]);
+    const [art,w,ownCss]=await Promise.all([state.look==='simple'?null:pictures(state.palette,dynasty+state.look,id),id==='paper'?null:getFrame(id),usesOwn()?cached('assets/own/styles.css',r=>r.text()):'']);
     if(revision!==current)return;
-    if(w)paintFrame(w,p,art,dynasty);else await compile(p,art,dynasty,current);
+    if(w)paintFrame(w,p,art,dynasty,ownCss);else await compile(p,art,dynasty,current);
     if(current===revision){$('status').hidden=true;$('pager').inert=false;pagination()}
   }catch(e){if(revision===current)error(e)}
 }

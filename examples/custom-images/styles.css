@@ -1,0 +1,42 @@
+/* Fits your own banner and logo to the theme. */
+:root {
+  --paper: #f7e8d8; /* the color at the left edge of your banner */
+  --title: #643b32; /* title text that is easy to read on it */
+}
+
+/* The banner keeps its shape and its right end. --paper fills the rest. */
+html:not(.tang-title-banner) .quarto-title-block .quarto-title-banner {
+  display: grid;
+  align-content: center;
+  min-height: max(16vw, 15rem);
+  --tang-title-text: var(--title);
+  background-color: var(--paper);
+  background-position: right center;
+  background-repeat: no-repeat;
+  background-size: auto 100%;
+}
+
+html:not(.tang-title-banner) .quarto-title-banner .quarto-title {
+  max-width: 34rem;
+}
+
+/* On a phone, the art sits below the title. */
+@media (max-width: 767px) {
+  html:not(.tang-title-banner) .quarto-title-block .quarto-title-banner {
+    align-content: start;
+    padding-bottom: 12rem;
+    background-position: right bottom;
+    background-size: auto 12rem;
+  }
+}
+
+/* A disc behind the logo, so it stands out from the menu bar. */
+.navbar-brand-logo img,
+.navbar-logo {
+  height: 44px;
+  max-height: none;
+  margin-right: 6px;
+  padding: 3px;
+  border-radius: 50%;
+  background: var(--paper);
+}
