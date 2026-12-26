@@ -34,7 +34,7 @@ python3 scripts/build_tutorial.py --frames --fonts
 python3 scripts/check_tutorial.py
 ```
 
-For artwork or palette changes, omit the two flags if the sample files and fonts are unchanged. The `--frames` option renders [the example documents](tutorial/). The `--fonts` option generates renamed font subsets with the characters in those examples. To refresh the README screenshots and the full palette chart, install Playwright and Chromium, start the server above and run `node scripts/tutorial/previews.cjs`.
+For artwork or palette changes, omit the two flags if the sample files and fonts are unchanged. The `--frames` option renders [the example documents](tutorial/) and the full sample deck from [template.qmd](../template.qmd). Git ignores the deck, so use this option the first time you build. The `--fonts` option generates renamed font subsets with the characters in those examples. To refresh the README screenshots and the full palette chart, install Playwright and Chromium, start the server above and run `node scripts/tutorial/previews.cjs`.
 
 ## Add a palette
 

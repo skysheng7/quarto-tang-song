@@ -2,7 +2,7 @@
 
 Bilingual slides, websites and PDFs with 127 color palettes and artwork inspired by Tang and Song paintings.
 
-[**Try the live preview →**](https://skysheng7.github.io/quarto-tang-song/) · [Slides](template.qmd) · [Website](examples/website) · [Website with your own images](examples/custom-images) · [PDF](examples/document/document.pdf)
+[**Try the live preview →**](https://skysheng7.github.io/quarto-tang-song/) · [Slides](https://skysheng7.github.io/quarto-tang-song/deck/) ([source](template.qmd)) · [Website](examples/website) · [Website with your own images](examples/custom-images) · [PDF](examples/document/document.pdf)
 
 [![Tang — Emerald Rosettes, Night Banquet in Chang’an, Moonlit Saddle, Wisteria and Apricot Rain. Song — Loquats in Night Rain and Evening Green on Stream and Hill.](docs/pairings.png)](https://skysheng7.github.io/quarto-tang-song/)
 

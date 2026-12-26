@@ -234,6 +234,7 @@ async function update(){
   $('fallback').hidden=fontKeys.every(k=>state[k]===resolve(k));
   $('stage').classList.toggle('pdf',id==='paper');
   $('pdfLink').hidden=true;
+  $('deckLink').hidden=id!=='slides';
   $('pager').inert=true;
   for(const part of Object.keys(formats)) $(part).hidden=part!==id;
   $('status').hidden=false;$('status').textContent=id==='paper'?'Compiling PDF…':'Preparing preview…';

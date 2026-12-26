@@ -1,4 +1,4 @@
-"""Render real Quarto documents as the tutorial's two preview frames."""
+"""Render real Quarto documents: the tutorial's two preview frames and the full starter deck."""
 from pathlib import Path
 import subprocess, tempfile, shutil
 
@@ -31,3 +31,15 @@ with tempfile.TemporaryDirectory() as tmp:
     shutil.copyfile(SOURCE/'_quarto.yml',site/'_quarto.yml')
     render(site,'index.qmd','html')
     shutil.copyfile(site/'_site/index.html',OUT/'site.html')
+
+    # The whole starter deck, as readers get it. Git ignores the result.
+    deck=folder/'deck'
+    deck.mkdir()
+    shutil.copyfile(ROOT/'template.qmd',deck/'index.qmd')
+    (deck/'_extensions').symlink_to(ROOT/'_extensions',target_is_directory=True)
+    subprocess.run(['quarto','render','index.qmd','--quiet'],cwd=deck,check=True)
+    public=ROOT/'docs/deck'
+    shutil.rmtree(public,ignore_errors=True)
+    public.mkdir()
+    shutil.copyfile(deck/'index.html',public/'index.html')
+    shutil.copytree(deck/'index_files',public/'index_files')

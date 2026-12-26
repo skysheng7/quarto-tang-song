@@ -29,7 +29,7 @@ def page(name, heading, intro, style, content):
 <body>
 <header><nav class="wrap">
 <a class="brand" href="index.html"><span lang="zh">唐宋</span>Tang &amp; Song</a>
-<a href="index.html#start">Quick start</a>{links}
+<a href="index.html#start">Quick start</a><a href="index.html#images">Your images</a>{links}<a href="deck/">Sample slides</a>
 <a href="https://github.com/skysheng7/quarto-tang-song">GitHub ↗</a>
 </nav></header>
 <main class="wrap">

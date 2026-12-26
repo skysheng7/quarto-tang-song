@@ -17,6 +17,12 @@ for key in ("fonts", "palettes"):
 for name, sample in catalog["samples"].items():
     assert sample == (ROOT / "scripts/tutorial" / name).read_text(), name
 assert (EXT / "typst-template.typ").read_bytes() == (ASSETS / "article.typ").read_bytes()
+def menu(name):
+    nav = re.search(r"<nav.*?</nav>", (DOCS / name).read_text(), re.S)[0]
+    return [link.replace("index.html#", "#") for link in re.findall(r'<a href="([^"]+)"', nav)]
+for name in ["palettes.html", "fonts.html"]:
+    assert menu(name) == menu("index.html"), f"The menu in {name} differs from index.html"
+assert (DOCS / "deck/index.html").is_file(), "No sample deck. Run build_tutorial.py --frames"
 for name in ["styles.css", "images/banner.jpg", "images/logo.png"]:
     assert (ROOT / "examples/custom-images" / name).read_bytes() == (ASSETS / "own" / Path(name).name).read_bytes(), name
 for asset in ["index.html", "studio.js", "studio.css", "compile.js", "fonts.html", "palettes.html",
