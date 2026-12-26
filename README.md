@@ -123,6 +123,21 @@ This [example site](examples/custom-images) uses the `xing-yu-qing-ci` palette. 
 
 </details>
 
+<details>
+<summary><strong>Run Python or R code in your slides</strong></summary>
+
+Run `quarto add r-wasm/quarto-live`, then add it to the Tang format. Cells marked `{pyodide}` or `{webr}` run in the browser, in the colors of your palette.
+
+```yaml
+format:
+  tang-revealjs:
+    ojs-engine: true
+    filters:
+      - r-wasm/live
+```
+
+</details>
+
 [Build the tutorial or publish to GitHub Pages](scripts/README.md) · [Palette notes](palettes/THEMES.md) · [License](LICENSE)
 
 ## Contributing

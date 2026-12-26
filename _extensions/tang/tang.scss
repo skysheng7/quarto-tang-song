@@ -162,6 +162,10 @@ $border-radius: 0 !default;
   border-left: 3px solid var(--tang-line);
 }
 
+.reveal .slide pre {
+  background-color: var(--tang-panel);
+}
+
 .reveal .cell-output pre code,
 .reveal .cell-output-stdout code {
   background-color: transparent;
@@ -187,6 +191,86 @@ $border-radius: 0 !default;
 .reveal code span:is(.co, .do, .an, .cv, .in, .wa) { color: var(--tang-code-comment); }
 .reveal code span:is(.op, .va) { color: var(--tang-text); }
 .reveal pre.numberSource code > span > a:first-child::before { color: var(--tang-code-comment); }
+
+/* Live code cells from the quarto-live extension */
+
+.reveal,
+#exercise-loading-indicator {
+  --exercise-main-color: var(--tang-text);
+  --exercise-output-color: var(--tang-text);
+  --exercise-gray: var(--tang-line);
+  --exercise-cap-bg: var(--tang-panel);
+  --exercise-code-block-bg: var(--tang-bg);
+  --exercise-code-block-color: var(--tang-text);
+  --exercise-line-bg: color-mix(in srgb, var(--tang-accent) 14%, transparent);
+  --exercise-line-gutter-bg: color-mix(in srgb, var(--tang-accent) 28%, transparent);
+  --exercise-editor-hl-kw: var(--tang-code-keyword);
+  --exercise-editor-hl-cf: var(--tang-code-keyword);
+  --exercise-editor-hl-im: var(--tang-code-keyword);
+  --exercise-editor-hl-ot: var(--tang-code-keyword);
+  --exercise-editor-hl-pp: var(--tang-code-keyword);
+  --exercise-editor-hl-bu: var(--tang-code-keyword);
+  --exercise-editor-hl-fu: var(--tang-code-function);
+  --exercise-editor-hl-at: var(--tang-code-function);
+  --exercise-editor-hl-ex: var(--tang-code-function);
+  --exercise-editor-hl-st: var(--tang-code-string);
+  --exercise-editor-hl-ch: var(--tang-code-string);
+  --exercise-editor-hl-ss: var(--tang-code-string);
+  --exercise-editor-hl-vs: var(--tang-code-string);
+  --exercise-editor-hl-sc: var(--tang-code-string);
+  --exercise-editor-hl-dv: var(--tang-code-number);
+  --exercise-editor-hl-fl: var(--tang-code-number);
+  --exercise-editor-hl-bn: var(--tang-code-number);
+  --exercise-editor-hl-cn: var(--tang-code-number);
+  --exercise-editor-hl-dt: var(--tang-code-number);
+  --exercise-editor-hl-al: var(--tang-code-number);
+  --exercise-editor-hl-er: var(--tang-code-number);
+  --exercise-editor-hl-co: var(--tang-code-comment);
+  --exercise-editor-hl-do: var(--tang-code-comment);
+  --exercise-editor-hl-an: var(--tang-code-comment);
+  --exercise-editor-hl-cv: var(--tang-code-comment);
+  --exercise-editor-hl-in: var(--tang-code-comment);
+  --exercise-editor-hl-wa: var(--tang-code-comment);
+  --exercise-editor-hl-op: var(--tang-text);
+  --exercise-editor-hl-va: var(--tang-text);
+}
+
+#exercise-loading-indicator {
+  color: var(--tang-text);
+}
+
+.reveal .card.exercise-editor {
+  border-color: var(--tang-line);
+  background: var(--tang-bg);
+  color: var(--tang-text);
+}
+
+.reveal .exercise-editor .btn-primary {
+  --bs-btn-color: var(--tang-bg);
+  --bs-btn-bg: var(--tang-link);
+  --bs-btn-border-color: var(--tang-link);
+  --bs-btn-hover-color: var(--tang-bg);
+  --bs-btn-hover-bg: var(--tang-heading);
+  --bs-btn-hover-border-color: var(--tang-heading);
+  --bs-btn-active-color: var(--tang-bg);
+  --bs-btn-active-bg: var(--tang-heading);
+  --bs-btn-active-border-color: var(--tang-heading);
+  --bs-btn-disabled-color: var(--tang-bg);
+  --bs-btn-disabled-bg: var(--tang-link);
+  --bs-btn-disabled-border-color: var(--tang-link);
+}
+
+.reveal .exercise-editor .btn-outline-dark {
+  --bs-btn-color: var(--tang-text);
+  --bs-btn-border-color: var(--tang-muted);
+  --bs-btn-hover-color: var(--tang-bg);
+  --bs-btn-hover-bg: var(--tang-text);
+  --bs-btn-hover-border-color: var(--tang-text);
+  --bs-btn-active-color: var(--tang-bg);
+  --bs-btn-active-bg: var(--tang-text);
+  --bs-btn-disabled-color: var(--tang-text);
+  --bs-btn-disabled-border-color: var(--tang-muted);
+}
 
 /* Tables */
 
@@ -297,15 +381,20 @@ $border-radius: 0 !default;
 .reveal .footer,
 .reveal .slide-number,
 .reveal .slide-number a,
-.reveal .slide-menu-button {
+.reveal .slide-menu-button,
+.reveal .slide-chalkboard-buttons {
   color: var(--tang-muted);
 }
 
-.reveal.has-dark-background :is(.footer, .slide-number, .slide-number a, .slide-menu-button) {
+.reveal .footer a {
+  color: var(--tang-link);
+}
+
+.reveal.has-dark-background :is(.footer, .footer a, .slide-number, .slide-number a, .slide-menu-button, .slide-chalkboard-buttons) {
   color: $dark-bg-text-color;
 }
 
-.reveal.has-light-background :is(.footer, .slide-number, .slide-number a, .slide-menu-button) {
+.reveal.has-light-background :is(.footer, .footer a, .slide-number, .slide-number a, .slide-menu-button, .slide-chalkboard-buttons) {
   color: $light-bg-text-color;
 }
 
@@ -316,6 +405,20 @@ $border-radius: 0 !default;
 .reveal .slide-menu-button .fa-bars::before {
   background: currentColor;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 3.500h12v1H2zM2 7.500h12v1H2zM2 11.500h12v1H2z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Quarto draws the chalkboard icons in a fixed color. */
+.reveal .slide-chalkboard-buttons :is(.fa-easel2, .fa-brush)::before {
+  background: currentColor;
+  mask: var(--tang-icon) center / contain no-repeat;
+}
+
+.reveal .slide-chalkboard-buttons .fa-easel2 {
+  --tang-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8 0a.5.5 0 0 1 .447.276L8.81 1h4.69A1.5 1.5 0 0 1 15 2.5V11h.5a.5.5 0 0 1 0 1h-2.86l.845 3.379a.5.5 0 0 1-.97.242L12.11 14H3.89l-.405 1.621a.5.5 0 0 1-.97-.242L3.36 12H.5a.5.5 0 0 1 0-1H1V2.5A1.5 1.5 0 0 1 2.5 1h4.691l.362-.724A.5.5 0 0 1 8 0ZM2 11h12V2.5a.5.5 0 0 0-.5-.5h-11a.5.5 0 0 0-.5.5V11Zm9.61 1H4.39l-.25 1h7.72l-.25-1Z'/%3E%3C/svg%3E");
+}
+
+.reveal .slide-chalkboard-buttons .fa-brush {
+  --tang-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M15.825.12a.5.5 0 0 1 .132.584c-1.53 3.43-4.743 8.17-7.095 10.64a6.067 6.067 0 0 1-2.373 1.534c-.018.227-.06.538-.16.868-.201.659-.667 1.479-1.708 1.74a8.118 8.118 0 0 1-3.078.132 3.659 3.659 0 0 1-.562-.135 1.382 1.382 0 0 1-.466-.247.714.714 0 0 1-.204-.288.622.622 0 0 1 .004-.443c.095-.245.316-.38.461-.452.394-.197.625-.453.867-.826.095-.144.184-.297.287-.472l.117-.198c.151-.255.326-.54.546-.848.528-.739 1.201-.925 1.746-.896.126.007.243.025.348.048.062-.172.142-.38.238-.608.261-.619.658-1.419 1.187-2.069 2.176-2.67 6.18-6.206 9.117-8.104a.5.5 0 0 1 .596.04zM4.705 11.912a1.23 1.23 0 0 0-.419-.1c-.246-.013-.573.05-.879.479-.197.275-.355.532-.5.777l-.105.177c-.106.181-.213.362-.32.528a3.39 3.39 0 0 1-.76.861c.69.112 1.736.111 2.657-.12.559-.139.843-.569.993-1.06a3.122 3.122 0 0 0 .126-.75l-.793-.792zm1.44.026c.12-.04.277-.1.458-.183a5.068 5.068 0 0 0 1.535-1.1c1.9-1.996 4.412-5.57 6.052-8.631-2.59 1.927-5.566 4.66-7.302 6.792-.442.543-.795 1.243-1.042 1.826-.121.288-.214.54-.275.72v.001l.575.575zm-4.973 3.04.007-.005a.031.031 0 0 1-.007.004zm3.582-3.043.002.001h-.002z'/%3E%3C/svg%3E");
 }
 
 /* The palette bands sit where the slide number would be. */
