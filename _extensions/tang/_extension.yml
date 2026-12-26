@@ -1,6 +1,6 @@
 title: Tang
 author: Sky (Kehan) Sheng
-version: 0.4.0
+version: 1.0.0
 quarto-required: ">=1.6.0"
 contributes:
   formats:
